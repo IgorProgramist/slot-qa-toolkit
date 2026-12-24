@@ -1,0 +1,196 @@
+## level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · Armenian": hy
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Խաղալ":
+    - button "Բեռնում 0%" [disabled]
+- button "Sound off" [pressed]
+- button "Ձայնային վարող"
+- button "Մենյու"
+- button "ATATA CLUB"
+- button "Ռիսկի խաղ" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: ՀԱՇՎԵԿՇԻՌ 25,000 USD ՇԱՀՈՒՄ 0.00 USD
+- button "ԽԱՂԱԴՐՈՒՅՔ 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status: Ինտերնետ կապը դանդաղ է
+- status:
+  - progressbar "Միացում…"
+
+## frames
+https://atata.games/games/slot_milk/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3ni911mnttpty.cloudfront.net/?currency=USD&lang=hy&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Մենյու
+- button "Sound off" [pressed]
+- button "Ձայնային վարող"
+- button "Մենյու"
+- button "ATATA CLUB"
+- button "Ռիսկի խաղ" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: ՀԱՇՎԵԿՇԻՌ 25,000 USD ՇԱՀՈՒՄ 0.00 USD
+- button "ԽԱՂԱԴՐՈՒՅՔ 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Մենյու":
+  - heading "Մենյու" [level=2]
+  - heading "ՁԱՅՆ" [level=3]
+  - text: Երաժշտություն
+  - switch "Երաժշտություն"
+  - text: Խաղի ձայներ
+  - switch "Խաղի ձայներ"
+  - heading "ՍՏԵՂՆԱՇԱՐ" [level=3]
+  - text: Պտույտ բացատ ստեղնով
+  - switch "Պտույտ բացատ ստեղնով" [checked]
+  - heading "ԸՆԴՀԱՆՈՒՐ" [level=3]
+  - button "Իմ խաղադրույքները"
+  - button "Վճարումների աղյուսակ"
+  - button "Ինչպե՞ս խաղալ"
+  - button "ATATA CLUB"
+  - text: Տեխնոլոգիան՝
+  - img "ATATA Games"
+  - button "Փակել"
+
+## after press Վճարումների աղյուսակ
+- button "Sound off" [pressed]
+- button "Ձայնային վարող"
+- button "Մենյու"
+- button "ATATA CLUB"
+- button "Ռիսկի խաղ" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: ՀԱՇՎԵԿՇԻՌ 25,000 USD ՇԱՀՈՒՄ 0.00 USD
+- button "ԽԱՂԱԴՐՈՒՅՔ 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Վճարումների աղյուսակ":
+  - heading "Վճարումների աղյուսակ" [level=2]
+  - paragraph: "Milk Runners: High Andes Heist is a 4×4 slot with 24 fixed paylines about a milk cartel in the High Andes. The reels are run by Sheriff Bulldoginho, Rodrigo the Sicario Rooster, Kaira the Llama and Luis the Pig; the smuggled goods are milk bottles, cheese and cacti. Don Gato the Cat is the Wild and substitutes for any game symbol. Isabela the Cow is the Scatter: three or four Cows trigger the Milk Route free spins, where a single Cargo symbol expands over the whole reel as soon as it lands. Free spins can be retriggered without limit or bought. A winning base spin with no free spins can be doubled in Cat or Dog. So can a free-spin round that paid, when the spin that started it had a paying line. Maximum win — 1000× the bet."
+  - button "General rules"
+  - heading "High symbols" [level=3]
+  - text: Sheriff Bulldoginho
+  - term: "4"
+  - definition: 12× · 6 USD
+  - term: "3"
+  - definition: 6× · 3 USD
+  - text: Rodrigo
+  - term: "4"
+  - definition: 8× · 4 USD
+  - term: "3"
+  - definition: 4× · 2 USD
+  - text: Luis the Pig
+  - term: "4"
+  - definition: 4× · 2 USD
+  - term: "3"
+  - definition: 2× · 1 USD
+  - text: Kaira the Llama
+  - term: "4"
+  - definition: 3× · 1.5 USD
+  - term: "3"
+  - definition: 1.5× · 0.75 USD
+  - heading "Low symbols" [level=3]
+  - text: Milk Bottle
+  - term: "4"
+  - definition: 0.8× · 0.4 USD
+  - term: "3"
+  - definition: 0.4× · 0.2 USD
+  - text: Cheese
+  - term: "4"
+  - definition: 0.6× · 0.3 USD
+  - term: "3"
+  - definition: 0.3× · 0.15 USD
+  - text: Cactus
+  - term: "4"
+  - definition: 0.4× · 0.2 USD
+  - term: "3"
+  - definition: 0.2× · 0.1 USD
+  - paragraph: Payouts below are multiples of the total bet, shown for the current bet. Scatter has no payout of its own.
+  - heading "Wild — Don Gato the Cat" [level=3]
+  - text: Don Gato
+  - term: "4"
+  - definition: 12× · 6 USD
+  - term: "3"
+  - definition: 6× · 3 USD
+  - list:
+    - listitem: Substitutes for any game symbol. Does not substitute for Scatter.
+    - listitem: "A line is read by the first game symbol from the left, and Wild stands in for that symbol, even if reading the wilds as the top symbol would pay more. Example: Wild, Wild, Wild, Milk Bottle pays as Milk Bottle × 4 (0.8× the bet)."
+    - listitem: In free spins, Wild can be chosen as the Cargo symbol.
+  - heading "Scatter — Isabela the Cow" [level=3]
+  - paragraph: No payouts of its own. 3 Scatters on three different reels start 10 free spins; 4 Scatters, one on each reel, start 15. Any rows. At most one Scatter can land on a reel. Scatter does not take part in winning lines. Winning lines on the spin that triggered the bonus are paid as usual.
+  - heading "24 lines" [level=3]
+  - figure "1"
+  - figure "2"
+  - figure "3"
+  - figure "4"
+  - figure "5"
+  - figure "6"
+  - figure "7"
+  - figure "8"
+  - figure "9"
+  - figure "10"
+  - figure "11"
+  - figure "12"
+  - figure "13"
+  - figure "14"
+  - figure "15"
+  - figure "16"
+  - figure "17"
+  - figure "18"
+  - figure "19"
+  - figure "20"
+  - figure "21"
+  - figure "22"
+  - figure "23"
+  - figure "24"
+  - paragraph: A win is 3 or 4 identical symbols in a row on a payline, from left to right, starting on the first reel. Only the longest combination on a line pays. Wins on different lines are added together.
+  - heading "Milk Route free spins" [level=3]
+  - list:
+    - listitem: 3 Scatters award 10 free spins, 4 Scatters award 15. The grid, paylines and paytable are the same as in the base game. Winning lines on the triggering spin are paid.
+    - listitem: "At the start a Cargo symbol is chosen at random, with equal chances, from five: Kaira the Llama, Luis the Pig, Sheriff Bulldoginho the Dog, Rodrigo the Sicario Rooster or Don Gato the Cat (Wild). It stays until the bonus ends. Milk Bottle, Cheese and Cactus cannot be the Cargo."
+    - listitem: Every time the Cargo symbol lands on a reel, all positions on that reel become the Cargo symbol. A Wild on that reel stays Wild. A Scatter on that reel counts for the retrigger and is then replaced by the Cargo. If the Cargo is Don Gato the Cat, the reel fills with Wilds. Lines are evaluated after the expansion.
+    - listitem: "Retrigger is counted on the board as landed, before the expansion: 3 Scatters +5 free spins, 4 Scatters +7. There is no limit."
+    - listitem: There are no multipliers.
+  - heading "Bonus Buy" [level=3]
+  - paragraph: The price is taken from the balance. The opening spin is guaranteed to show the selected number of Scatters, and its winning lines are paid. After that the bonus follows the usual rules, including retriggers. The win cap applies to the bet, not to the purchase price. Bonus Buy is unavailable during Autoplay and may be unavailable in some jurisdictions. Free spins, bonus buys and free bets are not gambled.
+  - term: Standard
+  - definition: 20× · 10 USD. Exactly 3 Scatters and 10 free spins. The Cargo symbol is drawn at random. The opening spin pays.
+  - term: Premium
+  - definition: 30× · 15 USD. 4 Scatters and 15 free spins. The Cargo symbol is drawn at random. The opening spin pays.
+  - term: Luxury
+  - definition: "60× · 30 USD. 4 Scatters and 15 free spins. The Cargo is always Don Gato the Cat (Wild): every reel that shows him turns fully wild."
+  - button "Big wins"
+  - button "Խաղի մասին"
+  - button "Maximum win"
+  - heading "Gamble «Cat or Dog»" [level=3]
+  - list:
+    - listitem: After a winning base spin with no free spins you may risk that win. After free spins you may risk the round win when the spin that started them had a paying line and the free spins paid.
+    - listitem: Pick cat or dog. The server draws cat or dog 50/50, independently of your pick.
+    - listitem: "Guessed right: the amount at stake doubles. Guessed wrong: it is lost and the gamble ends."
+    - listitem: Up to 3 steps in a row. The server ends the gamble on the last step or when the next double would exceed the maximum win.
+    - listitem: Collect takes the amount at stake at any moment.
+    - listitem: Without a choice for 60 seconds the win is collected automatically. In autoplay it is collected at once.
+    - listitem: A starting spin with no paying line is not gambled. If the free spins pay nothing, there is nothing to risk.
+    - listitem: The win at stake is not credited to the balance until the gamble ends. The server seed of every chain is revealed when it closes.
+  - button "Details"
+  - button "Հետ"
+  - button "Փակել"

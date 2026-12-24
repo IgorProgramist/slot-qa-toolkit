@@ -1,0 +1,12 @@
+{
+ "slot_joker_777": {
+  "source": "paytable on the game screen (bet 0.5 USD) and RULE_BAR, RULE_CHERRY, RULE_JOKER of lang_en, read 2026-12-23; the config sends neither",
+  "grid_rows": [3, 3, 3],
+  "row": 1,
+  "wild": "W",
+  "bar": "BAR",
+  "fruits": ["MELON", "GRAPES", "PLUM", "ORANGE", "LEMON", "CHERRY"],
+  "triples": {"W": 100, "SEVEN": 25, "BELL": 15, "BAR": 10, "MELON": 8, "GRAPES": 7, "PLUM": 6, "ORANGE": 5, "LEMON": 4, "CHERRY": 3},
+  "from_left": {"CHERRY": {"1": 1, "2": 2}, "W": {"1": 1}}
+ }
+}

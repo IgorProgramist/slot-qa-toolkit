@@ -1,0 +1,14 @@
+{
+  "slots": {
+    "slot_milk": {"open": "@956,882", "viewport": "1920x1080", "buys": {"standard": {"price": "10 USD", "mode": "bonus_standard"}, "premium": {"price": "15 USD", "mode": "bonus_premium"}, "luxury": {"price": "30 USD", "mode": "bonus_luxury"}}},
+    "slot_glifo_lighthouse": {"open": "@109,553", "viewport": "1920x1080", "buys": {"storm": {"price": "7.5 USD", "mode": "bonus"}, "holdwin": {"price": "15 USD", "mode": "holdwin"}}},
+    "slot_santas_jugs": {"open": "Buy Bonus", "buys": {"multi": {"price": "12.5 USD", "mode": "buy_S1"}, "expand": {"price": "35 USD", "mode": "buy_S2"}, "boost": {"price": "15 USD", "mode": "buy_S3"}, "sack": {"price": "62.5 USD", "mode": "buy_S123"}}},
+    "slot_sekhmets_jugs": {"open": "Buy Bonus", "buys": {"multi": {"price": "12.5 USD", "mode": "buy_S1"}, "expand": {"price": "35 USD", "mode": "buy_S2"}, "boost": {"price": "15 USD", "mode": "buy_S3"}, "wrath": {"price": "62.5 USD", "mode": "buy_S123"}}},
+    "slot_christmas_coin": {"open": "@740,895", "viewport": "1920x1080", "buys": {"bonus": {"price": "7.5 USD", "mode": "bonus"}, "holdwin": {"price": "15 USD", "mode": "holdwin"}}},
+    "slot_halloween_coin": {"open": "Bonus Buy", "buys": {"bonus": {"price": "7.5 USD", "mode": "bonus"}, "holdwin": {"price": "15 USD", "mode": "holdwin"}}},
+    "slot_joker_256_ways": {"open": "Bonus Buy", "buys": {"bonus": {"price": "7.5 USD", "mode": "bonus"}, "holdwin": {"price": "15 USD", "mode": "holdwin"}}},
+    "slot_glifo": {"open": "@109,553", "viewport": "1920x1080", "buys": {"bonus": {"price": "7.5 USD", "mode": "bonus"}, "holdwin": {"price": "15 USD", "mode": "holdwin"}}},
+    "slot_joker_coin2": {"open": "Bonus Buy", "buys": {"bonus": {"price": "7.5 USD", "mode": "bonus"}, "holdwin": {"price": "15 USD", "mode": "holdwin"}}},
+    "slot_joker_coin": {"open": "Bonus Buy", "manualSpins": true, "buys": {"bonus": {"price": "10 USD", "mode": "bonus"}, "holdwin": {"price": "12.5 USD", "mode": "holdwin"}}}
+  }
+}

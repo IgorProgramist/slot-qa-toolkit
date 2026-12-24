@@ -1,0 +1,100 @@
+{
+  "slot": "slot_milk",
+  "steps": [
+    "pressed cookies: Reject",
+    "pressed age gate: 18+",
+    "pressed language: en",
+    "pressed language: Apply",
+    "01_desktop_1280x480: frame=1280x418 prompt=true buttons=No@448..496 OFF, Yes@448..496 OFF",
+    "02_desktop_with_overflow_auto: frame=1280x418 prompt=true buttons=No@346..394, Yes@346..394",
+    "pressed cookies: Reject",
+    "pressed age gate: 18+",
+    "pressed language: en",
+    "pressed language: Apply",
+    "03_phone_upright_first_visit: frame=390x606 prompt=true buttons=No@534..582, Yes@534..582",
+    "pressed sound: No",
+    "04_turned_after_the_window: frame=750x284 prompt=false buttons=",
+    "cookies: Reject: not on screen",
+    "pressed age gate: 18+",
+    "pressed language: en",
+    "pressed language: Apply",
+    "05_second_visit_sideways: frame=750x284 prompt=true buttons=No@448..496 OFF, Yes@448..496 OFF"
+  ],
+  "01_desktop_1280x480": {
+    "frame": "1280x418",
+    "buttons": [
+      {
+        "text": "No",
+        "top": 448,
+        "bottom": 496,
+        "onScreen": false
+      },
+      {
+        "text": "Yes",
+        "top": 448,
+        "bottom": 496,
+        "onScreen": false
+      }
+    ],
+    "promptShown": true
+  },
+  "02_desktop_with_overflow_auto": {
+    "frame": "1280x418",
+    "buttons": [
+      {
+        "text": "No",
+        "top": 346,
+        "bottom": 394,
+        "onScreen": true
+      },
+      {
+        "text": "Yes",
+        "top": 346,
+        "bottom": 394,
+        "onScreen": true
+      }
+    ],
+    "promptShown": true
+  },
+  "03_phone_upright_first_visit": {
+    "frame": "390x606",
+    "buttons": [
+      {
+        "text": "No",
+        "top": 534,
+        "bottom": 582,
+        "onScreen": true
+      },
+      {
+        "text": "Yes",
+        "top": 534,
+        "bottom": 582,
+        "onScreen": true
+      }
+    ],
+    "promptShown": true
+  },
+  "04_turned_after_the_window": {
+    "frame": "750x284",
+    "buttons": [],
+    "promptShown": false
+  },
+  "05_second_visit_sideways": {
+    "frame": "750x284",
+    "buttons": [
+      {
+        "text": "No",
+        "top": 448,
+        "bottom": 496,
+        "onScreen": false
+      },
+      {
+        "text": "Yes",
+        "top": 448,
+        "bottom": 496,
+        "onScreen": false
+      }
+    ],
+    "promptShown": true
+  }
+}

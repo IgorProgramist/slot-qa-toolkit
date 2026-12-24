@@ -1,0 +1,122 @@
+{
+  "slot": "slot_glifo_lighthouse",
+  "profile": "iPhone 13 landscape",
+  "steps": [
+    "cookies: Reject",
+    "age gate: 18+",
+    "language: en",
+    "language: Apply"
+  ],
+  "01_sound_window": {
+    "viewportHeight": 284,
+    "viewportWidth": 750,
+    "buttons": [
+      {
+        "text": "No",
+        "top": 448,
+        "bottom": 496
+      },
+      {
+        "text": "Yes",
+        "top": 448,
+        "bottom": 496
+      }
+    ],
+    "overflowing": [
+      {
+        "tag": "DIV",
+        "className": "sui-sound",
+        "overflowY": "visible",
+        "scrollHeight": 496,
+        "clientHeight": 284
+      },
+      {
+        "tag": "DIV",
+        "className": "slot-kit-prompt",
+        "overflowY": "visible",
+        "scrollHeight": 496,
+        "clientHeight": 284
+      }
+    ],
+    "frameOnPage": {
+      "x": 0,
+      "y": 58.1875,
+      "width": 750,
+      "height": 283.8125
+    },
+    "page": {
+      "width": 750,
+      "height": 342
+    }
+  },
+  "02_after_scroll": {
+    "viewportHeight": 284,
+    "viewportWidth": 750,
+    "buttons": [
+      {
+        "text": "No",
+        "top": 448,
+        "bottom": 496
+      },
+      {
+        "text": "Yes",
+        "top": 448,
+        "bottom": 496
+      }
+    ],
+    "overflowing": [
+      {
+        "tag": "DIV",
+        "className": "sui-sound",
+        "overflowY": "visible",
+        "scrollHeight": 496,
+        "clientHeight": 284
+      },
+      {
+        "tag": "DIV",
+        "className": "slot-kit-prompt",
+        "overflowY": "visible",
+        "scrollHeight": 496,
+        "clientHeight": 284
+      }
+    ],
+    "frameOnPage": {
+      "x": 0,
+      "y": 58.1875,
+      "width": 750,
+      "height": 283.8125
+    },
+    "page": {
+      "width": 750,
+      "height": 342
+    }
+  },
+  "clickNo": "\u001b[2m      - element is outside of the viewport\u001b[22m",
+  "03_turned_to_portrait": {
+    "viewportHeight": 606,
+    "viewportWidth": 390,
+    "buttons": [
+      {
+        "text": "No",
+        "top": 534,
+        "bottom": 582
+      },
+      {
+        "text": "Yes",
+        "top": 534,
+        "bottom": 582
+      }
+    ],
+    "overflowing": [],
+    "frameOnPage": {
+      "x": 0,
+      "y": 58.1875,
+      "width": 390,
+      "height": 605.8125
+    },
+    "page": {
+      "width": 390,
+      "height": 664
+    }
+  }
+}

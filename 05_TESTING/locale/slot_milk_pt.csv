@@ -1,0 +1,26 @@
+﻿key,kind,english,translated
+GR_2,numbers,"Pick cat or dog. The server draws cat or dog 50/50, independently of your pick.","Em cada passo: escolha GATO ou CACHORRO. A chance de acertar é de 50%, e um acerto paga ×2."
+PT_FS_5,numbers,There are no multipliers.,"O bônus termina quando o contador de giros grátis chega a 0. Os prêmios de todos os giros são somados, acrescentados ao prêmio da rodada e podem ser apostados no dobro."
+FS_SPINS_LABEL,untranslated,free spins,free spins
+FS_TOTAL_LABEL,untranslated,total win,total win
+FS_TOTAL_TEXT,untranslated,Free spins are over,Free spins are over
+GAMBLE_AT_STAKE,untranslated,Win at stake,Win at stake
+GAMBLE_AUTO_COLLECT,untranslated,Auto collect in {n} s,Auto collect in {n} s
+GAMBLE_ERROR,untranslated,Gamble is unavailable right now,Gamble is unavailable right now
+GAMBLE_LAST_STEP,untranslated,Last step,Last step
+GAMBLE_LOST,untranslated,No luck this time,No luck this time
+GAMBLE_PICK,untranslated,Pick cat or dog to double the win,Pick cat or dog to double the win
+GAMBLE_SEED,untranslated,Server seed,Server seed
+GAMBLE_SEED_HASH,untranslated,Server seed hash,Server seed hash
+GAMBLE_TITLE,untranslated,Cat or Dog,Cat or Dog
+GAME_TITLE,untranslated,Milk Runners,Milk Runners
+REPLAY_UNAVAILABLE,untranslated,Replay unavailable,Replay unavailable
+SYM_H1,untranslated,Sheriff Bulldoginho,Sheriff Bulldoginho
+SYM_W,untranslated,Don Gato,Don Gato
+VOICE_COMMENTS,untranslated,Voice Comments,Voice Comments
+VOICE_CONTROL,untranslated,Voice Control,Voice Control
+WIN_BIG,untranslated,Big Win,Big Win
+WIN_EPIC,untranslated,Epic Win,Epic Win
+WIN_EXTRA,untranslated,Extra Win,Extra Win
+WIN_MAX,untranslated,Max Win,Max Win
+WIN_MEGA,untranslated,Mega Win,Mega Win

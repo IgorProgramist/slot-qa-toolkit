@@ -1,0 +1,25 @@
+﻿key,kind,english,translated
+GAME_TITLE,missing,3 Santa's Jugs,
+HTP_BB_TITLE,missing,Bonus Buy,
+HTP_HW_TITLE,missing,Hold&Win,
+PT_BIG_BIG,missing,10× – 49.99×,
+PT_BIG_EPIC,missing,1000× – {CAP_BELOW}×,
+PT_BIG_EXTRA,missing,250× – 999.99×,
+PT_BIG_MAX,missing,{WIN_CAP}×,
+PT_BIG_MEGA,missing,50× – 249.99×,
+PT_HW_GRAND_COL_GRAND,missing,GRAND,
+PT_JUG_BOOST,missing,BOOST,
+PT_JUG_EXPAND,missing,EXPAND,
+PT_JUG_MULTI,missing,MULTI,
+PT_TIER_BIG,missing,BIG WIN,
+PT_TIER_EPIC,missing,EPIC WIN,
+PT_TIER_EXTRA,missing,EXTRA WIN,
+PT_TIER_MAX,missing,MAX WIN,
+PT_TIER_MEGA,missing,MEGA WIN,
+PT_WILD,missing,Wild,
+BONUS_JACKAL_TITLE,untranslated,Multi Gift,Multi Gift
+BONUS_LION_TITLE,untranslated,Expand Gift,Expand Gift
+BONUS_RAM_TITLE,untranslated,Boost Gift,Boost Gift
+BONUS_WRATH_TITLE,untranslated,Santa's Sack,Santa's Sack
+VOICE_COMMENTS,untranslated,Voice Comments,Voice Comments
+VOICE_CONTROL,untranslated,Voice Control,Voice Control

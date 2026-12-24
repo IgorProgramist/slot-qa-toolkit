@@ -1,0 +1,1699 @@
+## level 0
+- banner:
+  - text: 3 Santa's Jugs Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Play":
+    - button "Loading 27%" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## frames
+https://atata.games/games/slot_santas_jugs/play
+https://api.spingogames.com/lobby/game?session=R
+https://d37c4c78x6k6lb.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## t+10s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+20s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+30s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+40s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+50s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+60s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+70s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+80s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+90s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+100s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+110s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+120s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+130s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+140s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+150s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+160s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+170s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+180s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+190s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+200s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+210s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+220s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+230s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+240s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+250s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+260s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+270s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+280s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+290s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+301s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+311s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+321s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+331s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+341s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+351s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+361s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+371s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+381s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+391s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+401s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+411s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+421s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+431s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+441s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+451s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+461s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+471s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+481s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+491s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+501s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+511s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+521s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+531s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+541s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+551s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+561s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+571s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+581s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+591s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+601s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+611s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+621s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+631s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+641s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"

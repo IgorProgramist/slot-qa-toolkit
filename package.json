@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "dependencies": {
+    "@playwright/test": "^1.66.1",
+    "playwright": "^1.66.1",
+    "socket.io": "^4.8.4"
+  }
+}

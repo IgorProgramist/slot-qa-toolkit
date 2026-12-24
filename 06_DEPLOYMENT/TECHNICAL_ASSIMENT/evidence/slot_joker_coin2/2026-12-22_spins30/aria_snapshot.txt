@@ -1,0 +1,52 @@
+## level 0
+- banner:
+  - text: Joker Coin Extra Row Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Bonus Buy"
+- dialog "Joker Coin Extra Row":
+  - dialog "Play":
+    - paragraph: Three Scatters trigger «Joker's Gift», three Coins — «Coin Vault». Double Chance Bonus boosts your bonus game odds 2× or more.
+    - button "Loading 61%" [disabled]
+- button "Double Chance — USD0.75": BET 0.75 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_joker_coin2/play
+https://api.spingogames.com/lobby/game?session=R
+https://d1iph38hxlifxz.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## round over
+- button "Bonus Buy"
+- button "Double Chance — USD0.75": BET 0.75 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 24,997.4 USD Win 2.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"

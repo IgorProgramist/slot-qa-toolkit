@@ -1,0 +1,142 @@
+## level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Jugar":
+    - button "Cargando 0%" [disabled]
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Apostar" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Conectando…"
+
+## frames
+https://atata.games/games/slot_milk/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3ni911mnttpty.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Menú
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Apostar" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menú":
+  - heading "Menú" [level=2]
+  - heading "SONIDO" [level=3]
+  - text: Música
+  - switch "Música"
+  - text: Sonidos del juego
+  - switch "Sonidos del juego"
+  - heading "TECLADO" [level=3]
+  - text: Barra espaciadora para girar
+  - switch "Barra espaciadora para girar" [checked]
+  - heading "GENERAL" [level=3]
+  - button "Mis apuestas"
+  - button "Tabla de pagos"
+  - button "¿Cómo jugar?"
+  - button "ATATA CLUB"
+  - text: Desarrollado por
+  - img "ATATA Games"
+  - button "Cerrar"
+
+## after press ¿Cómo jugar?
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Apostar" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "¿Cómo jugar?":
+  - heading "¿Cómo jugar?" [level=2]
+  - heading "Juego base" [level=3]
+  - paragraph: Step 1. Elige la apuesta
+  - text: "Abre el panel de apuesta y elige la apuesta. Las 24 líneas de pago están siempre activas: la apuesta cubre todo el giro."
+  - paragraph: Step 2. Empieza el giro
+  - text: Pulsa Spin. Los rodillos se detienen uno tras otro de izquierda a derecha y llenan la cuadrícula de 4×4.
+  - figure "1"
+  - paragraph: Step 3. Premio en las líneas
+  - text: "El juego tiene 24 líneas de pago fijas. Un premio son 3 o 4 símbolos iguales seguidos en una línea, de izquierda a derecha, empezando en el primer rodillo. Los premios de líneas distintas se suman. Ejemplo: Sheriff Bulldoginho en los cuatro rodillos de una línea paga 12× la apuesta; en los tres primeros rodillos, 6× la apuesta."
+  - paragraph: Step 4. El Wild completa la línea
+  - text: Don Gato, el gato, es el Wild. Sustituye a cualquier símbolo de juego excepto el Scatter y ayuda a completar o alargar una línea ganadora.
+  - paragraph: Step 5. Atrapa los Scatters
+  - text: Isabela, la vaca, es el Scatter. 3 vacas a la vez — en tres rodillos distintos, en cualquier fila — inician los giros gratis Ruta de la leche con 10 giros. 4 vacas — una en cada rodillo — otorgan 15 giros.
+  - paragraph: Step 6. Dobla el premio
+  - text: Pulsa Doblar tras un giro ganador del juego base sin giros gratis, o tras unos giros gratis que pagaron si el giro inicial tenía una línea ganadora. La apuesta es todo el premio.
+  - heading "Giros gratis Ruta de la leche" [level=3]
+  - paragraph: Step 1. Cómo empieza el bono
+  - text: 3 Scatters otorgan 10 giros gratis, 4 Scatters otorgan 15. Las líneas ganadoras del giro que activó el bono también se pagan.
+  - paragraph: Step 2. Se elige un símbolo de Carga
+  - text: "Al inicio se sortea un símbolo de Carga: el envío de esta carrera. Es uno de cinco: Kaira la llama, Luis el cerdo, Sheriff Bulldoginho el perro, Rodrigo el gallo sicario o Don Gato el gato (Wild). El símbolo elegido se mantiene hasta que termina el bono."
+  - paragraph: Step 3. La Carga cubre el rodillo
+  - text: "Cada vez que el símbolo de Carga cae en un rodillo, se expande y cubre todo el rodillo: las cuatro posiciones pasan a ser el símbolo de Carga. Un Wild en ese rodillo sigue siendo Wild. Ejemplo: la Carga es Luis el cerdo y cae en los rodillos 1, 2 y 4. Esos rodillos se llenan de cerdos, y cada línea que pasa por ellos recoge un cerdo × 3 o × 4."
+  - paragraph: Step 4. Wild como Carga
+  - text: Si la Carga es Don Gato el gato, cada rodillo en el que aparece se llena por completo de Wilds. Es el caso más generoso del bono.
+  - paragraph: Step 5. Giros extra
+  - text: "Las vacas durante los giros gratis añaden giros: 3 Scatters añaden 5, 4 Scatters añaden 7. Una vaca cuenta aunque la Carga se expanda después sobre su rodillo. Las reactivaciones no tienen límite."
+  - paragraph: Step 6. El bono termina
+  - text: El bono termina cuando el contador de giros gratis llega a cero. El premio total del bono se suma al premio de la ronda y se puede doblar.
+  - heading "Gato o Perro" [level=3]
+  - paragraph: Step 1. Abre el juego de doblar
+  - text: Pulsa Doblar tras un giro ganador del juego base sin giros gratis, o tras unos giros gratis que pagaron si el giro inicial tenía una línea ganadora. La apuesta es todo el premio.
+  - paragraph: Step 2. Adivina el sello
+  - text: "Tienes delante una botella de leche con el tapón sellado. Adivina de quién es el sello: GATO (Don Gato) o PERRO (Sheriff Bulldoginho). Las probabilidades son iguales: 50/50."
+  - paragraph: Step 3. Acierto o fallo
+  - text: Si aciertas, el premio se dobla y puedes cobrar o dar el siguiente paso. Si fallas, el premio de la ronda se pierde por completo.
+  - paragraph: Step 4. Hasta 3 pasos
+  - text: Hasta 3 pasos seguidos. El servidor termina el juego en el último paso o cuando el siguiente doble superaría 1000× la apuesta. La ganancia no se sube hasta el tope.
+  - paragraph: Step 5. Cobrar
+  - text: Puedes cobrar en cualquier momento. Si no eliges nada durante 60 segundos, el importe actual se abona automáticamente en tu saldo.
+  - heading "Compra de bono" [level=3]
+  - paragraph: Step 1. Abre la compra de bono
+  - text: Pulsa el botón Compra de bono junto a la cuadrícula.
+  - paragraph: Step 2. Elige una opción
+  - paragraph: "Standard — 20× la apuesta: 3 Scatters en el giro inicial, 10 giros gratis, Carga aleatoria."
+  - paragraph: "Premium — 30× la apuesta: 4 Scatters en el giro inicial, 15 giros gratis, Carga aleatoria."
+  - paragraph: "Luxury — 60× la apuesta: 4 Scatters en el giro inicial, 15 giros gratis, Carga garantizada Don Gato el gato (Wild)."
+  - paragraph: Step 3. Empieza el bono
+  - text: El precio se descuenta de tu saldo y el giro inicial contiene con seguridad el número elegido de Scatters. Después el bono sigue las reglas habituales, y al terminar se puede doblar.
+  - button "Atrás"
+  - button "Cerrar"

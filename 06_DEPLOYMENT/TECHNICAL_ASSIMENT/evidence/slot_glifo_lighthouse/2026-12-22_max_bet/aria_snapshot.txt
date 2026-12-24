@@ -1,0 +1,232 @@
+## level 0
+- banner:
+  - text: "Glifo: Lighthouse Demo · play money"
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- 'dialog "Pay 256 ways from left to right. 3 or 4 Storm start STORM SPINS: 8 or 12 free spins with multiplier wilds. A lamp on every reel starts HOLD THE LIGHT."':
+  - img "GLIFO.EXE Lighthouse"
+  - paragraph: "Pay 256 ways from left to right. 3 or 4 Storm start STORM SPINS: 8 or 12 free spins with multiplier wilds. A lamp on every reel starts HOLD THE LIGHT."
+  - button "DOUBLE CHANCE spin 0.75"
+  - text: "Double Chance: spin costs 1.5 × bet, chance to trigger both bonuses × 1.5."
+  - button "Loading 49%" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_glifo_lighthouse/play
+https://api.spingogames.com/lobby/game?session=R
+https://d164rzlwabkghb.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Increase bet
+- button "STORE"
+- button "DOUBLE CHANCE spin 1.50"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Increase bet
+- button "STORE"
+- button "DOUBLE CHANCE spin 2.25"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 1.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Increase bet
+- button "STORE"
+- button "DOUBLE CHANCE spin 3.00"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 2 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Increase bet
+- button "STORE"
+- button "DOUBLE CHANCE spin 4.50"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 3 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Increase bet
+- button "STORE"
+- button "DOUBLE CHANCE spin 6.00"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 4 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Increase bet
+- button "STORE"
+- button "DOUBLE CHANCE spin 7.50"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Increase bet
+- button "STORE"
+- button "DOUBLE CHANCE spin 9.00"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 6 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Increase bet
+- button "STORE"
+- button "DOUBLE CHANCE spin 10.50"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 7 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Increase bet
+- button "STORE"
+- button "DOUBLE CHANCE spin 12.00"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 8 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Increase bet
+- button "STORE"
+- button "DOUBLE CHANCE spin 13.50"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 9 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Increase bet
+- button "STORE"
+- button "DOUBLE CHANCE spin 15.00"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet" [disabled]
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 10 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Spin
+- button "STORE"
+- button "DOUBLE CHANCE spin 15.00"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet" [disabled]
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 24,990 USD Win 0 USD
+- button "Bet 10 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## round over
+- button "STORE"
+- button "DOUBLE CHANCE spin 15.00"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet" [disabled]
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 24,990 USD Win 0 USD
+- button "Bet 10 USD"
+- button "Turbo"
+- button "Autoplay"

@@ -1,0 +1,74 @@
+## level 0
+- banner:
+  - text: Christmas Coin Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- dialog "Christmas Coin":
+  - dialog "2× chance to trigger FROSTY SPINS or COIN STOCKING.":
+    - paragraph: 2× chance to trigger FROSTY SPINS or COIN STOCKING.
+    - button "Loading 25%" [disabled]
+- button "Back to home": Lobby
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- status:
+  - progressbar "Connecting…"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## frames
+https://atata.games/games/slot_christmas_coin/play
+https://api.spingogames.com/lobby/game?session=R
+https://d5ggmgztm1x97.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## t+10s
+- button "Bonus Buy"
+- button "Double Chance — USD0.75": "0.75"
+- button "Back to home": Lobby
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## round over
+- button "Bonus Buy"
+- button "Double Chance — USD0.75": "0.75"
+- button "Back to home": Lobby
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: Balance 24,998.85 USD LAST WIN 0.35 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"

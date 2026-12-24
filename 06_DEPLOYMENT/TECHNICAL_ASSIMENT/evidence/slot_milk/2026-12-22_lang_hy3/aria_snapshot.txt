@@ -1,0 +1,76 @@
+## level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · Armenian": hy
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Խաղալ":
+    - button "Բեռնում 0%" [disabled]
+- button "Sound off" [pressed]
+- button "Ձայնային վարող"
+- button "Մենյու"
+- button "ATATA CLUB"
+- button "Ռիսկի խաղ" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: ՀԱՇՎԵԿՇԻՌ 25,000 USD ՇԱՀՈՒՄ 0.00 USD
+- button "ԽԱՂԱԴՐՈՒՅՔ 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Միացում…"
+
+## frames
+https://atata.games/games/slot_milk/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3ni911mnttpty.cloudfront.net/?currency=USD&lang=hy&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Մենյու
+- button "Sound off" [pressed]
+- button "Ձայնային վարող"
+- button "Մենյու"
+- button "ATATA CLUB"
+- button "Ռիսկի խաղ" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: ՀԱՇՎԵԿՇԻՌ 25,000 USD ՇԱՀՈՒՄ 0.00 USD
+- button "ԽԱՂԱԴՐՈՒՅՔ 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Մենյու":
+  - heading "Մենյու" [level=2]
+  - heading "ՁԱՅՆ" [level=3]
+  - text: Երաժշտություն
+  - switch "Երաժշտություն"
+  - text: Խաղի ձայներ
+  - switch "Խաղի ձայներ"
+  - heading "ՍՏԵՂՆԱՇԱՐ" [level=3]
+  - text: Պտույտ բացատ ստեղնով
+  - switch "Պտույտ բացատ ստեղնով" [checked]
+  - heading "ԸՆԴՀԱՆՈՒՐ" [level=3]
+  - button "Իմ խաղադրույքները"
+  - button "Վճարումների աղյուսակ"
+  - button "Ինչպե՞ս խաղալ"
+  - button "ATATA CLUB"
+  - text: Տեխնոլոգիան՝
+  - img "ATATA Games"
+  - button "Փակել"

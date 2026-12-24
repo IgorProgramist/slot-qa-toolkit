@@ -1,0 +1,242 @@
+[
+ {
+  "name": "keys_in_a_web_address",
+  "input": "https://h/p?api_key=abc123&password=p4ss&lang=en",
+  "expected": "https://h/p?api_key=R&password=R&lang=en"
+ },
+ {
+  "name": "sessionKey_and_signature",
+  "input": "{\"sessionKey\":\"abc123\",\"signature\":\"ffee\"}",
+  "expected": "{\"sessionKey\":\"R\",\"signature\":\"R\"}"
+ },
+ {
+  "name": "session_key",
+  "input": "{\"session\":\"abc123def\"}",
+  "expected": "{\"session\":\"R\"}"
+ },
+ {
+  "name": "session_key_64_hex",
+  "input": "{\"session\":\"{HEX64}\"}",
+  "expected": "{\"session\":\"R\"}"
+ },
+ {
+  "name": "sessionId_key_with_space",
+  "input": "{\"sessionId\": \"x1y2\"}",
+  "expected": "{\"sessionId\": \"R\"}"
+ },
+ {
+  "name": "authorization_case_insensitive",
+  "input": "{\"Authorization\":\"Bearer xyz\"}",
+  "expected": "{\"Authorization\":\"R\"}"
+ },
+ {
+  "name": "cookie_key",
+  "input": "{\"cookie\":\"a=b; c=d\"}",
+  "expected": "{\"cookie\":\"R\"}"
+ },
+ {
+  "name": "api_key_key",
+  "input": "{\"api_key\":\"k-1\"}",
+  "expected": "{\"api_key\":\"R\"}"
+ },
+ {
+  "name": "apikey_key",
+  "input": "{\"apikey\":\"k-2\"}",
+  "expected": "{\"apikey\":\"R\"}"
+ },
+ {
+  "name": "serverSeed_key",
+  "input": "{\"serverSeed\":\"{HEX64}\"}",
+  "expected": "{\"serverSeed\":\"R\"}"
+ },
+ {
+  "name": "uuid_key_is_the_guest_player_id",
+  "input": "{\"uuid\":\"{HEX40}\",\"balance\":1}",
+  "expected": "{\"uuid\":\"R\",\"balance\":1}"
+ },
+ {
+  "name": "keeps_guest_nickname",
+  "input": "{\"nickname\":\"User1\"}",
+  "expected": "{\"nickname\":\"User1\"}"
+ },
+ {
+  "name": "authToken_ends_in_token",
+  "input": "{\"authToken\":\"t0k\"}",
+  "expected": "{\"authToken\":\"R\"}"
+ },
+ {
+  "name": "clientSecret_ends_in_secret",
+  "input": "{\"clientSecret\":\"s3c\"}",
+  "expected": "{\"clientSecret\":\"R\"}"
+ },
+ {
+  "name": "keeps_serverSeedHash",
+  "input": "{\"serverSeedHash\":\"{HEX64}\"}",
+  "expected": "{\"serverSeedHash\":\"{HEX64}\"}"
+ },
+ {
+  "name": "keeps_clientSeed",
+  "input": "{\"clientSeed\":\"62OUyVeUGCRnTpU6\"}",
+  "expected": "{\"clientSeed\":\"62OUyVeUGCRnTpU6\"}"
+ },
+ {
+  "name": "keeps_maxSessionSec",
+  "input": "{\"maxSessionSec\":900}",
+  "expected": "{\"maxSessionSec\":900}"
+ },
+ {
+  "name": "keeps_maxSessionSec_string",
+  "input": "{\"maxSessionSec\":\"900\"}",
+  "expected": "{\"maxSessionSec\":\"900\"}"
+ },
+ {
+  "name": "session_in_url_query",
+  "input": "wss://h/socket.io/?EIO=4&session=abcdef0123&t=1",
+  "expected": "wss://h/socket.io/?EIO=4&session=R&t=1"
+ },
+ {
+  "name": "session_in_url_field_of_a_frame_line",
+  "input": "{\"url\":\"https://a/b?session=zz9&x=1\",\"seq\":1}",
+  "expected": "{\"url\":\"https://a/b?session=R&x=1\",\"seq\":1}"
+ },
+ {
+  "name": "session_percent_encoded_inside_a_url_parameter",
+  "input": "https://h/?return_url=https%3A%2F%2Fh%2Flobby%2F%3Flobby_session%3D{ULID}",
+  "expected": "https://h/?return_url=https%3A%2F%2Fh%2Flobby%2F%3Flobby_session%3DR"
+ },
+ {
+  "name": "session_percent_encoded_lowercase_hex",
+  "input": "https://h/?u=https%3A%2F%2Fh%3Fsession%3dabcdef0123&x=1",
+  "expected": "https://h/?u=https%3A%2F%2Fh%3Fsession%3dR&x=1"
+ },
+ {
+  "name": "json_escaped_value",
+  "input": "{\"payload\":\"40/slot,{\\\"session\\\":\\\"abc\\\"}\"}",
+  "expected": "{\"payload\":\"40/slot,{\\\"session\\\":\\\"R\\\"}\"}"
+ },
+ {
+  "name": "keeps_sha256_of_an_artefact_field",
+  "input": "{\"sha256\":\"{HEX64}\"}",
+  "expected": "{\"sha256\":\"{HEX64}\"}"
+ },
+ {
+  "name": "keeps_standalone_sha256_line",
+  "input": "{HEX64}  report.html",
+  "expected": "{HEX64}  report.html"
+ },
+ {
+  "name": "keeps_short_hex",
+  "input": "{\"sid\":\"R\",\"x\":\"deadbeef\"}",
+  "expected": "{\"sid\":\"R\",\"x\":\"deadbeef\"}"
+ },
+ {
+  "name": "already_redacted_stays",
+  "input": "{\"session\":\"R\"}",
+  "expected": "{\"session\":\"R\"}"
+ },
+ {
+  "name": "json_unicode_escape_inside_a_secret_value",
+  "input": "{\"session\":\"ab\\u0041cd\"}",
+  "expected": "{\"session\":\"R\"}"
+ },
+ {
+  "name": "json_slash_escape_inside_a_secret_value",
+  "input": "{\"session\":\"ab\\/cd\"}",
+  "expected": "{\"session\":\"R\"}"
+ },
+ {
+  "name": "json_escaped_form_with_a_backslash_inside_the_value",
+  "input": "{\"payload\":\"40/slot,{\\\"session\\\":\\\"ab\\\\u0041cd\\\"}\"}",
+  "expected": "{\"payload\":\"40/slot,{\\\"session\\\":\\\"R\\\"}\"}"
+ },
+ {
+  "name": "lobbySession_key_ends_in_session",
+  "input": "{\"lobbySession\":\"{ULID}\"}",
+  "expected": "{\"lobbySession\":\"R\"}"
+ },
+ {
+  "name": "gameSession_key_ends_in_session",
+  "input": "{\"gameSession\":\"x9\"}",
+  "expected": "{\"gameSession\":\"R\"}"
+ },
+ {
+  "name": "token_in_url_query",
+  "input": "https://h/p?token=abc123&x=1",
+  "expected": "https://h/p?token=R&x=1"
+ },
+ {
+  "name": "keeps_sid_of_a_closed_handshake",
+  "input": "0{\"sid\":\"R\",\"upgrades\":[]}",
+  "expected": "0{\"sid\":\"R\",\"upgrades\":[]}"
+ },
+ {
+  "name": "hyphen_access_token",
+  "input": "{\"access-token\":\"abc123def456\"}",
+  "expected": "{\"access-token\":\"R\"}"
+ },
+ {
+  "name": "hyphen_x_auth_token_escaped",
+  "input": "{\\\"x-auth-token\\\":\\\"abc123\\\"}",
+  "expected": "{\\\"x-auth-token\\\":\\\"R\\\"}"
+ },
+ {
+  "name": "hyphen_x_api_key",
+  "input": "{\"x-api-key\": \"k1\"}",
+  "expected": "{\"x-api-key\": \"R\"}"
+ },
+ {
+  "name": "hyphen_session_id",
+  "input": "{\"session-id\":\"z9\"}",
+  "expected": "{\"session-id\":\"R\"}"
+ },
+ {
+  "name": "set_cookie_header",
+  "input": "{\"set-cookie\":\"a=1; HttpOnly\"}",
+  "expected": "{\"set-cookie\":\"R\"}"
+ },
+ {
+  "name": "prefixed_session_id",
+  "input": "{\"lobbySessionId\":\"q7\"}",
+  "expected": "{\"lobbySessionId\":\"R\"}"
+ },
+ {
+  "name": "keeps_max_session_seconds",
+  "input": "{\"max-session-sec\":3600}",
+  "expected": "{\"max-session-sec\":3600}"
+ },
+ {
+  "name": "session_id_query",
+  "input": "https://h/p?session_id=abc123&x=1",
+  "expected": "https://h/p?session_id=R&x=1"
+ },
+ {
+  "name": "sessionid_query",
+  "input": "https://h/p?sessionid=abc123",
+  "expected": "https://h/p?sessionid=R"
+ },
+ {
+  "name": "double_encoded_session",
+  "input": "u=%3Fsession%253Dabc123",
+  "expected": "u=%3Fsession%253DR"
+ },
+ {
+  "name": "jwt_key",
+  "input": "{\"jwt\":\"abc123def\"}",
+  "expected": "{\"jwt\":\"R\"}"
+ },
+ {
+  "name": "password_key",
+  "input": "{\"password\":\"hunter2hunter2\"}",
+  "expected": "{\"password\":\"R\"}"
+ },
+ {
+  "name": "private_key_key",
+  "input": "{\"private_key\":\"MIIEvQIBADANBg\"}",
+  "expected": "{\"private_key\":\"R\"}"
+ },
+ {
+  "name": "auth_key",
+  "input": "{\"auth\":\"abc123def\"}",
+  "expected": "{\"auth\":\"R\"}"
+ }
+]

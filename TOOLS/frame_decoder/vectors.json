@@ -1,0 +1,16 @@
+[
+  {"layer": "engine", "raw": "0{\"sid\":\"R\",\"upgrades\":[],\"pingTimeout\":15000,\"pingInterval\":10000,\"maxPayload\":200000}", "engine": "open", "socket_type": null, "namespace": null, "ack_id": null, "event": null, "data": {"sid": "R", "upgrades": [], "pingTimeout": 15000, "pingInterval": 10000, "maxPayload": 200000}, "source": "real fixture frame seq 0"},
+  {"layer": "engine", "raw": "2", "engine": "ping", "socket_type": null, "namespace": null, "ack_id": null, "event": null, "data": null, "source": "real fixture seq 17; docs: Engine.IO ping"},
+  {"layer": "engine", "raw": "3", "engine": "pong", "socket_type": null, "namespace": null, "ack_id": null, "event": null, "data": null, "source": "real fixture seq 18; docs: Engine.IO pong"},
+  {"layer": "engine", "raw": "2probe", "engine": "ping", "socket_type": null, "namespace": null, "ack_id": null, "event": null, "data": "probe", "source": "socket.io docs v4 sample session: probe request"},
+  {"layer": "engine", "raw": "3probe", "engine": "pong", "socket_type": null, "namespace": null, "ack_id": null, "event": null, "data": "probe", "source": "socket.io docs v4 sample session: probe response"},
+  {"layer": "engine", "raw": "5", "engine": "upgrade", "socket_type": null, "namespace": null, "ack_id": null, "event": null, "data": null, "source": "socket.io docs v4 sample session: upgrade packet"},
+  {"layer": "engine", "raw": "40/admin,", "engine": "message", "socket_type": "CONNECT", "namespace": "/admin", "ack_id": null, "event": null, "data": null, "source": "socket.io docs v4 sample session: request access to the admin namespace"},
+  {"layer": "engine", "raw": "40/slot,{\"sid\":\"R\"}", "engine": "message", "socket_type": "CONNECT", "namespace": "/slot", "ack_id": null, "event": null, "data": {"sid": "R"}, "source": "real fixture frame seq 2"},
+  {"layer": "engine", "raw": "42[\"foo\"]", "engine": "message", "socket_type": "EVENT", "namespace": "/", "ack_id": null, "event": "foo", "data": ["foo"], "source": "socket.io docs v4: 'sent as 42[\"foo\"]'"},
+  {"layer": "engine", "raw": "42/admin,1[\"tellme\"]", "engine": "message", "socket_type": "EVENT", "namespace": "/admin", "ack_id": 1, "event": "tellme", "data": ["tellme"], "source": "socket.io docs v4 sample session"},
+  {"layer": "engine", "raw": "43/admin,13[\"bar\"]", "engine": "message", "socket_type": "ACK", "namespace": "/admin", "ack_id": 13, "event": null, "data": ["bar"], "source": "socket.io docs v4: ACK /admin id 13, prefixed by 4 on the wire"},
+  {"layer": "engine", "raw": "41/slot,", "engine": "message", "socket_type": "DISCONNECT", "namespace": "/slot", "ack_id": null, "event": null, "data": null, "source": "packet grammar: DISCONNECT 1, namespace then comma, no data"},
+  {"layer": "socket", "raw": "51-[\"baz\",{\"_placeholder\":true,\"num\":0}]", "engine": "message", "socket_type": "BINARY_EVENT", "namespace": "/", "ack_id": null, "event": "baz", "data": ["baz", {"_placeholder": true, "num": 0}], "source": "socket.io docs v4: BINARY_EVENT with one attachment"},
+  {"layer": "socket", "raw": "2/admin,[\"bar\"]", "engine": "message", "socket_type": "EVENT", "namespace": "/admin", "ack_id": null, "event": "bar", "data": ["bar"], "source": "socket.io docs v4: EVENT on a custom namespace"}
+]

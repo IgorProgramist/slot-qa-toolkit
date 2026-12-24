@@ -1,0 +1,58 @@
+## level 0
+- banner:
+  - text: Temple of Minotaur Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Paytable"
+- button "Back to home": Lobby
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- status:
+  - progressbar "Connecting…"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## frames
+https://atata.games/games/slot_minotaur_temple/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3k0v9ajwvfwh1.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## round over
+- button "Paytable"
+- button "Back to home": Lobby
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: Balance 25,003.5 USD LAST WIN 5.00 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"

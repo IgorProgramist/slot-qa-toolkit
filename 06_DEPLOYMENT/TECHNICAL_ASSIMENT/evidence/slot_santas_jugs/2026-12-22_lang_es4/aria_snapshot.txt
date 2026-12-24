@@ -1,0 +1,114 @@
+## level 0
+- banner:
+  - text: 3 Santa's Jugs Demo · play money
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Jugar":
+    - button "Cargando 14%" [disabled]
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Conectando…"
+
+## frames
+https://atata.games/games/slot_santas_jugs/play
+https://api.spingogames.com/lobby/game?session=R
+https://d37c4c78x6k6lb.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Menú
+- button "Buy Bonus"
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menú":
+  - heading "Menú" [level=2]
+  - heading "SONIDO" [level=3]
+  - text: Música
+  - switch "Música"
+  - text: Sonidos del juego
+  - switch "Sonidos del juego"
+  - heading "TECLADO" [level=3]
+  - text: Barra espaciadora para girar
+  - switch "Barra espaciadora para girar" [checked]
+  - heading "GENERAL" [level=3]
+  - button "Apuestas gratis"
+  - button "Mis apuestas"
+  - button "Tabla de pagos"
+  - button "¿Cómo jugar?"
+  - button "ATATA CLUB"
+  - text: Desarrollado por
+  - img "ATATA Games"
+  - button "Cerrar"
+
+## after press ¿Cómo jugar?
+- button "Buy Bonus"
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "¿Cómo jugar?":
+  - heading "¿Cómo jugar?" [level=2]
+  - heading "Juego base" [level=3]
+  - paragraph: Paso 1. Elige tu apuesta.
+  - text: Abre el panel de apuesta y elige su importe.
+  - paragraph: Paso 2. Inicia el spin.
+  - text: Pulsa el botón Spin. Los rodillos se detienen uno a uno de izquierda a derecha y llenan el tablero de 5×3.
+  - paragraph: Paso 3. Gana en las líneas de pago.
+  - text: El juego tiene 20 líneas de pago fijas. Una ganancia son 3, 4 o 5 símbolos iguales en una línea, empezando por el rodillo de la izquierda. En cada línea solo paga la combinación más larga. Las ganancias de líneas distintas se suman.
+  - paragraph: Paso 4. Santa es el Wild.
+  - text: El Wild cae como una pila de tres símbolos de alto en los rodillos 2, 3 y 4 y puede verse entero o solo en parte. Cada símbolo Wild visible sustituye a los símbolos altos y bajos. No sustituye a los símbolos de calcetín ni a las monedas.
+  - figure
+  - paragraph: Paso 5. Llena los calcetines.
+  - text: Los símbolos violeta, rojos y azules vuelan a el calcetín de su color y le añaden oro. Un símbolo marcado con FULL llena su calcetín de golpe. El nivel de oro muestra cuánto le falta a cada calcetín para llenarse. El progreso de los calcetines se guarda por separado para cada importe de apuesta.
+  - paragraph: Paso 6. Activa Hold&Win.
+  - text: "Hay tres formas de iniciar el bono:"
+  - list:
+    - listitem: Un calcetín se llena. Cualquier otra calcetín lleno hasta dos tercios o más se une a ella.
+    - listitem: Caen 6 o más monedas en el tablero. Se unen las tres calcetines.
+    - listitem: Caen 4 o más monedas junto con un símbolo dorado. Se unen las tres calcetines, con un inicio más fuerte.
+  - text: "Los calcetines que se unen deciden qué extras obtienes en el bono. Esas calcetines se vacían; las demás conservan su oro. En el juego base las monedas no pagan por sí solas: pasan al bono con sus valores."
+  - button "Los calcetines"
+  - button "Hold&Win"
+  - button "Bonus Buy"
+  - button "Atrás"
+  - button "Cerrar"

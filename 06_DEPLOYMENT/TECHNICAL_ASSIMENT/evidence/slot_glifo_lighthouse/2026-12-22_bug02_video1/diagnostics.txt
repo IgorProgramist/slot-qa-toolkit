@@ -1,0 +1,41 @@
+pressed: ["age gate: 18+","language: en","cookies: Reject","language: en","sound: No","intro: START","press: @110,450"]
+
+url: https://atata.games/games/slot_glifo_lighthouse/play
+
+## level 0
+- banner:
+  - text: "Glifo: Lighthouse Demo · play money"
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "STORE"
+- button "DOUBLE CHANCE spin 0.75" [pressed]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## frames
+https://atata.games/games/slot_glifo_lighthouse/play
+https://api.spingogames.com/lobby/game?session=R
+https://d164rzlwabkghb.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## page errors
+(none)
+
+## window clicks that failed
+language: Apply: locator.click: Timeout 1500ms exceeded. | Call log: | [2m  - waiting for getByRole('dialog').filter({ has: getByRole('heading', { name: /language/i }) }).getByRole('button', { name: /^apply$/i }).first()[22m

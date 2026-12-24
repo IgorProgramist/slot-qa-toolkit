@@ -1,0 +1,187 @@
+{
+  "header": {
+    "model": "haiku",
+    "via": "Claude Code subagent that read one file with the prompt and the rules text, not the config",
+    "date": "2026-12-22",
+    "prompt": "F01_rules_extract_prompt_B.md",
+    "prompt_sha256": "0e09804648e56301ede4fdc34ecb3d56f975acaba6a5d41a2fa06451cb067691",
+    "text_sha256": "6ebb50839156e1214073c3d793132c778a37c82d0a49c3758ee7c11ee0c7a7e3"
+  },
+  "facts": [
+    {
+      "field": "ante.ante",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.default",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.max",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.min",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.step",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "buy.bonus",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "buy.holdwin",
+      "value": 30,
+      "quote": "HOLD THE LIGHT costs 30 × bet"
+    },
+    {
+      "field": "free_spins.3",
+      "value": 8,
+      "quote": "3 Storm give 8 free spins"
+    },
+    {
+      "field": "free_spins.4",
+      "value": 12,
+      "quote": "4 Storm give 12 free spins"
+    },
+    {
+      "field": "grid",
+      "value": "4×4",
+      "quote": "is a 4×4 video slot with 256 ways"
+    },
+    {
+      "field": "max_multiplier",
+      "value": 1000,
+      "quote": "The maximum win is 1000× bet per round"
+    },
+    {
+      "field": "max_win",
+      "value": 1000,
+      "quote": "The maximum win is 1000× bet per round"
+    },
+    {
+      "field": "paytable.H1.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H1.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H2.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H2.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H3.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H3.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L1.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L1.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L2.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L2.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L3.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L3.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L4.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L4.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L5.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L5.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L6.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L6.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "retrigger.2",
+      "value": 3,
+      "quote": "2 / 3 / 4 Storm add +3 / +5 / +8 spins"
+    },
+    {
+      "field": "retrigger.3",
+      "value": 5,
+      "quote": "2 / 3 / 4 Storm add +3 / +5 / +8 spins"
+    },
+    {
+      "field": "retrigger.4",
+      "value": 8,
+      "quote": "2 / 3 / 4 Storm add +3 / +5 / +8 spins"
+    },
+    {
+      "field": "rtp",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "ways",
+      "value": 256,
+      "quote": "is a 4×4 video slot with 256 ways"
+    }
+  ]
+}

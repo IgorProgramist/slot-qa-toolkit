@@ -1,0 +1,2 @@
+console: WebSocket connection to 'wss://api.spingogames.com/socket.io/?EIO=4&transport=websocket' failed: Error in connection establishment: net::ERR_INTERNET_DISCONNECTED
+console: WebSocket connection to 'wss://api.spingogames.com/socket.io/?EIO=4&transport=websocket' failed: Error in connection establishment: net::ERR_INTERNET_DISCONNECTED

@@ -1,0 +1,92 @@
+## level 0
+- banner:
+  - text: Temple of Minotaur Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- text: 5 · 125.00 4 · 25.00 3 · 5.00 5 · 500.00 4 · 100.00 3 · 10.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 2 · 0.50
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_minotaur_temple/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3k0v9ajwvfwh1.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Menu
+- text: 5 · 125.00 4 · 25.00 3 · 5.00 5 · 500.00 4 · 100.00 3 · 10.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 2 · 0.50
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menu":
+  - heading "Menu" [level=2]
+  - heading "SOUND" [level=3]
+  - text: Music
+  - switch "Music"
+  - text: Game sounds
+  - switch "Game sounds"
+  - heading "KEYBOARD" [level=3]
+  - text: Spacebar for spin
+  - switch "Spacebar for spin" [checked]
+  - heading "GENERAL" [level=3]
+  - button "My bets"
+  - button "Paytable"
+  - button "How to play?"
+  - button "Back to home"
+  - text: Powered by
+  - img "ATATA Games"
+  - button "Close"
+
+## after press How to play?
+- text: 5 · 125.00 4 · 25.00 3 · 5.00 5 · 500.00 4 · 100.00 3 · 10.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 2 · 0.50
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "How to play?":
+  - heading "How to play?" [level=2]
+  - heading "How to play" [level=3]
+  - paragraph: Set the bet
+  - text: Pick the bet with − and + or in the bet panel.
+  - paragraph: Spin
+  - text: "Each of the 5 rows is a reel: it spins right to left. Rows stop one by one from top to bottom."
+  - figure "Line 1"
+  - paragraph: Read the lines
+  - text: Lines run from the top row down. Three or more matching symbols in a row pay; Goddess pays from two.
+  - paragraph: Catch the Bulls
+  - text: Three or more Bulls anywhere on the grid pay on top of line wins.
+  - button "Back"
+  - button "Close"

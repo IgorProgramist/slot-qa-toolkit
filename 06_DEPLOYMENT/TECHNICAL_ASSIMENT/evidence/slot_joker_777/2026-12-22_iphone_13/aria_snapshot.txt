@@ -1,0 +1,57 @@
+## level 0
+- banner:
+  - text: Joker 777 Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- complementary:
+  - text: "50"
+  - img "Max win"
+  - text: 12.5 7.5 5 4 3.5 3 2.5 2 1.5 1 0.5
+- img "Joker 777"
+- text: 1 winning line
+- button "Back to home": Lobby
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- status:
+  - progressbar "Connecting…"
+- button "select to enable accessibility for this content"
+
+## frames
+https://atata.games/games/slot_joker_777/play
+https://api.spingogames.com/lobby/game?session=R
+https://d28xgpeiu4ft2h.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fatata.games%2F
+
+## round over
+- complementary:
+  - text: "50"
+  - img "Max win"
+  - text: 12.5 7.5 5 4 3.5 3 2.5 2 1.5 1 0.5
+- img "Joker 777"
+- text: 1 winning line
+- button "Back to home": Lobby
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: Balance 24,998.5 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"

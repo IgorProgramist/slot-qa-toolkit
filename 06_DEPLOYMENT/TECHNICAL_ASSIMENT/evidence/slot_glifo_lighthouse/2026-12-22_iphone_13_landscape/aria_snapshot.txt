@@ -1,0 +1,712 @@
+## level 0
+- banner:
+  - text: "Glifo: Lighthouse Demo · play money"
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- status:
+  - progressbar "Connecting…"
+- button "select to enable accessibility for this content"
+
+## frames
+https://atata.games/games/slot_glifo_lighthouse/play
+https://api.spingogames.com/lobby/game?session=R
+https://d164rzlwabkghb.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## t+10s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+20s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+30s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+40s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+50s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+60s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+70s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+80s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+90s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+100s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+110s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+120s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+130s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+140s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+150s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+160s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+170s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+180s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+190s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+200s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+210s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+220s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+230s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+240s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+250s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+260s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+270s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+280s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+290s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+300s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+310s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+321s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+331s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"
+
+## t+341s
+- button "Sound off" [pressed]
+- button "Menu"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 0 USD Win 0 USD
+- button "Bet 1 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "Game currently unavailable.":
+  - heading "Game currently unavailable." [level=2]
+  - paragraph: Please try again later.
+- button "select to enable accessibility for this content"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - button "No"
+  - button "Yes"

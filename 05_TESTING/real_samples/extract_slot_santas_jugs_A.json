@@ -1,0 +1,32 @@
+{
+  "header": {
+    "model": "haiku",
+    "via": "Claude Code subagent that read one file with the prompt and the rules text, not the config",
+    "date": "2026-12-22",
+    "prompt": "F01_rules_extract_prompt_A.md",
+    "prompt_sha256": "9dd36a99f205cf696abb97176f9a73694707020a67d53f547ab262a2ffd9d855",
+    "text_sha256": "49e38c244defc70ba97755e4e05ef209a0644ad463afcfd1de0258fb65a820e6"
+  },
+  "facts": [
+    {
+      "field": "grid",
+      "value": "5×3",
+      "quote": "Game grid: 5×3, five reels with three symbols each."
+    },
+    {
+      "field": "lines",
+      "value": 20,
+      "quote": "a 5×3 slot with 20 fixed paylines"
+    },
+    {
+      "field": "max_win",
+      "value": 5000,
+      "quote": "Maximum win 5000× the bet"
+    },
+    {
+      "field": "max_multiplier",
+      "value": 5000,
+      "quote": "The maximum win of a single round is 5000× the bet."
+    }
+  ]
+}

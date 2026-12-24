@@ -1,0 +1,193 @@
+## level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Play":
+    - button "Loading 0%" [disabled]
+- button "ATATA CLUB"
+- button "Buy bonus"
+- button "Gamble" [disabled]
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Turbo"
+- button "Autoplay"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_milk/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3ni911mnttpty.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## t+10s
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "ATATA CLUB"
+- button "Buy bonus"
+- button "Gamble" [disabled]
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Turbo"
+- button "Autoplay"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## t+20s
+- button "ATATA CLUB"
+- button "Buy bonus" [disabled]
+- button "Gamble" [disabled]
+- button "Decrease bet" [disabled]
+- button "Skip"
+- button "Increase bet" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+- text: Balance 24,999.5 USD Win 0.00 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## t+30s
+- button "ATATA CLUB"
+- status: Free spins 1 /10
+- button "Gamble" [disabled]
+- button "Decrease bet" [disabled]
+- button "Skip" [disabled]
+- button "Increase bet" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+- text: Balance 24,999.5 USD Win 0.20 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## t+40s
+- button "ATATA CLUB"
+- status: Free spins 3 /10
+- button "Gamble" [disabled]
+- button "Decrease bet" [disabled]
+- button "Skip" [disabled]
+- button "Increase bet" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+- text: Balance 24,999.5 USD Win 1.35 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## t+50s
+- button "ATATA CLUB"
+- status: Free spins 5 /10
+- button "Gamble" [disabled]
+- button "Decrease bet" [disabled]
+- button "Skip" [disabled]
+- button "Increase bet" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+- text: Balance 24,999.5 USD Win 2.70 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## t+60s
+- button "ATATA CLUB"
+- status: Free spins 6 /10
+- button "Gamble" [disabled]
+- button "Decrease bet" [disabled]
+- button "Skip" [disabled]
+- button "Increase bet" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+- text: Balance 24,999.5 USD Win 2.70 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## t+70s
+- button "ATATA CLUB"
+- status: Free spins 7 /10
+- button "Gamble" [disabled]
+- button "Decrease bet" [disabled]
+- button "Skip" [disabled]
+- button "Increase bet" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+- text: Balance 24,999.5 USD Win 3.10 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## t+80s
+- button "ATATA CLUB"
+- status: Free spins 9 /10
+- button "Gamble" [disabled]
+- button "Decrease bet" [disabled]
+- button "Skip" [disabled]
+- button "Increase bet" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+- text: Balance 24,999.5 USD Win 3.55 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+
+## t+90s
+- button "ATATA CLUB"
+- status: Free spins 10 /10
+- button "Gamble" [disabled]
+- button "Decrease bet" [disabled]
+- button "Skip" [disabled]
+- button "Increase bet" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+- text: Balance 24,999.5 USD Win 10.55 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"

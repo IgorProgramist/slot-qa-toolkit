@@ -1,0 +1,13 @@
+[
+  {"id": "RJ-1", "verdict": "match"},
+  {"id": "RJ-2", "verdict": "not_observed"},
+  {"id": "RJ-3", "verdict": "match"},
+  {"id": "RJ-3b", "verdict": "match"},
+  {"id": "RJ-4", "verdict": "match"},
+  {"id": "RJ-5a", "verdict": "match"},
+  {"id": "RJ-5b", "verdict": "not_observed"},
+  {"id": "RJ-6b", "verdict": "not_observed"},
+  {"id": "RJ-10", "verdict": "match"},
+  {"id": "RJ-8", "verdict": "match"},
+  {"id": "RJ-9", "verdict": "match"}
+]

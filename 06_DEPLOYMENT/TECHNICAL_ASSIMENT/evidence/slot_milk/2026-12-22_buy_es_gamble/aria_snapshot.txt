@@ -1,0 +1,112 @@
+## level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Jugar":
+    - button "Cargando 9%" [disabled]
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Apostar" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Conectando…"
+
+## frames
+https://atata.games/games/slot_milk/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3ni911mnttpty.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press @743,718
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Apostar" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Tienda":
+  - banner:
+    - heading "Tienda" [level=2]
+    - text: SALDO
+    - button "Cerrar"
+  - article:
+    - button "Detalles":
+      - button "Detalles"
+      - paragraph: 3 Scatters · 10 giros gratis
+      - button "10 USD"
+  - article:
+    - button "Detalles":
+      - button "Detalles"
+      - paragraph: 4 Scatters · 15 giros gratis
+      - button "15 USD"
+  - article:
+    - button "Detalles":
+      - button "Detalles"
+      - paragraph: 4 Scatters · 15 giros gratis · Carga Wild
+      - button "30 USD"
+  - contentinfo:
+    - button "Decrease bet"
+    - text: Apuesta
+    - button "Increase bet"
+
+## after press 10 USD
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Apostar" [disabled]
+- button "Increase bet" [disabled]
+- button "Skip"
+- button "Decrease bet" [disabled]
+- button "Buy bonus" [disabled]
+- text: SALDO 24,990 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+
+## round over
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Apostar" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: SALDO 24,992.95 USD GANANCIA 2.95 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"

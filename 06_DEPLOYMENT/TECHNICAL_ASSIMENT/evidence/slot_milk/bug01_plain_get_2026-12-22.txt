@@ -1,0 +1,26 @@
+BUG-01 receipts: plain GET (curl), no browser. Host d3ni911mnttpty.cloudfront.net. Date 2026-12-22 02:36 +0200
+status content-type bytes path
+403 application/xml 111 assets/sym_H1-CryeI9kr.avif
+200 image/webp 44058 assets/sym_H1-CryeI9kr.webp
+403 application/xml 111 assets/sym_H2-nSHL5VoS.avif
+200 image/webp 50536 assets/sym_H2-nSHL5VoS.webp
+403 application/xml 111 assets/sym_M1-axf3T5dH.avif
+200 image/webp 52404 assets/sym_M1-axf3T5dH.webp
+403 application/xml 111 assets/sym_M2-BzbIr6q2.avif
+200 image/webp 49926 assets/sym_M2-BzbIr6q2.webp
+403 application/xml 111 assets/sym_W-zcm2pQAD.avif
+200 image/webp 53476 assets/sym_W-zcm2pQAD.webp
+403 application/xml 111 assets/button-1S8xYgTj.avif
+200 image/webp 32442 assets/button-1S8xYgTj.webp
+403 application/xml 111 assets/fx/transition/wanted.avif
+200 image/webp 154540 assets/fx/transition/wanted.webp
+403 application/xml 111 assets/fx/transition/tumbleweed_1.avif
+200 image/webp 143048 assets/fx/transition/tumbleweed_1.webp
+403 application/xml 111 assets/fx/transition/tumbleweed_2.avif
+200 image/webp 113294 assets/fx/transition/tumbleweed_2.webp
+403 application/xml 111 assets/bonus-intro/milk-road-mask-text.avif
+200 image/webp 20652 assets/bonus-intro/milk-road-mask-text.webp
+403 application/xml 111 assets/bonus-intro/milk-road-mask-metal.avif
+200 image/webp 31538 assets/bonus-intro/milk-road-mask-metal.webp
+control (a file that does not exist):
+403 application/xml 111 assets/this-file-surely-does-not-exist.avif

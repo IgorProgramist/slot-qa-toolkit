@@ -1,0 +1,875 @@
+## level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Play":
+    - button "Loading 0%" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_milk/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3ni911mnttpty.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## t+0s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## t+0s level 1
+- iframe
+
+## t+0s level 2
+- dialog:
+  - dialog "Play":
+    - button "Loading 0%" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## t+10s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## t+10s level 1
+- iframe
+
+## t+10s level 2
+- dialog:
+  - dialog "Play":
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+20s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+20s level 1
+- iframe
+
+## t+20s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+30s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+30s level 1
+- iframe
+
+## t+30s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble" [disabled]
+- button "Increase bet" [disabled]
+- button "Skip"
+- button "Decrease bet" [disabled]
+- button "Buy bonus" [disabled]
+- text: Balance 24,999.15 USD LAST WIN 0.15 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+
+## t+40s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+40s level 1
+- iframe
+
+## t+40s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble" [disabled]
+- button "Increase bet" [disabled]
+- button "Skip"
+- button "Decrease bet" [disabled]
+- button "Buy bonus" [disabled]
+- text: Balance 24,998.75 USD LAST WIN 0.10 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+
+## t+50s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+50s level 1
+- iframe
+
+## t+50s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+60s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+60s level 1
+- iframe
+
+## t+60s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+70s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+70s level 1
+- iframe
+
+## t+70s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+80s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+80s level 1
+- iframe
+
+## t+80s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+90s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+90s level 1
+- iframe
+
+## t+90s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+100s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+100s level 1
+- iframe
+
+## t+100s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+110s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+110s level 1
+- iframe
+
+## t+110s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+120s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+120s level 1
+- iframe
+
+## t+120s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+130s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+130s level 1
+- iframe
+
+## t+130s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+140s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+140s level 1
+- iframe
+
+## t+140s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+151s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+151s level 1
+- iframe
+
+## t+151s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+161s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+161s level 1
+- iframe
+
+## t+161s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+171s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+171s level 1
+- iframe
+
+## t+171s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+181s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+181s level 1
+- iframe
+
+## t+181s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+191s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+191s level 1
+- iframe
+
+## t+191s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+201s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+201s level 1
+- iframe
+
+## t+201s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+211s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+211s level 1
+- iframe
+
+## t+211s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+221s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+221s level 1
+- iframe
+
+## t+221s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+231s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+231s level 1
+- iframe
+
+## t+231s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+241s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+241s level 1
+- iframe
+
+## t+241s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+251s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+251s level 1
+- iframe
+
+## t+251s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+261s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+261s level 1
+- iframe
+
+## t+261s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+271s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+271s level 1
+- iframe
+
+## t+271s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+281s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+281s level 1
+- iframe
+
+## t+281s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## t+291s level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## t+291s level 1
+- iframe
+
+## t+291s level 2
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,999.05 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"

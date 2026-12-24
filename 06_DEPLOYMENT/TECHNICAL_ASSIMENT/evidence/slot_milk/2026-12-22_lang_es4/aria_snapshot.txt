@@ -1,0 +1,202 @@
+## level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Jugar":
+    - button "Cargando 0%" [disabled]
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Apostar" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Conectando…"
+
+## frames
+https://atata.games/games/slot_milk/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3ni911mnttpty.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Menú
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Apostar" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menú":
+  - heading "Menú" [level=2]
+  - heading "SONIDO" [level=3]
+  - text: Música
+  - switch "Música"
+  - text: Sonidos del juego
+  - switch "Sonidos del juego"
+  - heading "TECLADO" [level=3]
+  - text: Barra espaciadora para girar
+  - switch "Barra espaciadora para girar" [checked]
+  - heading "GENERAL" [level=3]
+  - button "Mis apuestas"
+  - button "Tabla de pagos"
+  - button "¿Cómo jugar?"
+  - button "ATATA CLUB"
+  - text: Desarrollado por
+  - img "ATATA Games"
+  - button "Cerrar"
+
+## after press Tabla de pagos
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Apostar" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Tabla de pagos":
+  - heading "Tabla de pagos" [level=2]
+  - paragraph: "Milk Runners: High Andes Heist es una tragaperras de 4×4 con 24 líneas de pago fijas sobre un cártel de la leche en los Altos Andes. Los rodillos los llevan Sheriff Bulldoginho, Rodrigo el gallo sicario, Kaira la llama y Luis el cerdo; el contrabando son botellas de leche, queso y cactus. Don Gato, el gato, es el Wild y sustituye a cualquier símbolo de juego. Isabela, la vaca, es el Scatter: tres o cuatro vacas activan los giros gratis Ruta de la leche, donde un símbolo de Carga se expande por todo el rodillo en cuanto cae. Los giros gratis se pueden reactivar sin límite o comprar. Un giro ganador del juego base sin giros gratis se puede doblar en Gato o Perro. También una ronda de giros gratis que pagó, si el giro que la inició tenía una línea ganadora. Premio máximo — 1000× la apuesta."
+  - button "Reglas generales"
+  - heading "Símbolos altos" [level=3]
+  - text: Sheriff Bulldoginho
+  - term: "4"
+  - definition: 12× · 6 USD
+  - term: "3"
+  - definition: 6× · 3 USD
+  - text: Rodrigo
+  - term: "4"
+  - definition: 8× · 4 USD
+  - term: "3"
+  - definition: 4× · 2 USD
+  - text: Luis, el cerdo
+  - term: "4"
+  - definition: 4× · 2 USD
+  - term: "3"
+  - definition: 2× · 1 USD
+  - text: Kaira, la llama
+  - term: "4"
+  - definition: 3× · 1.5 USD
+  - term: "3"
+  - definition: 1.5× · 0.75 USD
+  - heading "Símbolos bajos" [level=3]
+  - text: Botella de leche
+  - term: "4"
+  - definition: 0.8× · 0.4 USD
+  - term: "3"
+  - definition: 0.4× · 0.2 USD
+  - text: Queso
+  - term: "4"
+  - definition: 0.6× · 0.3 USD
+  - term: "3"
+  - definition: 0.3× · 0.15 USD
+  - text: Cactus
+  - term: "4"
+  - definition: 0.4× · 0.2 USD
+  - term: "3"
+  - definition: 0.2× · 0.1 USD
+  - paragraph: Los pagos de abajo son múltiplos de la apuesta total y se muestran para la apuesta actual. Scatter no tiene un pago propio.
+  - heading "Wild — Don Gato, el gato" [level=3]
+  - text: Don Gato
+  - term: "4"
+  - definition: 12× · 6 USD
+  - term: "3"
+  - definition: 6× · 3 USD
+  - list:
+    - listitem: Sustituye a cualquier símbolo de juego. No sustituye al Scatter.
+    - listitem: "Una línea se lee por el primer símbolo de juego desde la izquierda, y el Wild ocupa el lugar de ese símbolo. Ejemplo: Wild, Wild, Wild, Botella de leche paga como Botella de leche × 4 (0.8× la apuesta)."
+    - listitem: En los giros gratis, el Wild puede elegirse como símbolo de Carga.
+  - heading "Scatter — Isabela, la vaca" [level=3]
+  - paragraph: No tiene premios propios. 3 Scatters en tres rodillos distintos inician 10 giros gratis; 4 Scatters, uno en cada rodillo, inician 15. Cualquier fila. Como máximo puede caer un Scatter en un rodillo. El Scatter no participa en las líneas ganadoras. Las líneas ganadoras del giro que activó el bono se pagan como siempre.
+  - heading "24 líneas" [level=3]
+  - figure "1"
+  - figure "2"
+  - figure "3"
+  - figure "4"
+  - figure "5"
+  - figure "6"
+  - figure "7"
+  - figure "8"
+  - figure "9"
+  - figure "10"
+  - figure "11"
+  - figure "12"
+  - figure "13"
+  - figure "14"
+  - figure "15"
+  - figure "16"
+  - figure "17"
+  - figure "18"
+  - figure "19"
+  - figure "20"
+  - figure "21"
+  - figure "22"
+  - figure "23"
+  - figure "24"
+  - paragraph: Un premio son 3 o 4 símbolos iguales seguidos en una línea de pago, de izquierda a derecha, empezando en el primer rodillo. Solo paga la combinación más larga de una línea. Los premios de líneas distintas se suman.
+  - heading "Giros gratis Ruta de la leche" [level=3]
+  - list:
+    - listitem: 3 Scatters otorgan 10 giros gratis, 4 Scatters otorgan 15. La cuadrícula, las líneas y la tabla de pagos son las mismas que en el juego base. Las líneas ganadoras del giro que activa el bono se pagan.
+    - listitem: "Al inicio se elige al azar un símbolo de Carga, con las mismas probabilidades, entre cinco: Kaira la llama, Luis el cerdo, Sheriff Bulldoginho el perro, Rodrigo el gallo sicario o Don Gato el gato (Wild). Se mantiene hasta que termina el bono. Botella de leche, Queso y Cactus no pueden ser la Carga."
+    - listitem: Cada vez que el símbolo de Carga cae en un rodillo, todas las posiciones de ese rodillo pasan a ser el símbolo de Carga. Un Wild en ese rodillo sigue siendo Wild. Un Scatter en ese rodillo cuenta para la reactivación y después lo sustituye la Carga. Si la Carga es Don Gato el gato, el rodillo se llena de Wilds. Las líneas se evalúan después de la expansión.
+    - listitem: "Reactivación: 3 Scatters añaden 5 giros gratis, 4 Scatters añaden 7. No hay límite de reactivaciones."
+    - listitem: El bono termina cuando el contador de giros gratis llega a 0. Las ganancias de todos los giros se suman, se añaden al premio de la ronda y se pueden jugar al doble.
+  - heading "Compra de bono" [level=3]
+  - paragraph: El precio se descuenta del saldo. El giro inicial muestra con seguridad el número elegido de Scatters, y sus líneas ganadoras se pagan. Después, el bono sigue las reglas habituales, incluidas las reactivaciones y el juego de doblar. El tope de premio se aplica a la apuesta, no al precio de compra. La compra de bono no está disponible durante el juego automático y puede no estar disponible en algunas jurisdicciones.
+  - term: Standard
+  - definition: 20× · 10 USD. Exactamente 3 Scatters y 10 giros gratis. El símbolo de Carga se sortea al azar. El giro inicial paga.
+  - term: Premium
+  - definition: 30× · 15 USD. 4 Scatters y 15 giros gratis. El símbolo de Carga se sortea al azar. El giro inicial paga.
+  - term: Luxury
+  - definition: "60× · 30 USD. 4 Scatters y 15 giros gratis. La Carga es siempre Don Gato, el gato (Wild): cada rodillo en el que aparece se vuelve completamente wild."
+  - button "Premios grandes"
+  - button "Información del juego"
+  - button "Premio máximo"
+  - heading "Gato o Perro" [level=3]
+  - list:
+    - listitem: Tras un giro ganador del juego base sin giros gratis, puedes arriesgar ese premio. Tras los giros gratis puedes arriesgar el premio de la ronda si el giro que los inició tenía una línea ganadora y los giros gratis pagaron.
+    - listitem: "En cada paso: elige GATO o PERRO. La probabilidad de acertar es del 50 %, y un acierto paga ×2."
+    - listitem: Un fallo hace perder por completo el premio de la ronda.
+    - listitem: Hasta 3 pasos seguidos. El servidor termina el juego en el último paso o cuando el siguiente doble superaría la ganancia máxima.
+    - listitem: Cobrar se lleva en cualquier momento el importe en juego.
+    - listitem: Puedes cobrar en cualquier paso. Tras 60 segundos sin elegir, el importe actual se abona automáticamente.
+    - listitem: Un giro inicial sin línea ganadora no se arriesga. Si los giros gratis no pagan nada, no hay nada que arriesgar.
+    - listitem: Doblar no cambia el retorno teórico (RTP). El importe en juego no se suma al saldo hasta que termina el juego de doblar.
+  - button "Detalles"
+  - button "Atrás"
+  - button "Cerrar"

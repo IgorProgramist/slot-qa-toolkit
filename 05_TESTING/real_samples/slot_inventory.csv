@@ -1,0 +1,13 @@
+slot,title,model,version,build,rtp,volatility,grid,lines_ways,bonus_kinds,buy_modes,gamble,extras,parse,requests,http_403_until_config,status
+slot_milk,Milk Runners,4x4_24_lines,0.2.0,38156b41842a,0.96,medium,"4x[4, 4, 4, 4]",24 lines,freeSpins,bonus_standard 20.0; bonus_premium 30.0; bonus_luxury 60.0,3,,ok,44,0,ok
+slot_glifo_lighthouse,Glifo: Lighthouse,4x4_256_ways,0.2.0,68d4de3e633b,0.96,medium,"4x[4, 4, 4, 4]",256 ways,freeSpins; holdWin,bonus 15.0; holdwin 30.0,off,"ante, antes",ok,48,0,ok
+slot_santas_jugs,3 Santa’s Jugs,3x5_20_lines_pots,0.4.0,a9e74912d6e8,0.96,medium,"5x[3, 3, 3, 3, 3]",20 lines,holdWin,buy_S1 25.0; buy_S2 70.0; buy_S3 30.0; buy_S123 125.0,off,pots,ok,230,0,ok
+slot_christmas_coin,Christmas Coin,3x4_14_lines,0.1.0,9ddb1e7d207d,0.96,medium,"3x[4, 4, 4]",14 lines,freeSpins; holdWin,bonus 15.0; holdwin 30.0,off,"ante, antes",ok,98,0,ok
+slot_minotaur_temple,Temple of Minotaur,vs5joker,1.0.0,,0.965,,"5x[3, 3, 3, 3, 3]",5 lines,,,off,,ok,118,0,ok
+slot_sekhmets_jugs,3 Sekhmet's Jugs,3x5_20_lines_pots,0.4.0,a9e74912d6e8,0.96,medium,"5x[3, 3, 3, 3, 3]",20 lines,holdWin,buy_S1 25.0; buy_S2 70.0; buy_S3 30.0; buy_S123 125.0,off,pots,ok,124,0,ok
+slot_joker_256_ways,Joker 256 Ways,4x4_256_ways,0.2.0,68d4de3e633b,0.96,medium,"4x[4, 4, 4, 4]",256 ways,freeSpins; holdWin,bonus 15.0; holdwin 30.0,off,"ante, antes",ok,110,0,ok
+slot_glifo,GLIFO.EXE Ways,4x4_256_ways,0.2.0,68d4de3e633b,0.96,medium,"4x[4, 4, 4, 4]",256 ways,freeSpins; holdWin,bonus 15.0; holdwin 30.0,off,"ante, antes",ok,52,0,ok
+slot_joker_coin2,Joker Coin Extra Row,3x4_12_lines,0.6.0,0743b1e659e9,0.96,medium,"3x[4, 4, 4]",12 lines,freeSpins; holdWin,bonus 15.0; holdwin 30.0,off,"ante, antes",ok,124,0,ok
+slot_halloween_coin,Halloween Coin,3x4_14_lines,0.1.0,9ddb1e7d207d,0.96,medium,"3x[4, 4, 4]",14 lines,freeSpins; holdWin,bonus 15.0; holdwin 30.0,off,"ante, antes",ok,99,0,ok
+slot_joker_777,Joker 777,3x3_1_line,0.7.0,95277d3c0116,0.96,medium,not_observed,not_observed,,,off,,ConfigError: initial_state data is missing game.settings.grid.reels,94,0,config_error
+slot_joker_coin,Joker Coin,3x3_5_lines,0.10.0,6e74407893c1,0.96,medium,"3x[3, 3, 3]",5 lines,freeSpins; holdWin,bonus 20.0; holdwin 25.0,off,,ok,144,0,ok

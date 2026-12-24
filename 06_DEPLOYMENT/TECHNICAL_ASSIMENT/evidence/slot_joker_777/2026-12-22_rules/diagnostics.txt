@@ -1,0 +1,63 @@
+pressed: ["age gate: 18+","language: en","cookies: Reject","language: en","sound: No","press: Menu"]
+
+url: https://atata.games/games/slot_joker_777/play
+
+## level 0
+- banner:
+  - text: Joker 777 Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- complementary:
+  - text: "50"
+  - img "Max win"
+  - text: 12.5 7.5 5 4 3.5 3 2.5 2 1.5 1 0.5
+- img "Joker 777"
+- text: 1 winning line
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menu":
+  - heading "Menu" [level=2]
+  - heading "SOUND" [level=3]
+  - text: Music
+  - switch "Music"
+  - text: Game sounds
+  - switch "Game sounds"
+  - heading "KEYBOARD" [level=3]
+  - text: Spacebar for spin
+  - switch "Spacebar for spin" [checked]
+  - heading "GENERAL" [level=3]
+  - button "Free bets"
+  - button "My bets"
+  - button "How to play?"
+  - button "Back to home"
+  - text: Powered by
+  - img "ATATA Games"
+  - button "Close"
+
+## frames
+https://atata.games/games/slot_joker_777/play
+https://api.spingogames.com/lobby/game?session=R
+https://d28xgpeiu4ft2h.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fatata.games%2F
+
+## page errors
+(none)
+
+## window clicks that failed
+language: Apply: [2m      - <section class="_root_1hdfn_3">…</section> intercepts pointer events[22m

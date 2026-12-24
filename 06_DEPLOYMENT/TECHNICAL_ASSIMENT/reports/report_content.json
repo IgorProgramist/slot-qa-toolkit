@@ -1,0 +1,863 @@
+{
+  "title": "Тестування демо-слотів ATATA Games",
+  "subtitle": "Ігор Колодка · QA Engineer (Slots, AI-first)",
+  "summary": [
+    "Знайдено 14 багів: 2 High, 5 Medium та 7 Low. Записи раундів та перерахунок виграшів роблять мої інструменти, зібрані разом із Claude Code. Понад 10 років у розробці ігор, зокрема слотів.",
+    "Три слоти з різними механіками перевірені глибоко: Milk Runners, 3 Santa's Jugs та GLIFO.EXE Lighthouse. Інші дев’ять слотів перевірені коротшими прогонами.",
+    "Головне питання: у фріспінах двох слотів GLIFO бонуси платять більше, ніж за прочитанням правила «множник діє на шляхи через свій Wild» (BUG-02). Правило допускає й друге прочитання, тож потрібна відповідь математики.",
+    "Milk Runners іспанською обіцяє подвоєння після купленого бонусу, а англійською забороняє (BUG-04), а після природних фріспінів подвоєння не пропонує зовсім, хоча правила обіцяють (BUG-11).",
+    "На телефоні боком (підтверджено на реальному Android) та в низькому вікні кнопки вікна «Play with sound?» лежать за екраном і гру не запустити, доки телефон боком (BUG-07).",
+    "Не перевірено: ліміти купівлі, інші валюти, максимальний виграш, фрібети (у демо їх нема); історію та реплей дивився лише на Milk Runners. Також не перевірено: ставку чи купівлю при балансі, меншому за ціну, повільну мережу та зміну ставки, коли глечики вже частково наповнені."
+  ],
+  "intro": [
+    "Перевіряв публічні демо на atata.games з ігровими грошима. Реальних грошей та акаунтів не було.",
+    "Спершу зняв конфіг усіх 12 слотів. Далі вибрав три різні механіки: Milk Runners (лінії, фріспіни), 3 Santa's Jugs (Hold&Win) та GLIFO.EXE Lighthouse (256 шляхів, фріспіни з множниками).",
+    "Відео BUG-02, BUG-07 та BUG-15 лежать на їхніх картках Trello (посилання під кожним багом), записи гри надішлю на запит."
+  ],
+  "approach": [
+    "Запис обміну гри через WebSocket (Playwright): кожен запит та відповідь у файлі, секрети вирізані до запису. Запис нічого не змінює, крім перевірки відновлення, де тест сам обриває з’єднання.",
+    "Перевірка кожного записаного раунду кодом: ставка в межах, списання та зарахування балансу, виграш за пейтейблом (таблицею виплат), лічильник фріспінів, максимальний виграш.",
+    "Виграші на шляхах рахуються наново з видимого поля: кількість шляхів та множники вайлдів беруться з поля, а не з відповіді сервера.",
+    "Тест-кейси генеруються з конфігу та власного тексту правил кожного слота, з ключем правила як джерелом.",
+    "Пропущені виграші: 724 записаних полів у 12 слотах пораховані заново і звірені з оголошеними виграшами, розбіжностей 0 серед перевірених ліній (лінії з самих Wild та виплати без лінії не судяться). Конфіг Joker 777 не дає ліній та таблиці виплат, тому вони взяті з екрана та правил гри: 36 полів із записів перевірені. Це перевірка пропущених виграшів, а не зайвих виплат: різницю BUG-02 вона не ловить.",
+    "Серйозність: High (неправильні гроші або гру не запустити), Medium (поведінка чи числа не за правилами), Low (слово чи вигляд).",
+    "Інструменти мають автотести: pytest, node:test та Playwright на локальному сервері.",
+    "Інструменти писав разом із Claude Code: задачі, рішення та перевірка результатів мої."
+  ],
+  "bugs": [
+    {
+      "id": "BUG-02",
+      "line": "<b>BUG-02 (High), GLIFO.EXE:</b> у фріспінах виплата вища, ніж за основним прочитанням правила <code>rules.fs.sum</code>. {bonus_bad} з {bonuses} записаних бонусів, {wins_bad} з {wins} виграшів у раундах з бонусом, різниця {overpaid} USD при ставці 0.5 USD. Відтворюється, відео є. Правило має й друге прочитання: найімовірніше помиляється текст, а не математика. Потрібна відповідь математика.",
+      "slots": [
+        "slot_glifo",
+        "slot_glifo_lighthouse"
+      ],
+      "title": "GLIFO.EXE Lighthouse та Ways: виплата фріспінів не збігається з правилом про множники",
+      "severity": "High (виплата)",
+      "slot": "slot_glifo_lighthouse",
+      "status": "відтворено: фріспін-бонусів STORM SPINS з вищою виплатою {bonus_bad} з {bonuses}, виграшів із вищою виплатою {wins_bad} з {wins}; серйозність та правку вирішить відповідь математика",
+      "environment": "Chromium 161, Windows 11, ставка 0.5 USD. Раунди на дошках нижче (ulid): 01MADH7GX7RMY3P8SX2CSRS8XN, 01MADR3BHDP7GCRVW8B1NE4NNF та 01MAF2GA0NE11EDFMRR200BS0C (GLIFO.EXE Ways)",
+      "steps": [
+        "Відкрити демо GLIFO.EXE Lighthouse, ставка 0.5 USD.",
+        "Дочекатися STORM SPINS або купити їх у STORE за 7.5 USD.",
+        "Знайти фріспін, де на оплаченому барабані є сам символ виграшу та Wild із множником.",
+        "Порахувати виграш за шляхами: множник Wild брати тільки для шляхів, що проходять через нього."
+      ],
+      "expected": "Правило гри (rules.fs.sum): «For each way, the multipliers of all wilds within its paid length are added up, and the way pays × that sum». Прочитання А (вайлди на самому шляху), два приклади нижче: 3.75 та 3.30 USD. Прочитання Б (вайлди всіх оплачених барабанів): виплата гри правильна, тоді треба уточнити текст правила.",
+      "actual": "Заплачено 6.00 та 6.00 USD. Гра накладає множник Wild на всі шляхи виграшу: тому в наших двох прикладах заплачено 6.00 замість 3.75 та 3.30 USD за прочитанням А.",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_glifo_lighthouse/2026-12-22_bug02_video3/screenshots/way_x2_pays_1_00.png"
+      ],
+      "boards": [
+        {
+          "capture": "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_glifo_lighthouse/2026-12-22_live/frames.jsonl",
+          "seq": 99,
+          "step": 61
+        },
+        {
+          "capture": "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_glifo_lighthouse/2026-12-22_buy7/frames.jsonl",
+          "seq": 38,
+          "step": 23
+        },
+        {
+          "capture": "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_glifo/2026-12-22_spins30/frames.jsonl",
+          "seq": 195,
+          "step": 27
+        }
+      ],
+      "seen": "{bonus_bad} з {bonuses} записаних бонусів STORM SPINS; повторна перевірка: 2 з 3 нових купівель з вищою виплатою, вищу виплату дала й купівля того дня з прогону всіх слотів.",
+      "round_ids": [
+        "01MAFE7JX1N7HYHJ5NWQKS6XMY",
+        "01MADQSRBYD8A6795RDHX20XEV",
+        "01MADR3BHDP7GCRVW8B1NE4NNF",
+        "01MADRGPF5TWAAST19DHQCGJWF",
+        "01MADH7GX7RMY3P8SX2CSRS8XN",
+        "01MAE6DRHMV042PXCS6QRV19S6"
+      ],
+      "evidence": "Різниця з прочитанням А в записаних бонусах разом {overpaid} USD. Два множники гра додає (у двох записаних виграшах 4 + 2 = 6), а не перемножує. На знімку є другий Wild ×2 (перший барабан, тьмяний, поза підсвіченим шляхом): за прочитанням Б саме він дає ×4 та виплату 1.00, тоді неправий підпис «W 2 = ×2». Та сама різниця є на другому слоті з тією ж збіркою математики, GLIFO.EXE Ways: у природному бонусі H2×3 за прочитанням А 0.75 USD, заплачено 1.00 USD (третє поле нижче). Цифри в стані бага стосуються Lighthouse та основних записів. Разом із чотирма записаними купівлями (три повторні та одна з прогону всіх слотів) різниця є в 9 бонусах із 15 та у 19 виграшах зі 136, разом 12.10 USD (так рахує сторінка тест-кейсів). Для порівняння: Joker 256 Ways платить так само (множник на весь виграш символу) і саме так це описано в його правилах («the symbol's win is multiplied by that sum»), тому там це не баг. Екран гри сам це показує (знімок нижче з відео, купівля 01MAFE7JX1N7HYHJ5NWQKS6XMY, перший фріспін): підсвічено шлях з одним Wild ×2 та підпис «SHELL ×4 · W 2 = ×2 · 1.00». Базова виплата такого шляху 0.25 USD, з ×2 має бути 0.50. Під прочитанням Б сума 1.00 правильна, але тоді множник має бути ×4, а не ×2. Тобто підпис суперечить виплаті за будь-якого прочитання. Відео на картці Trello.",
+      "open_question": "Для математика: множник Wild діє лише на шляхи через свій Wild (прочитання А) чи на всі оплачені барабани (прочитання Б)? Найімовірніше помиляється текст правила, а не математика. Серйозність High і в такому разі: це правило про гроші та воно не збігається з виплатою."
+    },
+    {
+      "id": "BUG-07",
+      "line": "<b>BUG-07 (High), усі 12 слотів, низький екран:</b> вікно звуку не прокручується (колесо, перетягування та клавіші перевірені), на телефоні боком та у вікні 1280×480 кнопки за екраном. Обхід: відповісти у вікні, тримаючи телефон вертикально, потім повернути. З <code>overflow-y: auto</code> кнопки видно. Відтворено на реальному Android, в емуляції та у вікні 1280×480.",
+      "slots": [
+        "slot_christmas_coin",
+        "slot_glifo",
+        "slot_glifo_lighthouse",
+        "slot_halloween_coin",
+        "slot_joker_256_ways",
+        "slot_joker_777",
+        "slot_joker_coin",
+        "slot_joker_coin2",
+        "slot_milk",
+        "slot_minotaur_temple",
+        "slot_santas_jugs",
+        "slot_sekhmets_jugs"
+      ],
+      "title": "Телефон боком або низьке вікно: кнопки вікна звуку за екраном, гру не запустити (усі 12 слотів)",
+      "severity": "High (на телефоні боком гру не запустити; обхід: повернути вертикально)",
+      "slot": "slot_milk",
+      "status": "відтворено на реальному Android вручну, а також у Chromium: емуляція телефона та вікно 1280×480",
+      "environment": "Реальний Android-телефон: Milk Runners, альбомна орієнтація з відкриття. Емуляція розмірів телефонів боком (667×317, 844×332, 932×372) та вікно 1280×480 у Chromium 161, Windows 11: Milk Runners, 3 Santa's Jugs, GLIFO Lighthouse. Матриця вікон на всіх 12 слотах (емуляція та низьке вікно); прокрутка колесом, перетягуванням та клавішами перевірена на Temple of Minotaur 844×390",
+      "steps": [
+        "Відкрити демо, тримаючи телефон боком (або у вікні браузера 1280×480).",
+        "Пройти cookies, 18+ та вибір мови, дочекатися вікна «Play with sound?»."
+      ],
+      "expected": "Кнопки No та Yes видно або вікно прокручується.",
+      "actual": "Ігрова область 284 px (телефон) або 418 px (вікно), вміст вікна 496 px, кнопки на 448–496 px за екраном, прокрутки немає. Так само при другому заході. Якщо відповісти вертикально та лише тоді повернути телефон, гра працює. Причина: блок .sui-sound (position: absolute у фіксованій обгортці .slot-kit-prompt) не має overflow та правила для низького екрана. Виправлення перевірене: з overflow-y: auto кнопки видно (знімок 2). Знімок 1 показує, як є. Знімок 3: емуляція iPhone 13 боком. Прокрутка нічого не рухає: знімки після спроби на Milk Runners, 3 Santa's Jugs та GLIFO Lighthouse; колесо, перетягування та клавіші на Temple of Minotaur.",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/2026-12-22_landscape_flows/01_desktop_1280x480.png",
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/2026-12-22_landscape_flows/02_desktop_with_overflow_auto.png",
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/2026-12-22_landscape_sound/01_sound_window.png"
+      ],
+      "seen": "Повторилось на всіх 12 слотах в емуляції телефона боком; 1 перевірка на реальному Android. Без раунду: гру не запустити.",
+      "round_ids": []
+    },
+    {
+      "id": "BUG-04",
+      "line": "<b>BUG-04 (Medium), Milk Runners, іспанська:</b> правила обіцяють подвоєння після купленого бонусу, а англійські забороняють; також бракує умови про Wild, фрази «множників нема» та речення про server seed. Португальською так само зникла заборона подвоєння (за файлом перекладу).",
+      "slots": [
+        "slot_milk"
+      ],
+      "title": "Milk Runners: іспанські та португальські правила обіцяють подвоєння після купленого бонусу, англійські забороняють",
+      "severity": "Medium (правила про гроші різні в різних мовах)",
+      "slot": "slot_milk",
+      "status": "іспанський та англійський тексти прочитані на екрані гри, португальський лише у файлі мови. Після купленого бонусу Gamble не пропонувався (6 з 6), але після природних фріспінів теж ні (BUG-11), тому поведінка гри не показує, який із двох текстів правильний",
+      "environment": "Chromium 161, Windows 11",
+      "steps": [
+        "Відкрити демо Milk Runners англійською: Menu → Paytable та вікно «How to play».",
+        "Те саме мовою Español: Menú → Tabla de pagos та «¿Cómo jugar?».",
+        "Порівняти абзац про купівлю бонусу («The bonus starts» та «Empieza el bono»)."
+      ],
+      "expected": "Ті самі правила. Англійською: «Free spins, bonus buys and free bets are not gambled».",
+      "actual": "Іспанською після купленого бонусу: «al terminar se puede doblar» та «incluidas las reactivaciones y el juego de doblar». Там само немає умови «even if reading the wilds as the top symbol would pay more» (правило Wild), твердження «There are no multipliers» та речення про розкриття server seed. Португальською в тому самому абзаці: «o jogo de dobrar fica disponível no fim» (прочитано у файлі lang_pt, на екрані ще не бачив).",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/2026-12-22_proof/screenshots/10_press_see_not_gambled.png",
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/2026-12-22_proof2/screenshots/10_press_see_al_terminar_se_puede_doblar.png"
+      ],
+      "seen": "Прочитано на екрані 2 рази, іспанською та англійською. Без раунду: це текст правил.",
+      "round_ids": []
+    },
+    {
+      "id": "BUG-11",
+      "line": "<b>BUG-11 (Medium), Milk Runners:</b> після природних фріспінів гра не пропонує подвоєння, хоча правила обіцяють.",
+      "slots": [
+        "slot_milk"
+      ],
+      "title": "Milk Runners: після природних фріспінів гра не пропонує подвоєння, хоча правила обіцяють",
+      "severity": "Medium (гра поводиться не за правилами)",
+      "slot": "slot_milk",
+      "status": "два випадки з двох, кнопка на екрані неактивна; причина невідома",
+      "environment": "Chromium 161, Windows 11, ставки 10 USD та 0.5 USD (iPhone 13 в емуляції)",
+      "steps": [
+        "Відкрити демо Milk Runners, крутити до природних фріспінів, коли стартова комбінація платить по лінії.",
+        "Дочекатися кінця фріспінів та подивитися на кнопку Gamble."
+      ],
+      "expected": "Правила на екрані гри (таблиця виплат, «Gamble «Cat or Dog»»): «After free spins you may risk the round win when the spin that started them had a paying line and the free spins paid». Те саме каже вікно How to play.",
+      "actual": "Кнопка Gamble неактивна, у відповіді сервера нема пропозиції gamble. Раунд 1: ставка 10, стартова лінія 8.00, виграш 81.00 USD. Раунд 2: ставка 0.5, стартова лінія 0.20, виграш 10.55 USD. Після звичайного виграшу сервер пропонував gamble у 9 з 9 записаних випадків. Застереження: абзац про купівлю бонусу каже «Free spins, bonus buys and free bets are not gambled». Якщо це стосується й природних фріспінів, то суперечать самі правила. Застереження: звичайних виграшів понад 4.4× ставки в записах нема, а обидва випадки більші (8.1× та 21×), тож поріг за розміром виграшу теж не виключений.",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/2026-12-22_max_bet/screenshots/21_round_over.png"
+      ],
+      "seen": "2 з 2 природних фріспінів без пропозиції подвоєння.",
+      "round_ids": [
+        "01MAEJJHM3BK2YZFKFWVD7RRF1",
+        "01MAF9ECDHPB2W5V12GS721FE2"
+      ]
+    },
+    {
+      "id": "BUG-12",
+      "line": "<b>BUG-12 (Medium), Temple of Minotaur:</b> правила кажуть, що Goddess платить з двох, а платить з трьох.",
+      "slots": [
+        "slot_minotaur_temple"
+      ],
+      "title": "Temple of Minotaur: правила кажуть, що Goddess платить з двох, а платить з трьох",
+      "severity": "Medium (правила обіцяють виплату, якої нема)",
+      "status": "текст прочитаний у вікні гри, таблиця виплат і конфіг кажуть інше",
+      "environment": "Chromium 161, Windows 11, 1920×1080",
+      "steps": [
+        "Відкрити демо Temple of Minotaur, Menu → How to play?.",
+        "Прочитати абзац про лінії та порівняти з таблицею виплат Goddess (Menu → Paytable)."
+      ],
+      "expected": "Текст і таблиця кажуть те саме.",
+      "actual": "How to play: «Three or more matching symbols in a row pay; Goddess pays from two». У таблиці виплат та конфігу Goddess платить за 3, 4 та 5 (10, 100, 500 USD при ставці 0.5). За два платить тільки Horns. Той самий текст є у мовних файлах es, pt та uk.",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_minotaur_temple/2026-12-22_proof/screenshots/09_press_see_Goddess_pays_from_two.png",
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_minotaur_temple/2026-12-22_rules/screenshots/08_press_Paytable.png"
+      ],
+      "seen": "Той самий текст в обох переглядах. Без раунду: це текст правил.",
+      "round_ids": []
+    },
+    {
+      "id": "BUG-13",
+      "line": "<b>BUG-13 (Medium), Joker 256 Ways:</b> на кнопці Double Chance ×2, а в правилах 2.25×. За файлами перекладу та сама розбіжність у Christmas Coin та Halloween Coin.",
+      "slots": [
+        "slot_christmas_coin",
+        "slot_halloween_coin",
+        "slot_joker_256_ways"
+      ],
+      "title": "Joker 256 Ways: Double Chance обіцяє на кнопці ×2, а в правилах 2.25×",
+      "severity": "Medium (шанс бонусу в платному режимі названий по-різному)",
+      "status": "обидва числа видно у грі; яке з них відповідає математиці, не перевірено",
+      "environment": "Chromium 161, Windows 11, 1920×1080",
+      "steps": [
+        "Відкрити демо Joker 256 Ways і подивитись на перемикач Bonus Chance під барабанами (×2).",
+        "Відкрити Menu → How to play? → Double Chance."
+      ],
+      "expected": "Одне й те саме число на кнопці та в правилах.",
+      "actual": "На кнопці «BONUS CHANCE ×2». У How to play, розділ Double Chance: «Both bonuses trigger 2.25× more often»; те саме в Paytable та на стартовому вікні («2.25× chance to trigger VOLT SPINS or POWER COINS»). Ціна Double Chance за конфігом 1.5× ставки, а «×2» та «2.25×» це обіцяний шанс бонусу. За файлами перекладу та сама розбіжність у Christmas Coin та Halloween Coin: ANTE_HINT каже 2.25×, а HTP_ANTE_S2, PT_ANTE_2 та START_SCREEN_ABOUT кажуть 2×; на екрані там не перевірено.",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_joker_256_ways/2026-12-22_spins30/screenshots/38_round_over.png",
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_joker_256_ways/2026-12-22_proof2/screenshots/11_press_see_2_25.png"
+      ],
+      "seen": "Обидва числа видно щоразу на стартовому вікні та в правилах Joker 256 Ways. У Christmas Coin та Halloween Coin прочитано тільки у файлах перекладу. Без раунду: це текст.",
+      "round_ids": []
+    },
+    {
+      "id": "BUG-05",
+      "line": "<b>BUG-05 (Medium), Milk Runners, вірменська:</b> меню перекладене, а вся таблиця виплат з правилами англійська (<code>lang_hy.json</code> віддає 403). Написи меню при цьому вірменські, тож приходять не з цього файлу.",
+      "slots": [
+        "slot_milk"
+      ],
+      "title": "Milk Runners: вірменською меню перекладене, а правила та «How to play» англійські",
+      "severity": "Medium (запропонована мова без правил)",
+      "slot": "slot_milk",
+      "status": "видно в грі; /translations/lang_hy.json отримує 403",
+      "environment": "Chromium 161, Windows 11",
+      "steps": [
+        "Відкрити демо Milk Runners, мова Հայերեն.",
+        "Меню → «Ինչպե՞ս խաղալ» (як грати) або таблиця виплат."
+      ],
+      "expected": "Правила вірменською.",
+      "actual": "Кнопки та заголовки вірменські, увесь текст правил англійський. Файли lang_ka.json та lang_he.json теж отримують 403 (прямий запит); ці дві мови на екрані не перевірялися.",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/2026-12-22_lang_hy5/screenshots/09_press__.png"
+      ],
+      "seen": "Видно щоразу вірменською. Без раунду: це текст правил.",
+      "round_ids": []
+    },
+    {
+      "id": "BUG-03",
+      "line": "<b>BUG-03 (Low), 3 Santa's Jugs, іспанська:</b> слово «calcetín» узгоджується як жіночого роду щонайменше в 12 рядках.",
+      "slots": [
+        "slot_santas_jugs"
+      ],
+      "title": "3 Santa's Jugs, іспанська: «calcetín» узгоджено як слово жіночого роду",
+      "severity": "Low (локалізація)",
+      "slot": "slot_santas_jugs",
+      "status": "видно в грі; той самий зворот щонайменше в 12 рядках мовного файла",
+      "environment": "Chromium 161, Windows 11",
+      "steps": [
+        "Відкрити демо 3 Santa's Jugs, мова Español.",
+        "Menú → ¿Cómo jugar?, прокрутити до кроків 5 та 6."
+      ],
+      "expected": "«al calcetín», «los tres calcetines», «otro calcetín», «esos calcetines».",
+      "actual": "На екрані: «a el calcetín» (замість «al»), «Cualquier otra calcetín», «las tres calcetines», «Esas calcetines». У таблиці виплат «Una calcetín», у мовному файлі також «las calcetines» та «se une a ella» про calcetín.",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_santas_jugs/2026-12-22_lang_es6/screenshots/10_press_see_a_el_calcet_n.png",
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_santas_jugs/2026-12-22_lang_es6/screenshots/11_press_see_las_tres_calcetines.png"
+      ],
+      "seen": "Видно щоразу, коли відкривав іспанські вікна. Без раунду: це текст.",
+      "round_ids": []
+    },
+    {
+      "id": "BUG-06",
+      "line": "<b>BUG-06 (Low), 3 Santa's Jugs, українська:</b> «Шкарпетка не можна наповнити понад повний; зайвий золото утрачається».",
+      "slots": [
+        "slot_santas_jugs"
+      ],
+      "title": "3 Santa's Jugs, українська: три граматичні помилки в одному реченні таблиці виплат",
+      "severity": "Low (локалізація)",
+      "slot": "slot_santas_jugs",
+      "status": "видно в грі",
+      "environment": "Chromium 161, Windows 11",
+      "steps": [
+        "Відкрити демо 3 Santa's Jugs, мова Українська (у вікні мови її нема серед «Favorites»: рядок «English ›», список «All»).",
+        "Меню → Таблиця виплат → «Символи шкарпеток»."
+      ],
+      "expected": "«Шкарпетку не можна наповнити понад повну; зайве золото утрачається.»",
+      "actual": "«Шкарпетка не можна наповнити понад повний; зайвий золото утрачається.»",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_santas_jugs/2026-12-22_lang_uk/screenshots/11_press_see_.png"
+      ],
+      "seen": "Видно в обох переглядах українською. Без раунду: це текст.",
+      "round_ids": []
+    },
+    {
+      "id": "BUG-08",
+      "line": "<b>BUG-08 (Low), Halloween Coin:</b> файли заставок бонусу віддають 403, на екрані ще не бачено.",
+      "slots": [
+        "slot_halloween_coin"
+      ],
+      "title": "Halloween Coin: 7 файлів заставок бонусів відсутні на сервері (403)",
+      "severity": "Low (що бачить гравець замість них, ще не перевірено)",
+      "status": "серверна знахідка: відтворено у записах прогонів та прямими запитами; саму заставку бонусу не бачив",
+      "environment": "Chromium 161, Windows 11",
+      "steps": [
+        "Відкрити демо Halloween Coin з DevTools → Network.",
+        "Дочекатися завантаження та відфільтрувати статус 403."
+      ],
+      "expected": "Кожен файл, який просить гра, існує.",
+      "actual": "403 на 7 файлів .webp із assets/hc/hw-intro та assets/hc/fs-intro (logo_halloween_coin, logo_spooky_spins, logo_coin_cauldron, hw_sweeper, hw_payer, hw_collector; logo_halloween_coin лежить в обох папках). Прямий запит дає те саме, як і для png, avif та вигаданого імені: файлів немає. На відміну від BUG-01, копії в іншому форматі не знайдено. Ті самі 7 файлів відсутні й у профілі mobile-portrait: прямими запитами перевірені 14 адрес, усі 403. Ймовірна причина (припущення): це зайві ассети, посилання на які не прибрали з коду.",
+      "seen": "У 16 з 18 записів Halloween Coin (разом із запусками без ставки та повторними перевірками) є відмови у файлах; прямі запити: 14 з 14 адрес отримують 403. Знімка нема: саму заставку бонусу не бачив. Без раунду: це файли.",
+      "round_ids": []
+    },
+    {
+      "id": "BUG-10",
+      "line": "<b>BUG-10 (Low), усі 12 слотів:</b> різний формат грошей на одному екрані (ставка «0.5 USD», баланс від нуля до двох знаків).",
+      "slots": [
+        "slot_christmas_coin",
+        "slot_glifo",
+        "slot_glifo_lighthouse",
+        "slot_halloween_coin",
+        "slot_joker_256_ways",
+        "slot_joker_777",
+        "slot_joker_coin",
+        "slot_joker_coin2",
+        "slot_milk",
+        "slot_minotaur_temple",
+        "slot_santas_jugs",
+        "slot_sekhmets_jugs"
+      ],
+      "title": "Різний формат грошей на одному екрані та між слотами",
+      "severity": "Low (вигляд)",
+      "status": "видно на знімках спінів усіх 12 слотів",
+      "environment": "Chromium 161, Windows 11",
+      "steps": [
+        "Відкрити 3 Sekhmet's Jugs, крутити до виграшу 0.20.",
+        "Порівняти баланс та «Last win»; те саме в Joker 777."
+      ],
+      "expected": "Суми в USD завжди з двома знаками: 24,988.80 та 0.00.",
+      "actual": "Баланс «24,988.8 USD» поруч із «Last win 0.20 USD»; у Joker 777 «Win 0 USD». На знімках після спінів те саме на всіх 12 слотах: ставка «0.5 USD», баланс із нулем, одним або двома знаками.",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_sekhmets_jugs/2026-12-22_spins30/screenshots/38_round_over.png",
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_joker_777/2026-12-22_spins30/screenshots/37_round_over.png"
+      ],
+      "seen": "Видно на знімках спінів на всіх 12 слотах. Без раунду: це формат чисел.",
+      "round_ids": []
+    },
+    {
+      "id": "BUG-01",
+      "line": "<b>BUG-01 (Low), Milk Runners:</b> 11 запитів файлів .avif віддають 403; видимого дефекту я не знайшов.",
+      "slots": [
+        "slot_milk"
+      ],
+      "title": "Milk Runners: 11 запитів файлів AVIF отримують 403",
+      "severity": "Low (зайві запити; видимого дефекту немає)",
+      "status": "серверна знахідка: підтверджено прямими запитами",
+      "environment": "Chromium 161, Windows 11",
+      "steps": [
+        "Відкрити демо Milk Runners з DevTools → Network.",
+        "Дочекатися завантаження та відфільтрувати статус 403."
+      ],
+      "expected": "Кожен файл, який просить гра, існує.",
+      "actual": "11 файлів .avif отримують 403, так само як неіснуючий файл: 9 атласів анімації кота та 2 маски інтро бонусу (cat-an-a0, cat-an-c0, cat-bw-a0, cat-bw-c0, cat-fs-a0, cat-fs-c0, cat-idle-a0, cat-idle-c0, cat-shared-c0, milk-road-mask-metal, milk-road-mask-text). WebP-копії кожного відповідають 200 (прямі запити). У першому записі відмовлялись також символи, кнопка та переходи; зараз вони віддаються. Ймовірна причина (припущення): у коді лишились посилання на зайві ассети, яких на сервері вже нема.",
+      "seen": "Прямі запити: 11 файлів AVIF отримують 403. У записах Milk Runners ці 11 відмов щоразу. Знімка нема: це запити файлів, на екрані їх не видно. Без раунду: це файли, а не ставки.",
+      "round_ids": []
+    },
+    {
+      "id": "BUG-14",
+      "line": "<b>BUG-14 (Low), Milk Runners:</b> іспанською кроки в «¿Cómo jugar?» починаються англійським «Step».",
+      "slots": [
+        "slot_milk"
+      ],
+      "title": "Milk Runners іспанською: кроки в «¿Cómo jugar?» починаються англійським «Step»",
+      "severity": "Low (локалізація)",
+      "status": "видно в грі; слова «Step» нема в мовному файлі, тож припущення: воно зашите в код",
+      "environment": "Chromium 161, Windows 11, 1920×1080",
+      "steps": [
+        "Відкрити демо Milk Runners мовою Español.",
+        "Menú → ¿Cómo jugar?, прогорнути до будь-якого кроку."
+      ],
+      "expected": "Заголовки кроків іспанською повністю, наприклад «Paso 1».",
+      "actual": "«Step 1. Abre la compra de bono», «Step 2. Elige una opción», «Step 3. Empieza el bono»: назва перекладена, а слово «Step» англійське.",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/2026-12-22_proof2/screenshots/10_press_see_al_terminar_se_puede_doblar.png"
+      ],
+      "seen": "Видно щоразу в іспанському «¿Cómo jugar?». Без раунду: це текст.",
+      "round_ids": []
+    },
+    {
+      "id": "BUG-15",
+      "line": "<b>BUG-15 (Low), Milk Runners:</b> екран подвоєння іспанською наполовину англійський: «GAMBLE», «CAT OR DOG», «COLLECT».",
+      "slots": [
+        "slot_milk"
+      ],
+      "title": "Milk Runners іспанською: екран подвоєння наполовину англійський",
+      "severity": "Low (локалізація на екрані з грошима)",
+      "slot": "slot_milk",
+      "status": "видно в грі іспанською; у файлі lang_es значення GAMBLE_* англійські, у lang_pt теж (португальською на екрані ще не дивився)",
+      "environment": "Chromium у вбудованому браузері, Windows 11, 1920×1080",
+      "steps": [
+        "Відкрити демо Milk Runners мовою Español, відповісти «No» на вікно звуку.",
+        "Крутити, доки не буде виграшу в базовій грі.",
+        "Натиснути кнопку подвоєння (кубик) біля кнопки спіну."
+      ],
+      "expected": "Увесь екран подвоєння іспанською, як підписи «Ganancia actual» та «Ganancia si aciertas».",
+      "actual": "Заголовки «GAMBLE» та «CAT OR DOG», кнопки «CAT», «DOG» та «COLLECT» англійські; іспанські тільки два підписи сум.",
+      "images": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/2026-12-23_gamble_es/screenshots/gamble_es.jpg"
+      ],
+      "seen": "Бачив 2 рази: два виграші та два відкриття подвоєння (знімок і відео на картці). Без раунду: фрейми не записувались.",
+      "round_ids": []
+    }
+  ],
+  "overview": {
+    "slots": "TOOLS/ws_capture/slots.public.json",
+    "captures": "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/{slot}/*/frames.jsonl"
+  },
+  "slots": [
+    {
+      "slug": "slot_milk",
+      "badge": [
+        "warning",
+        "Gamble після фріспінів не пропонується (BUG-11)"
+      ],
+      "verdict": "Три типи бонусу (Standard, Premium, Luxury) куплені та перевірені, природний тригер випав в емуляції телефона, розбіжностей у виплатах не знайдено. Обрив зв’язку під час бонусу гра пережила: раунд відновився та завершився. Після природних фріспінів гра не пропонує Gamble всупереч правилам (BUG-11).",
+      "captures": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/*/frames.jsonl"
+      ],
+      "cases": "06_DEPLOYMENT/TECHNICAL_ASSIMENT/reports/test_cases_slot_milk.csv",
+      "sample_cases": [
+        "TC-MILK-707127",
+        "TC-MILK-73419d",
+        "TC-MILK-ff7c6f"
+      ],
+      "rules": {
+        "lang": "05_TESTING/real_samples/lang_en_milk.json",
+        "A": "05_TESTING/real_samples/extract_slot_milk_A.json",
+        "B": "05_TESTING/real_samples/extract_slot_milk_B.json"
+      },
+      "notes": [
+        "Бонусів записано вісім: куплені Standard чотири рази (по 10 USD, серед них з обривом зв’язку та іспанською), Premium (15 USD) та Luxury (30 USD) на ставці 0.5 USD. Ще два випали самі. В одному записі раунд не закрив наш інструмент, сам результат бонусу там повний.",
+        "Зарахування виграшу купленого бонусу перевірене за повідомленням сервера balance після раунду: 21 з 21 на трьох слотах збігаються. Ще в одному раунді повідомлення не прийшло."
+      ]
+    },
+    {
+      "slug": "slot_santas_jugs",
+      "badge": [
+        "warning",
+        "Неповно: природний тригер Hold&Win не перевірений"
+      ],
+      "verdict": "Усі чотири види купівлі Hold&Win (Multi, Expand, Boost Gift та Santa’s Sack) пройшли до кінця, ціна та списання збігаються. Суму виграшу Hold&Win код окремо не перераховував. Обрив зв’язку посеред Hold&Win гра пережила: раунд відновився. Природний тригер бонусу не випав, тож вердикт про реліз неповний.",
+      "captures": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_santas_jugs/*/frames.jsonl"
+      ],
+      "cases": "06_DEPLOYMENT/TECHNICAL_ASSIMENT/reports/test_cases_slot_santas_jugs.csv",
+      "sample_cases": [
+        "TC-SANTAS_JUGS-6bc4df",
+        "TC-SANTAS_JUGS-a9c530"
+      ],
+      "rules": {
+        "lang": "05_TESTING/real_samples/lang_en_santas.json",
+        "A": "05_TESTING/real_samples/extract_slot_santas_jugs_A.json",
+        "B": "05_TESTING/real_samples/extract_slot_santas_jugs_B.json"
+      },
+      "notes": [
+        "Куплено по 0.5 USD ставки: Multi 12.5 USD, Expand 35 USD, Boost 15 USD, Santa’s Sack 62.5 USD. Ціна кожного збігається з конфігом та списаним балансом."
+      ]
+    },
+    {
+      "slug": "slot_glifo_lighthouse",
+      "badge": [
+        "critical",
+        "Не готово до релізу (BUG-02)"
+      ],
+      "verdict": "Не готово до релізу, доки математика не відповість: виплата у фріспінах вища, ніж за основним прочитанням правила rules.fs.sum (BUG-02). За другим прочитанням гра права, тоді треба переписати правило.",
+      "captures": [
+        "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_glifo_lighthouse/*/frames.jsonl"
+      ],
+      "cases": "06_DEPLOYMENT/TECHNICAL_ASSIMENT/reports/test_cases_slot_glifo_lighthouse.csv",
+      "sample_cases": [
+        "TC-GLIFO_LIGHTHOUSE-1e8390",
+        "TC-GLIFO_LIGHTHOUSE-a271bb"
+      ],
+      "rules": {
+        "lang": "05_TESTING/real_samples/lang_en_glifo_lighthouse.json",
+        "A": "05_TESTING/real_samples/extract_slot_glifo_lighthouse_A.json",
+        "B": "05_TESTING/real_samples/extract_slot_glifo_lighthouse_B.json"
+      },
+      "notes": [
+        "STORM SPINS: один випав сам, решта куплені по 7.5 USD (15 × ставка). Купівлі зроблені, щоб відтворити дефект, тож це не оцінка частоти.",
+        "Виграш, де Wild ×1 стоїть поруч з іншим множником, не випадав, тож чи додається ×1 у суму, не перевірено.",
+        "Hold The Light куплений по 15 USD (30 × ставка): ціна та списання збігаються, сума монет дорівнює виплаті.",
+        "Обрив зв’язку під час STORM SPINS: раунд відновився та завершився, BUG-02 повторився і в ньому."
+      ]
+    }
+  ],
+  "coverage": [
+    [
+      "Сховище браузера",
+      "імена ключів localStorage і sessionStorage на сторінці демо: токенів сесії чи персональних даних в іменах нема",
+      "частково: значення та сховище гри не читались"
+    ],
+    [
+      "Історія, реплеї, автоспін, турбо, фрібети",
+      "Milk Runners, вручну: «My bets» сходиться з балансом, повтор раунду працює, автоспін стартує без налаштувань і зупиняється, турбо вмикається",
+      "частково: один слот; фрібетів у демо нема"
+    ],
+    [
+      "Базова гра: ставки, баланс, виграші",
+      "записані раунди всіх 12 слотів перевірені кодом; 30-спінові прогони на ставці 0.5 USD у 9 слотах без поглибленої перевірки",
+      "частково"
+    ],
+    [
+      "Bet limits",
+      "ставки 0.1 та 10 USD пройдені по одному спіну на трьох слотах (10 USD це максимум Milk Runners та 3 Santa’s Jugs; у третьому, GLIFO Lighthouse, максимум 30 USD, його не запускали); ліміти купівлі не запускались",
+      "частково"
+    ],
+    [
+      "Бонуси та фріспіни",
+      "GLIFO: природні та куплені фріспіни, Hold The Light; Milk: три типи куплених бонусів; Santa's: чотири куплені Hold&Win; природний тригер у GLIFO та Milk, у Santa's не випав",
+      "частково"
+    ],
+    [
+      "Rules vs math",
+      "виграші проти пейтейбла та правил; конфіг гри не є PAR-аркушем (розрахунком математики)",
+      "частково"
+    ],
+    [
+      "Win cap",
+      "у записах стеля виграшу жодного разу не досягалась, поведінка на ній не перевірена",
+      "не перевірено"
+    ],
+    [
+      "Buy bonus",
+      "усі кнопки купівлі трьох слотів: ціна та списання",
+      "перевірено"
+    ],
+    [
+      "Чесність (provably fair)",
+      "у записах хеш server seed у відповіді на спін той самий, що оголошений, nonce росте на 1; seed серії спінів не розкривався, тож результат жодного спіну не перерахований (розкривається лише seed подвоєння)",
+      "частково"
+    ],
+    [
+      "Тексти та локалізація",
+      "англійські правила в кейсах; іспанські, українські та вірменські прочитані на екрані чи у файлах мов (BUG-03, BUG-04, BUG-05, BUG-06)",
+      "частково"
+    ],
+    [
+      "Пристрої та браузери",
+      "Chromium на всіх 12 слотах. Firefox та Edge: по одному спіну на кожному з 12 слотів, розбіжностей у грошах нема (Halloween у Firefox пройшов з другого разу: інструмент не встиг закрити вікно звуку). iPhone 13 в емуляції; боком гра не стартує (BUG-07). Safari не перевірений: тестова збірка WebKit під Windows не має Web Audio, сторінка в ній не запускається",
+      "частково"
+    ],
+    [
+      "Currencies",
+      "демо дає тільки USD та ігнорує валюту в адресі",
+      "недоступно на демо"
+    ],
+    [
+      "Reconnect, друга вкладка",
+      "обрив зв’язку під час бонусу на трьох слотах; друге вікно тієї ж сесії на Milk: старе вікно показує «Limit on active sessions!». Повільна мережа та обрив під час автоспіну не перевірялись",
+      "частково"
+    ],
+    [
+      "Autoplay, Turbo, Gamble, історія, реплей",
+      "На Milk Runners вручну: автоспін зупиняється, турбо вмикається (швидкість не міряна), історія та реплей працюють; Gamble: BUG-11",
+      "частково"
+    ],
+    [
+      "Freebets",
+      "демо не видає безкоштовних ставок",
+      "недоступно на демо"
+    ],
+    [
+      "Чекліст та тест-кейси",
+      "релізний чекліст нижче та тест-кейси 12 слотів на окремій сторінці QA_TEST_CASES: написані всі, пройдена лише частина, статус та причина біля кожного",
+      "частково"
+    ],
+    [
+      "Баг-репорти",
+      "14 багів з кроками та середовищем; знімки до всіх, крім BUG-01 та BUG-08 (це запити файлів, на екрані їх не видно); схеми виграшних полів до BUG-02, відео до BUG-02, BUG-07 та BUG-15",
+      "готово"
+    ],
+    [
+      "AI у перевірці правил",
+      "два читання моделлю на три слоти, цитати та числа перевіряє код",
+      "зроблено"
+    ],
+    [
+      "Автоматизація",
+      "запис гри, купівля бонусу, перевірка раундів, генератор кейсів, звіт, черга прогонів, перевірки по 12 слотах, Postman-колекція",
+      "працює, вкрита тестами"
+    ]
+  ],
+  "checklist": "06_DEPLOYMENT/TECHNICAL_ASSIMENT/reports/release_checklist_uk.md",
+  "questions": [
+    "Автоспін у демо стартує без вибору кількості спінів та без лімітів програшу. Так і в бойовій версії, чи ліміти вмикає оператор?",
+    "Joker Coin: у купленому бонусі фріспіни не крутяться самі, кожен треба запускати кнопкою спіну (перевірено вручну), а на Joker Coin Extra Row купівлі дограють самі. Це задумано? У правилах про це не сказано.",
+    "3 Santa’s Jugs: в обох записаних купівлях бонусу з трьома глечиками (62.5 USD) у консолі з’являється «Cannot read properties of null (reading 'set')». Бонус дограє, видимого дефекту я не помітив.",
+    "GLIFO: фраза rules.fs.sum «multipliers of all wilds within its paid length» означає вайлди на самому шляху чи всі вайлди на оплачених барабанах? Гра робить друге, а «a wild in several ways applies its multiplier to each of them» та вступ правил читаються як перше.",
+    "GLIFO: правило про символ шляху каже, що шлях тільки з вайлдів не платить. Коли на барабані 1 є і символ і Wild, гра платить і такий шлях. Чи варто уточнити текст?",
+    "Milk Runners: чи можна подвоїти виграш природних фріспінів? Вступ правил каже так, а розділ про купівлю бонусу пише «Free spins, bonus buys and free bets are not gambled».",
+    "GLIFO: у магазині плитки без назв STORM SPINS та HOLD THE LIGHT, хоча правила називають їх так. Це задумано?",
+    "Подвоєння: чи пропонується воно після платних фріспінів під час автоспіну, після Hold and Win з виграшем та коли виграш досяг стелі? Ці три випадки на демо перевірити не вдалось.",
+    "Big Wins у куплених бонусах: лише правила Milk Runners кажуть, що пороги рахуються в цінах купівлі. В інших слотах такого рядка нема. Приклад: у 3 Santa’s Jugs купівля за 62.5 USD виграла 51.50 USD (103 ставки), за таблицею це MEGA WIN, а я бачив лише TOTAL WIN. Пороги в куплених бонусах усюди рахуються від ціни?",
+    "Відновлення після обриву: правила Milk Runners не називають строку, інші 11 ігор обіцяють відновлення протягом години. Який строк у Milk Runners?"
+  ],
+  "tools": [
+    {
+      "name": "Новий слот",
+      "command": "py -3.14 -I TOOLS/qa_tools/new_slot.py <slot> <folder>",
+      "what": "складає чергу всіх прогонів нового слота, нічого не запускає"
+    },
+    {
+      "name": "Сторож змін",
+      "command": "py -3.14 -I TOOLS/qa_tools/watch.py compare",
+      "what": "показує, чи змінились білд, конфіг чи переклади"
+    },
+    {
+      "name": "Перевірка перекладу моделлю",
+      "command": "py -3.14 -I TOOLS/qa_tools/proofread.py check <slot> <lang> <answers.json>",
+      "what": "лишає тільки знахідки з цитатою, яка є у файлі"
+    },
+    {
+      "name": "Картки багів",
+      "command": "py -3.14 -I TOOLS/qa_tools/cards.py",
+      "what": "тексти карток Trello з того самого опису, що й звіт"
+    },
+    {
+      "name": "Вердикти по екрану",
+      "command": "py -3.14 -I TOOLS/test_cases/verdict_page.py page <suffix> <check> <bug>",
+      "what": "знімки 12 слотів поруч, вердикт одним вибором"
+    },
+    {
+      "name": "Баг на слоті",
+      "command": "py -3.14 -I TOOLS/test_cases/dashboard.py",
+      "what": "таблиця багів по слотах зі знімками"
+    },
+    {
+      "name": "Короткий звіт",
+      "command": "py -3.14 -I TOOLS/report_build/short.py <content.json> <out.html> <out.pdf>",
+      "what": "дві сторінки з тих самих даних"
+    },
+    {
+      "name": "run_live",
+      "command": "py -3.14 -I TOOLS/run_live.py <slot> --spins 3",
+      "what": "пауза, живий прогін, звіт, перевірка на секрети"
+    },
+    {
+      "name": "capture",
+      "command": "node TOOLS/ws_capture/capture.mjs --wait-for-gate --press \"...\"",
+      "what": "запис фреймів, стартові вікна, спіни, купівля бонусу, відео"
+    },
+    {
+      "name": "run_bonuses",
+      "command": "py -3.14 -I TOOLS/run_bonuses.py <slot> [--drop-after-spin MS]",
+      "what": "усі куплені бонуси слота однією командою, з відео та перевіркою"
+    },
+    {
+      "name": "inventory",
+      "command": "py -3.14 -I TOOLS/slot_inventory/inventory.py",
+      "what": "таблиця конфігів усіх слотів"
+    },
+    {
+      "name": "testcase_gen",
+      "command": "py -3.14 -I TOOLS/testcase_gen/generate.py <frames> <slot> <out.csv>",
+      "what": "тест-кейси з конфігу та правил"
+    },
+    {
+      "name": "rules_check",
+      "command": "py -3.14 -I TOOLS/rules_check/rules_check.py ...",
+      "what": "факти з тексту правил (дві відповіді однієї моделі) перевіряються за цитатою та порівнюються з конфігом"
+    },
+    {
+      "name": "evidence_scan",
+      "command": "py -3.14 -I TOOLS/common/evidence_scan.py <folder>",
+      "what": "секрети в доказах перед комітом"
+    },
+    {
+      "name": "run_all",
+      "command": "py -3.14 -I TOOLS/test_cases/run_all.py",
+      "what": "перевірки відомих багів і правил по всіх 12 слотах"
+    },
+    {
+      "name": "night_queue",
+      "command": "py -3.14 night_queue.py <jobs> <ledger>",
+      "what": "черга живих прогонів із таймаутами та стопом на 429"
+    },
+    {
+      "name": "newman",
+      "command": "newman run atata_static.postman_collection.json --delay-request 2000",
+      "what": "Postman-колекція публічних файлів 12 слотів"
+    },
+    {
+      "name": "run_tests",
+      "command": "py -3.14 -I TOOLS/run_tests.py",
+      "what": "усі тести інструментів однією командою"
+    }
+  ],
+  "ai": [
+    "Два читання моделлю з різними промптами витягують із тексту правил числа з дослівною цитатою, а код звіряє їх із конфігом. Правила про поведінку до числа не зводяться, тому їх я перетворюю на перевірку записаних раундів разом із AI-асистентом: так правило про множник стало перерахунком виграшів із видимого поля та знайшлась різниця BUG-02.",
+    "Два читачі на моделі Claude Haiku з різними промптами прочитали тексти правил трьох слотів окремо один від одного та без доступу до конфігу гри. Числа в тексті підставлені з конфігу, як у самій грі. Кожна відповідь мусить мати дослівну цитату.",
+    "Код перевіряє цитату та чи число стосується саме цього поля. На всіх трьох слотах читачі віднесли «1000× / 5000× ставки» до грошового ліміту виграшу: код відкинув усі шість таких відповідей.",
+    "Число, яке гра підставляє в текст із конфігу, позначається «лише розміщення»: збіг показує, що воно стоїть у правильному реченні, а не що воно правильне.",
+    "«Не названо жодною» це переважно таблиця виплат та ліміти ставок: гра малює їх окремо, у реченнях правил цих чисел нема. Виплати звіряє перевірка раундів за пейтейблом із конфігу."
+  ],
+  "limits": [
+    "Номера BUG-09 нема: перевірка відео показала кадр переходу, а не дефект, тому я його зняв.",
+    "Тексти правил є шаблонами, тож порівняння тексту з конфігом ловить переважно число не в тому реченні.",
+    "Перевірки раунду звіряють виграші, які заявив сервер. Пропущені виграші шукає окрема перевірка поля: вона не судить лінії з самих Wild та виплати без лінії.",
+    "У слотах із монетами (GLIFO, Christmas, Halloween, Joker) суму монет Hold&Win та Hold The Light код звіряє з виплатою. У 3 Santa's Jugs та Sekhmet суму виграшу Hold&Win код не перераховує.",
+    "Бонус, який мав запуститись і не запустився, код ловить за кількістю Scatter на першому полі спіну. Повторні запуски всередині бонусу так не перевіряються.",
+    "Перевірка раунду читає зарахування виграшу з наступного спіну. Після купленого бонусу такого спіну нема, тому там зарахування звірене окремо за повідомленням сервера balance.",
+    "Множник лінії, заявлений лише сервером, не вважається підтвердженим.",
+    "«Не спостерігалось» здебільшого означає, що нема з чим звірити: у відповіді спіну нема поля валюти, у раунді нема тригера фріспінів, після останнього раунду нема наступного балансу.",
+    "RTP не вимірював: записано лише кілька сотень спінів. При припущеному розкиді 10 ставок на спін та довірі 95% для точності ±1 п.п. треба близько 3,8 млн спінів.",
+    "Телефони перевірялись емуляцією Chromium. На реальному Android вручну перевірене тільки вікно звуку (BUG-07 там відтворюється)."
+  ],
+  "not_tested": [
+    "Історія купівель, реплей бонусу, автоспін під час бонусу та швидкість турбо.",
+    "Повний перебір меж ставки та ліміти купівлі (пройдено лише по одному спіну на 0.1 та 10 USD).",
+    "Інші валюти: демо дає тільки USD та ігнорує валюту в адресі.",
+    "Максимальний виграш (не досягався).",
+    "Safari та запис на реальних телефонах.",
+    "Безкоштовні ставки (у демо їх нема); історія, реплей, Autoplay та Turbo лише на Milk Runners.",
+    "Відновлення після перезавантаження всієї сторінки (демо дає нового гравця) та баланс нижчий за ціну купівлі (демо дає 25,000 USD).",
+    "Режим Double Chance: у жодному записі з ним не крутили, тож ставка 1.5× та виплати в цьому режимі не перевірені."
+  ],
+  "sections": [
+    {
+      "title": "Текст правил проти поведінки: що перевірено на записах",
+      "intro": "Кожен рядок: твердження з правил чи конфігу, чим перевірене та вердикт. Тут тільки те, для чого є записані раунди.",
+      "items": [
+        "GLIFO, «the multipliers of all wilds within its paid length are added up»: поле фріспіна перераховане кодом. Додавання підтверджене (4 + 2 = 6). Які вайлди входять у суму: за прочитанням А розбіжність у 6 з 11 бонусів (BUG-02).",
+        "GLIFO, Milk: кількість фріспінів за числом скатерів та повторні запуски, зіграно стільки, скільки нараховано: у записаних бонусах збігається.",
+        "Усі три слоти: кожен заявлений виграш на лінії чи шляху дорівнює значенню з таблиці виплат × ставка: збігається, крім BUG-02.",
+        "Усі три слоти: списана ставка дорівнює ставці × ціні режиму (звичайний спін та куплені бонуси): збігається.",
+        "Milk, Santa’s, GLIFO: раунд виплачує рівно суму виграшів своїх кроків (Hold&Win: у GLIFO звірено суму монет, у Santa’s суму код не рахує): збігається.",
+        "Обрив зв’язку під час бонусу: раунд не губиться: збігається на трьох слотах.",
+        "Хеш server seed до спіну той самий, що у відповіді, nonce росте на 1: збігається. Чи відповідає seed результату: не перевірено, seed серії не розкривався. Seed подвоєння в одному записі збігся з оголошеним хешем.",
+        "Gamble не пропонувався після купленого бонусу (6 з 6) та після природних фріспінів (2 з 2), хоча в другому випадку правила його обіцяють (BUG-11). Максимальний виграш обрізає раунд: не перевірено."
+      ]
+    },
+    {
+      "title": "Поза чеклистом: негативне тестування, відновлення, дослідницькі сесії",
+      "intro": "Перевірки понад чеклист. Кожна з них окремим рядком із фактом є на сторінці тест-кейсів та в QA_pipeline.",
+      "items": [
+        "Подвійний клік по Spin (Milk Runners, 3 Santa’s Jugs) та по кнопці купівлі (Milk Runners): щоразу одна ставка.",
+        "Два швидкі натискання в подвоєнні: один вибір. Зміна ставки під час фріспінів (Joker Coin): кнопки заблоковані.",
+        "Обрив зв’язку в базовому спіні, одразу після купівлі, посеред фріспінів (Milk Runners) та в Hold The Light (GLIFO Lighthouse): раунд дограний, баланс сходиться.",
+        "Вісім дослідницьких сесій на Milk Runners (сесію про малий баланс на демо не провести): під час анімацій, поворот, інша вкладка, меню під час бонусу, турбо та автоспін (18 раундів, баланс сходиться з історією до копійки).",
+        "Перезавантаження ігрового вікна посеред фріспінів: той самий фріспін, виграш та баланс (перезавантаження всієї сторінки дає нового гравця). Не вдалось перевірити: інші валюти, малий баланс, реальний пристрій (блокування та дзвінок)."
+      ]
+    },
+    {
+      "title": "Автоматизація тестів",
+      "intro": "Що перевіряється автоматично та чим. Подробиці в QA_pipeline, колекція Postman додана окремим файлом.",
+      "items": [
+        "pytest: тести Python-інструментів (кадри, гроші, правила, переклади, звіти, секрети).",
+        "node:test: дрібні частини JavaScript без браузера.",
+        "Playwright: інструмент запису в справжньому браузері проти локальної копії гри для тестів.",
+        "Перевірки по 12 слотах: баг, знайдений на одному, скрипт шукає на кожному.",
+        "Черга живих прогонів: спіни, правила, магазин та розміри вікна кожного слота одним запуском із паузами.",
+        "Postman-колекція в Newman: 130 запитів, 344 перевірки, 71 червона перевірка у 40 запитах. Це 25 адрес ассетів із відповіддю 403 (11 з BUG-01 та 14 з BUG-08), 3 мови Milk Runners із 403 (про hy це BUG-05) та 12 перекладів без частини ключів (3 Santa’s Jugs, Sekhmet’s Jugs, Joker Coin). Пропущені там ярлики, назви та діапазони чисел; на екрані (3 Santa’s Jugs, іспанська) вони показані англійською, тому багом це не називаю.",
+        "AI-процес: специфікація, план, тест перед кодом, агенти-перевіряльники, доля кожної знахідки."
+      ]
+    },
+    {
+      "title": "Переклади: що перевіряється автоматично",
+      "intro": "Гра завантажує для кожної мови файл «ключ: текст», тому переклади порівнюються ключ за ключем. Файлів перекладу: 93. Англійських ключів: 1933. Пропущених значень: 152 (це ярлики, назви та діапазони чисел, не правила про гроші).",
+      "items": [
+        "Файл мови, якої нема: Milk Runners hy, ka, he віддають 403 (BUG-05).",
+        "Пропущені ключі: 3 Santa’s Jugs, Sekhmet’s Jugs, Joker Coin. Це лише ярлики, назви та діапазони чисел; на екрані (3 Santa’s Jugs, іспанська) вони показані англійською, порожніх місць нема.",
+        "Числа в перекладі проти англійських: усі 12 слотів пройшли.",
+        "Різні числа про одне й те саме: BUG-13 (шанс бонусу), BUG-12 (з якої кількості платить символ).",
+        "Заборона подвоєння, яка зникла в перекладі: BUG-04 (іспанська та португальська).",
+        "Помилки в словах: список відомих помилок (BUG-03, BUG-06). Словникової орфографії нема, нову помилку спершу знаходить читання.",
+        "Ключі з правилами про гроші (HTP_*, PT_*, ANTE_HINT) важливіші за ярлики: саме там знайдені BUG-04, BUG-12 та BUG-13.",
+        "Усі перевірки написані на Python, мають тести pytest та входять у пайплайн; цифри цього розділу рахує код."
+      ]
+    },
+    {
+      "title": "Мій перший тиждень на проєкті",
+      "intro": "План на п’ять днів із першим слотом. Мета тижня: один реальний реліз перевірений за чеклістом, з чесним списком «не перевірено».",
+      "items": [
+        "День 1. Читаю GDD та математику слота. Складаю чекліст і кейси: з конфігу їх уже робить генератор, із GDD твердження витягує AI з дослівною цитатою, а я перевіряю кожне.",
+        "День 2. Прохожу слот руками разом із командою. Дізнаюсь про stage, форсовані раунди, формат баг-репортів і хто приймає фікси.",
+        "День 3. Перевірки раунду на stage: запис WebSocket, виплати, баланс, reconnect. Прошу PAR-аркуш та форсовані раунди: максимальний виграш, два вайлди з множниками, природний тригер.",
+        "День 4. Правила та переклади: модель читає тексти двічі з різними промптами, код звіряє числа з конфігом, інструмент вичитки проходить усі мови.",
+        "День 5. Список питань CPO та математику. Чернетка «воріт релізу»: що мусить бути зеленим, щоб слот пішов у прод."
+      ]
+    },
+    {
+      "title": "Що я будуватиму з AI",
+      "intro": "Вже є в коді: запис гри, перевірка раундів, купівля бонусів, звірка правил двома читаннями моделі, вичитка перекладів, перевірка вікон на 11 розмірах, черга прогонів. Нижче план, якого в коді ще немає.",
+      "items": [
+        "Figma проти зібраного слота: кадри з Figma та ті самі стани в браузері на однаковому розмірі. Тексти порівнює код (читання тексту з canvas потребує OCR-бібліотеки, її ще не підключено). Геометрію перевіряє піксельна різниця з маскою барабанів. AI пояснює відмінності. Текст на canvas читається зі знімка, тому сумнівне дивиться людина.",
+        "GDD проти гри: кожне твердження GDD в таблиці з цитатою та перевіркою на записаних раундах. Окремий список «є в грі, а в GDD немає».",
+        "Spine та canvas: список анімацій зі skeleton JSON проти GDD (win, big win, anticipation, idle), відсутні вкладення, кадри на кожну подію гри, FPS та пам’ять після довгої серії спінів.",
+        "Аналіз логів: WebSocket, console та HTTP усіх прогонів групуються за видом помилки з порівнянням із попереднім білдом. AI пише чернетку баг-репорту, людина підтверджує в грі.",
+        "Бібліотека раундів-пасток: кожен баг стає записаним прикладом. Новий слот у перший день проходить усі старі пастки, тож чекліст росте з багів, а не з пам’яті.",
+        "Ворота релізу (план, ще не запускалось): GitHub Actions на кожен білд stage ганяє матрицю слот × режим × мова × розмір і видає GO або NO-GO. «Не спостерігалось» по пункту базового чекліста блокує реліз так само, як розбіжність."
+      ]
+    }
+  ],
+  "tamper": {
+    "intro": "Щоб «розбіжностей нема» щось значило, у копіях записів навмисно псується відповідь сервера та вся перевірка запускається знову. Де «Спіймано» менше за «Разів», там перевірка чогось не бачить.",
+    "captures": [
+      "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/2026-12-22_live/frames.jsonl",
+      "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/2026-12-22_buy_luxury/frames.jsonl",
+      "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_glifo_lighthouse/2026-12-22_live/frames.jsonl"
+    ],
+    "names": {
+      "win in the answer +0.10": "Виплата у відповіді +0.10",
+      "stake twice as large": "Списана ставка вдвічі більша",
+      "balance 0.50 lower": "Баланс на 0.50 менший",
+      "one win of a step +0.10, with its total": "Один виграш кроку +0.10 разом із підсумком",
+      "a win step missing": "Зник крок з виграшем",
+      "a win missing from the steps and from the payout": "Виграш зник із кроків та з виплати",
+      "free spin total +1": "Нарахований один зайвий фріспін",
+      "bet, stake and win ten times larger than asked": "Ставка, списання та виграш удесятеро більші за замовлені",
+      "a step total +5.00, its own wins unchanged": "Підсумок кроку +5.00, а виграші кроку ті самі",
+      "a triggered bonus that never starts": "Запущений бонус зник повністю"
+    }
+  },
+  "short": {
+    "not_filed": [["Christmas Coin: кнопка PLAY накриває напис «LAST WIN» (спершу BUG-09)", "Відео показало, що це кадр переходу, близько 0.3 с. Баг знятий."], ["У перекладах бракує ключів англійського", "На екрані (3 Santa’s Jugs, іспанська) такі написи показані англійською без порожніх місць."], ["Іврит: меню не віддзеркалене, абзац правил вирівняний ліворуч", "Щоб назвати це дефектом, потрібна людина, яка читає івритом."], ["13 розбіжностей у перевірці виграшів", "Помилялась наша перевірка, а не гра. Перевірку виправлено."]],
+    "top": [
+      {
+        "id": "BUG-02",
+        "line": "GLIFO: у фріспінах гра платить більше, ніж за основним прочитанням правила про множники Wild. Це гроші, тому перше питання до математика."
+      },
+      {
+        "id": "BUG-07",
+        "line": "На телефоні боком кнопки вікна звуку за екраном на всіх 12 слотах (емуляція; на реальному Android перевірений Milk Runners); обхід: повернути телефон вертикально."
+      },
+      {
+        "id": "BUG-04",
+        "line": "Milk Runners: іспанською (на екрані) та португальською (у файлі перекладу) правила обіцяють подвоєння після купленого бонусу, англійською забороняють."
+      }
+    ],
+    "picture": "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_glifo_lighthouse/2026-12-22_bug02_video3/screenshots/way_x2_pays_1_00.png",
+    "questions": [
+      "GLIFO: фраза",
+      "Milk Runners: чи",
+      "Joker Coin:"
+    ],
+    "board": "https://trello.com/b/GkHvw3cF/atata-qa-demo",
+    "cards": {
+      "BUG-01": "https://trello.com/c/WumeSiV2",
+      "BUG-02": "https://trello.com/c/hS4gPxoS",
+      "BUG-03": "https://trello.com/c/IjpuEcCm",
+      "BUG-04": "https://trello.com/c/p02pqAAr",
+      "BUG-05": "https://trello.com/c/aRdT62Aw",
+      "BUG-06": "https://trello.com/c/CXYxZMNG",
+      "BUG-07": "https://trello.com/c/imq3vOyF",
+      "BUG-08": "https://trello.com/c/WY8CO69C",
+      "BUG-10": "https://trello.com/c/dGQNNKuA",
+      "BUG-11": "https://trello.com/c/HA6ESkL9",
+      "BUG-12": "https://trello.com/c/NQFPWua8",
+      "BUG-13": "https://trello.com/c/KgMRIYwI",
+      "BUG-14": "https://trello.com/c/BMNpYPRw",
+      "BUG-15": "https://trello.com/c/tXE0zAhF"
+    },
+    "rounds": {
+      "BUG-02": "01MADH7GX7RMY3P8SX2CSRS8XN",
+      "BUG-11": "01MAEJJHM3BK2YZFKFWVD7RRF1, 01MAF9ECDHPB2W5V12GS721FE2"
+    },
+    "notes": [
+      "Демо на віртуальні гроші, а не stage; 12 слотів. Кроки та докази кожного бага (знімки до всіх, крім BUG-01 та BUG-08) є в повному звіті ATATA_QA_report_uk.pdf.",
+      "Понад чеклист перевірені подвійний клік, обрив зв’язку, іврит, вісім дослідницьких сесій та вичитка перекладів; нового бага з грошима вони не показали, знайшовся BUG-15 (екран подвоєння іспанською наполовину англійський)."
+    ]
+  }
+}

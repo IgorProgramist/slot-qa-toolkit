@@ -1,0 +1,124 @@
+{
+  "slot": "slot_milk",
+  "variant": "iphone13_land",
+  "steps": [
+    "cookies: Reject",
+    "age gate: 18+",
+    "language: en",
+    "language: Apply"
+  ],
+  "page": {
+    "inner": "750x342",
+    "screen": "390x844",
+    "screenType": "portrait-primary",
+    "windowOrientation": 0,
+    "mediaLandscape": true,
+    "coarse": true
+  },
+  "frame": {
+    "inner": "750x284",
+    "screen": "390x844",
+    "screenType": "portrait-primary",
+    "windowOrientation": 0,
+    "mediaLandscape": true,
+    "coarse": true
+  },
+  "buttons": [
+    {
+      "text": "No",
+      "top": 448,
+      "bottom": 496
+    },
+    {
+      "text": "Yes",
+      "top": 448,
+      "bottom": 496
+    }
+  ],
+  "boxes": [
+    {
+      "className": "slot-kit-prompt",
+      "height": 284,
+      "scrollHeight": 496,
+      "display": "block",
+      "direction": "row",
+      "overflowY": "visible"
+    },
+    {
+      "className": "sui-sound",
+      "height": 284,
+      "scrollHeight": 496,
+      "display": "flex",
+      "direction": "column",
+      "overflowY": "visible"
+    }
+  ],
+  "rules": [
+    {
+      "where": "",
+      "css": ".sui-sound { position: absolute; inset: 0px; z-index: var(--sui-z-prompt); display: flex; flex-direction: column; align-items: center; padding: calc(env(safe-area-inset-top,0px) + var(--sui-space-6)) var(--sui-space-6) calc(var(--sui-safe-bottom) + var(--sui-space-6)); box-sizing: border-box; background: var(--sui-sound-bg); color: var(--sui-text); font-family: var(--sui-font); text-align: center;"
+    },
+    {
+      "where": "",
+      "css": ".sui-sound[data-state=\"closed\"] { animation: sui-fade-out var(--sui-dur-slower) var(--sui-ease) both; }"
+    },
+    {
+      "where": "",
+      "css": ".sui-sound__content { flex: 1 1 0%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sui-space-3); max-width: 320px; }"
+    },
+    {
+      "where": "",
+      "css": ".sui-sound__title { margin: var(--sui-space-6) 0 0; font-size: var(--sui-fs-title); line-height: var(--sui-lh-lead); font-weight: 700; }"
+    },
+    {
+      "where": "",
+      "css": ".sui-sound__message { margin: 0px; font-size: var(--sui-fs-md); line-height: var(--sui-lh-md); color: var(--sui-text-muted); }"
+    },
+    {
+      "where": "",
+      "css": ".sui-sound__actions { width: min(100%, 360px); }"
+    },
+    {
+      "where": "",
+      "css": ".sui-sound__viz { --_inner: 56px; --_max: 52px; position: relative; width: calc((var(--_inner) + var(--_max)) * 2); height: calc((var(--_inner) + var(--_max)) * 2); flex: 0 0 auto; }"
+    },
+    {
+      "where": "",
+      "css": ".sui-sound__bar { --_dur: calc(var(--sui-sound-bar-dur) * var(--_k, 1)); position: absolute; left: 50%; bottom: 50%; width: var(--sui-space-1); height: var(--_max); border-radius: var(--sui-space-1); background: color-mix(in oklch,var(--sui-accent),white var(--_mix)); opacity: var(--_alpha); transform-origin: 50% 100%; transform: translate(-50%) rotate(var(--_a)) translateY(calc(var(--_inner) * -1"
+    },
+    {
+      "where": "",
+      "css": ".sui-sound__core { position: absolute; inset: calc(var(--_max) + var(--sui-space-2)); display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle,color-mix(in srgb,var(--sui-accent) 22%,transparent),transparent 72%); color: var(--sui-text); }"
+    },
+    {
+      "where": "",
+      "css": ".sui-sound__note { display: grid; place-items: center; width: 40%; height: 40%; }"
+    },
+    {
+      "where": "",
+      "css": ".sui-sound__note svg { width: 100%; height: 100%; }"
+    },
+    {
+      "where": "",
+      "css": ".sui-sound__ring { position: absolute; inset: calc(var(--_max) + var(--sui-space-2)); border-radius: 50%; border: var(--sui-stroke-w) solid var(--sui-accent); opacity: 0; animation: sui-sound-ring calc(var(--sui-sound-bar-dur) * 4) var(--sui-ease) infinite; }"
+    },
+    {
+      "where": "(prefers-reduced-motion: reduce)",
+      "css": ".sui-sound__bar { animation: auto ease 0s 1 normal none running none; transform: translate(-50%) rotate(var(--_a)) translateY(calc(var(--_inner) * -1)) scaleY(.6); }"
+    },
+    {
+      "where": "(prefers-reduced-motion: reduce)",
+      "css": ".sui-sound__ring { animation: auto ease 0s 1 normal none running none; }"
+    },
+    {
+      "where": "",
+      "css": ".slot-kit-prompt { position: fixed; inset: 0px; z-index: 1000; pointer-events: none; }"
+    },
+    {
+      "where": "",
+      "css": ".slot-kit-prompt .sui-sound { pointer-events: auto; }"
+    }
+  ],
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "clickable": false
+}

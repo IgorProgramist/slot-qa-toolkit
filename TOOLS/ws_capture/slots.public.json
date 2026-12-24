@@ -1,0 +1,16 @@
+{
+  "slots": [
+    {"slug": "slot_milk", "url": "https://atata.games/games/slot_milk/play"},
+    {"slug": "slot_glifo_lighthouse", "url": "https://atata.games/games/slot_glifo_lighthouse/play"},
+    {"slug": "slot_santas_jugs", "url": "https://atata.games/games/slot_santas_jugs/play"},
+    {"slug": "slot_christmas_coin", "url": "https://atata.games/games/slot_christmas_coin/play"},
+    {"slug": "slot_minotaur_temple", "url": "https://atata.games/games/slot_minotaur_temple/play"},
+    {"slug": "slot_sekhmets_jugs", "url": "https://atata.games/games/slot_sekhmets_jugs/play"},
+    {"slug": "slot_joker_256_ways", "url": "https://atata.games/games/slot_joker_256_ways/play"},
+    {"slug": "slot_glifo", "url": "https://atata.games/games/slot_glifo/play"},
+    {"slug": "slot_joker_coin2", "url": "https://atata.games/games/slot_joker_coin2/play"},
+    {"slug": "slot_halloween_coin", "url": "https://atata.games/games/slot_halloween_coin/play"},
+    {"slug": "slot_joker_777", "url": "https://atata.games/games/slot_joker_777/play"},
+    {"slug": "slot_joker_coin", "url": "https://atata.games/games/slot_joker_coin/play"}
+  ]
+}

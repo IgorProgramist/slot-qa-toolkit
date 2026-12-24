@@ -1,0 +1,45 @@
+pressed: ["age gate: 18+","language: en","cookies: Reject","language: en","sound: No","Play"]
+
+url: https://atata.games/games/slot_joker_coin/play
+
+## level 0
+- banner:
+  - text: Joker Coin Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Bonus Buy"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin" [disabled]
+- button "Decrease bet"
+- text: Balance reconnecting… Win 1 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- alertdialog "No internet connection!":
+  - heading "No internet connection!" [level=2]
+  - paragraph: Please check your connection and try again
+  - button "Refresh"
+
+## frames
+https://atata.games/games/slot_joker_coin/play
+https://api.spingogames.com/lobby/game?session=R
+https://d2rxhu63gu6m05.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## page errors
+console: WebSocket connection to 'wss://api.spingogames.com/socket.io/?EIO=4&transport=websocket' failed: Error in connection establishment: net::ERR_INTERNET_DISCONNECTED
+console: WebSocket connection to 'wss://api.spingogames.com/socket.io/?EIO=4&transport=websocket' failed: Error in connection establishment: net::ERR_INTERNET_DISCONNECTED
+
+## window clicks that failed
+language: Apply: locator.click: Timeout 1500ms exceeded. | Call log: | [2m  - waiting for getByRole('dialog').filter({ has: getByRole('heading', { name: /language/i }) }).getByRole('button', { name: /^apply$/i }).first()[22m
