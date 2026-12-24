@@ -85,6 +85,8 @@ def reasons_without_case(data: dict) -> dict[str, str]:
         skip("REL-2.1 REL-2.2 REL-2.3", "у конфігу слота нема фріспінів")
     elif not config.retrigger:
         skip("REL-2.2", "у конфігу слота нема ретригера")
+    if not (data["game"].get("gambleEnabled") and config.gamble_attempts):
+        skip("REL-2.7", "подвоєння вимкнене в конфігу слота")
     if not (has_fs or has_hw):
         skip("REL-2.4 REL-2.5 REL-2.6 REL-2.6a", "у слота нема бонусів")
     if not has_hw:
@@ -110,7 +112,8 @@ def generate_cases(slot: str, data: dict, lang: dict | None = None, files: list[
     keys: set[str] = set()
 
     def add(feature: str, source: str, steps: str, expected: str, priority: str = "High", precondition: str = OPEN,
-            tag: str = "") -> None:
+            tag: str = "",
+            also: str = "") -> None:
         key = f"{feature}|{source}" + (f"|{tag}" if tag else "")
         if key in keys:
             raise ValueError(f"two cases with one key: {key}")
@@ -118,7 +121,7 @@ def generate_cases(slot: str, data: dict, lang: dict | None = None, files: list[
         number = hashlib.sha1(key.encode("utf-8")).hexdigest()[:6]
         rows.append(dict.fromkeys(COLUMNS, "") | {
             "id": f"TC-{slot.removeprefix('slot_').upper()}-{number}", "key": key, "feature": feature,
-            "requirement_source": source, "precondition": precondition, "steps": steps, "expected_exact": expected,
+            "requirement_source": source + also, "precondition": precondition, "steps": steps, "expected_exact": expected,
             "priority": priority, "status": "not_run", "human_verified": "no",
         })
 
@@ -217,7 +220,7 @@ def generate_cases(slot: str, data: dict, lang: dict | None = None, files: list[
         f"Максимальний виграш раунду {_n(config.max_multiplier)} × ставка (при {_n(bet)} {cur}: {_n(config.max_multiplier * bet)} {cur})", "Medium")
     if game.get("gambleEnabled") and config.gamble_attempts:
         add("gamble", "initial_state gambleEnabled, gambleMaxAttempts", "Після виграшного спіну натиснути «Gamble», вибрати варіант і повторювати",
-            f"Вгаданий крок подвоює суму, невгаданий обнуляє; не більше {config.gamble_attempts} кроків")
+            f"Вгаданий крок подвоює суму, невгаданий обнуляє; не більше {config.gamble_attempts} кроків", also="; REL-2.7")
         add("gamble", "initial_state gambleEnabled" + ("; lang_en.json GR_5, GR_8" if "GR_5" in lang else ""), "Під час кроку Gamble натиснути забрати виграш",
             "Виграш зараховується на баланс один раз", "Medium")
     if game.get("freeBetsEnabled"):

@@ -485,6 +485,8 @@ test('screenshots are in page pixels, so a point read from them is the point to 
 });
 
 test('a visible window is always full screen', async ({}, testInfo) => {
+  // The virtual screen of a Linux runner has no window manager: nothing can maximise a window there.
+  test.skip(!!process.env.CI && process.platform === 'linux', 'no window manager on the CI screen; runs on every local run');
   const result = await capture({ url: BASE, outDir: testInfo.outputPath('run'), spins: 0, headed: true, ...FAST });
   const [inner, available] = result.window;
   expect(inner).toBeGreaterThanOrEqual(available - 20);

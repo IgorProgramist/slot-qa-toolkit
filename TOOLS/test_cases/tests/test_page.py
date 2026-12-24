@@ -138,7 +138,7 @@ def test_the_extra_tab_lists_every_case() -> None:
 
     html = page.render([], rows)
 
-    assert 'data-tab="extra">Поза чеклистом</button>' in html and '<section id="extra">' in html
+    assert 'data-tab="extra">Поза чеклістом</button>' in html and '<section id="extra">' in html
     assert all(row["id"] in html and row["fact"] in html for row in rows)
     assert "Перезавантаження &lt;x&gt;" in html and "не проходилось" in html
 

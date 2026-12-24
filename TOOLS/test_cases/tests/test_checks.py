@@ -53,9 +53,7 @@ def test_a_missing_asset_fails_and_a_missing_language_is_left_to_the_language_ch
 
 
 def test_a_recorded_slot_without_errors_passes_and_an_unrecorded_one_is_not_run(tmp_path) -> None:
-    slot = make(tmp_path)
-    next(tmp_path.rglob("frames.jsonl")).write_text("x\n", encoding="utf-8")
-    assert check_files_missing.check(slot).status == "pass"
+    assert status_of(check_files_missing, tmp_path, MILK).status == "pass"
     assert check_files_missing.check(kit.Slot("slot_none", tmp_path)).status == "not_run"
 
 

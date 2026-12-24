@@ -34,9 +34,9 @@ def check(slot: Slot) -> Result:
         newest = slot.runs[-1]  # kit orders them by time
         fact = f"{len(_refused(newest))} file(s) refused in the newest recording, {len(missing)} across {len(slot.runs)} recording(s)"
         return Result("fail", fact, where, BUG_OF.get(slot.name, ""))
-    if not slot.frames:
+    if not slot.recorded:  # empty or unreadable captures say nothing about the game's files
         return Result("not_run", "every recording of this slot is empty: the game was never opened")
-    return Result("pass", f"no refused file in {len(slot.frames)} recording(s)", slot.evidence)
+    return Result("pass", f"no refused file in {len(slot.recorded)} recording(s)", slot.evidence)
 
 
 if __name__ == "__main__":

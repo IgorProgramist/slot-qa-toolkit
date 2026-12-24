@@ -126,3 +126,11 @@ and webkit ran (WebKit on Windows has no Web Audio), D-032 is older.
 F03 tools (numbers of 02_REQUIREMENTS/specs/F03_qa_tools.md): built. WebKit on Windows: 0 of 12 slots started (no AudioContext), so it is out of the live plan. The one bug record
 is reports/report_content.json: report, short report, card texts and the generated blocks of the pipeline page come from
 it; the rest of the pipeline page is typed by hand.
+
+## Before sending and after a card edit
+```
+py -3.14 -I -X utf8 TOOLS/preflight.py                      # send gate + final zip newer than every sent file
+py -3.14 -I -X utf8 TOOLS/qa_tools/card_drift.py            # public board vs approved texts; --approve after reading it
+```
+`window_matrix.mjs` exits 1 when a button is off screen (BUG-07 does): in a queue that job reads as failed, not as a halt.
+

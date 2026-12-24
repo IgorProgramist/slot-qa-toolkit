@@ -188,7 +188,7 @@ def _case_row(case: dict, result: Result, checklist: dict) -> str:
                      if checklist.get(found) not in (None, "—")})
     picture = f'<br><small>доказ (запис чи знімок, надішлю на запит): {escape(evidence_name(result.evidence))}</small>' if result.evidence else ""
     # A checklist mark beside a case that was not run reads as two answers: say which of the two it is.
-    label = "пункт чеклиста загалом (сам кейс не проходився)" if result.status == "not_run" else "чеклист"
+    label = "пункт чекліста загалом (сам кейс не проходився)" if result.status == "not_run" else "чекліст"
     note = f"<br><small>{label}: {escape('; '.join(beside))}</small>" if beside else ""
     return (f'<tr class="{result.status}" data-status="{result.status}"><td>{escape(case["id"])}<br><small>{escape(case["priority"])}</small></td>'
             f'<td>{escape(case["steps"])}<br><small>{escape(case["requirement_source"])}</small></td>'
@@ -227,7 +227,7 @@ def _extra_panel(rows: list[dict]) -> str:
                    f'<td>{escape(r["title"])}<br><small>{escape(r["steps"])}</small></td><td>{escape(r["expected"])}</td>'
                    f'<td class="st">{STATUS_WORDS.get(r["status"], escape(r["status"]))}</td><td>{escape(fact_uk(r["fact"]))}</td>'
                    f'<td>{escape(r["not_checked"])}</td></tr>' for r in rows)
-    return ('<h2>Поза чеклистом</h2><p>Негативне тестування, відновлення та дослідницькі сесії.</p><div class="scroll"><table>'
+    return ('<h2>Поза чеклістом</h2><p>Негативне тестування, відновлення та дослідницькі сесії.</p><div class="scroll"><table>'
             '<tr><th>ID</th><th>Слоти</th><th>Що пробували</th><th>Очікували</th><th>Статус</th><th>Факт</th><th>Не перевірено</th></tr>'
             f'{body}</table></div>')
 
@@ -239,7 +239,7 @@ def render(items: list[dict], extra: list[dict] = (), bugs: list[dict] = ()) -> 
     panels = f'<section class="on" id="how">{HOW}{gate.render(items, bugs) if bugs else ""}</section>' + "".join(
         f'<section id="{escape(item["slot"])}">{_slot_panel(item, counts[item["slot"]])}</section>' for item in items)
     if extra:
-        tabs += '<button class="tab" data-tab="extra">Поза чеклистом</button>'
+        tabs += '<button class="tab" data-tab="extra">Поза чеклістом</button>'
         panels += f'<section id="extra">{_extra_panel(extra)}</section>'
     data = json.dumps({slot: dict(c) for slot, c in counts.items()}).replace("<", "\\u003c")
     return (f'<!doctype html>\n<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'

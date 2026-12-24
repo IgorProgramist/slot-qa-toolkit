@@ -44,11 +44,12 @@ def build_short(content: dict, base: Path, out: Path) -> Path:
         f"<td><a href=\"{_text(short['cards'][bug['id']])}\">картка</a></td></tr>"
         for bug in sorted(content["bugs"], key=lambda bug: (ORDER[bug["severity"].split()[0]], bug["id"])))
     notes = "".join(f"<p>{_text(line)}</p>" for line in short.get("notes", []))
+    caption = f"<p><i>{_text(short['caption'])}</i></p>" if short.get("caption") else ""
     html = (
         f'<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>{_text(content["title"])}</title>'
         f"<style>{CSS}{SHORT_CSS}</style></head><body><h1>{_text(content['title'])}</h1>"
         f"<p>{_text(content.get('subtitle', ''))}</p>"
-        f"<h2>За хвилину</h2><ul>{top}</ul>{_image(picture)}<h2>Три питання до команди</h2><ol>{questions}</ol>"
+        f"<h2>За хвилину</h2><ul>{top}</ul>{_image(picture)}{caption}<h2>Три питання до команди</h2><ol>{questions}</ol>"
         f'<h2 id="all">Усі баги</h2><table><tr><th>Баг</th><th>Серйозність</th><th>Що не так</th><th>Раунд</th>'
         f"<th>Trello</th></tr>{rows}</table>{notes}</body></html>"
     )
