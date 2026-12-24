@@ -1,0 +1,99 @@
+## level 0
+- banner:
+  - text: Joker 256 Ways Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- dialog "Joker 256 Ways":
+  - dialog "Play":
+    - paragraph: 2.25× chance to trigger VOLT SPINS or POWER COINS.
+    - button "Loading 35%" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_joker_256_ways/play
+https://api.spingogames.com/lobby/game?session=R
+https://d38x0ejc28nc9l.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Bonus Buy
+- button "Bonus Buy"
+- button "Bonus Chance x2 — USD0.75": SPIN 0.75
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Store":
+  - banner:
+    - heading "Store" [level=2]
+    - text: Balance
+    - button "Close"
+  - article:
+    - button "Details":
+      - button "Details"
+      - paragraph: 8 FREESPINS with multiplier Wild
+      - button "7.5 USD"
+  - article:
+    - button "Details":
+      - button "Details"
+      - paragraph: Coins stay locked · 3 respins to fill
+      - button "15 USD"
+  - contentinfo:
+    - button "Decrease bet"
+    - text: Bet
+    - button "Increase bet"
+
+## after press 15 USD
+- button "Bonus Buy" [disabled]
+- button "Bonus Chance x2 — USD0.75" [disabled]: SPIN 0.75
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet" [disabled]
+- button "Skip" [disabled]
+- button "Decrease bet" [disabled]
+- text: Balance 24,985 USD Win 0.00 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+
+## round over
+- button "Bonus Buy"
+- button "Bonus Chance x2 — USD0.75": SPIN 0.75
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,017 USD Win 32.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"

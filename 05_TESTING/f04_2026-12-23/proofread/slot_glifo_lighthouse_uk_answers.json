@@ -1,0 +1,8 @@
+[
+ {
+  "slot": "slot_glifo_lighthouse_uk",
+  "key": "rules.hw.lands",
+  "quote": "мінімальний лампа показує",
+  "problem": "Gender disagreement: 'лампа' is feminine, so it should be 'мінімальна лампа показує'."
+ }
+]

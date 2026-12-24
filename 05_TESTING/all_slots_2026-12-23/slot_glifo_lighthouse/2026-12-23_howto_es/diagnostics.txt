@@ -1,0 +1,46 @@
+pressed: ["age gate: 18+","language: es","language: Apply","cookies: Reject","sound: No"]
+
+url: https://atata.games/games/slot_glifo_lighthouse/play
+
+## level 0
+- banner:
+  - text: "Glifo: Lighthouse Demo · play money"
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- 'dialog "Se pagan 256 formas de ganar de izquierda a derecha. 3 o 4 Tormentas activan STORM SPINS: 8 o 12 tiradas gratis con wilds multiplicadores. Una lámpara en cada rodillo activa HOLD THE LIGHT."':
+  - img "GLIFO.EXE Lighthouse"
+  - paragraph: "Se pagan 256 formas de ganar de izquierda a derecha. 3 o 4 Tormentas activan STORM SPINS: 8 o 12 tiradas gratis con wilds multiplicadores. Una lámpara en cada rodillo activa HOLD THE LIGHT."
+  - button "DOUBLE CHANCE tirada 0.75"
+  - text: "Double Chance: la tirada cuesta 1.5 × apuesta, probabilidad de activar cada uno de los dos bonos × 1.5."
+  - button "JUGAR"
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## frames
+https://atata.games/games/slot_glifo_lighthouse/play
+https://api.spingogames.com/lobby/game?session=R
+https://d164rzlwabkghb.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+https://d164rzlwabkghb.cloudfront.net/art/start/index.html
+
+## page errors
+(none)
+
+## window clicks that failed
+(none)

@@ -1,0 +1,32 @@
+[
+ {
+  "slot": "slot_joker_256_ways",
+  "key": "PRO_TIP_4",
+  "quote": "nos rodadas grátis",
+  "problem": "'rodadas' is feminine: should be 'nas rodadas grátis'"
+ },
+ {
+  "slot": "slot_joker_256_ways",
+  "key": "HTP_FS_S4",
+  "quote": "durante os rodadas grátis",
+  "problem": "'rodadas' is feminine: should be 'durante as rodadas grátis'"
+ },
+ {
+  "slot": "slot_joker_256_ways",
+  "key": "VOICE_COMMENTS",
+  "quote": "Voice Comments",
+  "problem": "English left untranslated; pt form e.g. 'Comentários de voz'"
+ },
+ {
+  "slot": "slot_joker_256_ways",
+  "key": "VOICE_CONTROL",
+  "quote": "Voice Control",
+  "problem": "English left untranslated; pt form e.g. 'Controle por voz'"
+ },
+ {
+  "slot": "slot_joker_256_ways",
+  "key": "VOICE_ENABLED",
+  "quote": "Voice",
+  "problem": "English left untranslated; pt form e.g. 'Voz'"
+ }
+]

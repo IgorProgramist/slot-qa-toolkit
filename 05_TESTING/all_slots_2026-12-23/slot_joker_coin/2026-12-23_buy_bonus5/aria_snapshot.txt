@@ -1,0 +1,104 @@
+## level 0
+- banner:
+  - text: Joker Coin Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Bonus Buy"
+- dialog "Joker Coin":
+  - dialog "Play":
+    - figure "Three Scatter symbols activate the «Joker's Gift» bonus."
+    - figure "Three coins on the field activate the bonus game «Coin Vault»"
+    - button "Loading 81%" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_joker_coin/play
+https://api.spingogames.com/lobby/game?session=R
+https://d2rxhu63gu6m05.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Bonus Buy
+- button "Bonus Buy"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Store":
+  - banner:
+    - heading "Store" [level=2]
+    - text: Balance
+    - button "Close"
+  - article:
+    - button "Details":
+      - button "Details"
+      - paragraph: 8 FREESPINS with multiplier Wild
+      - button "10 USD"
+  - article:
+    - button "Details":
+      - button "Details"
+      - paragraph: Coins stay locked · 3 respins to fill
+      - button "12.5 USD"
+  - contentinfo:
+    - button "Decrease bet"
+    - text: Bet
+    - button "Increase bet"
+
+## after press 10 USD
+- button "Bonus Buy" [disabled]
+- dialog "Your Free Spins":
+  - dialog "Play":
+    - paragraph: Free Spin for 2 Scatters
+    - paragraph: Free Spin for 3 Scatters
+    - text: 8 Your Free Spins
+    - button "Play"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet" [disabled]
+- button "Skip" [disabled]
+- button "Decrease bet" [disabled]
+- text: Balance 24,990 USD Win 0 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+
+## round over
+- button "Bonus Buy"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 24,991.6 USD Win 1.6 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"

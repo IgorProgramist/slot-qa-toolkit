@@ -1,0 +1,14 @@
+[
+ {
+  "slot": "slot_minotaur_temple_uk",
+  "key": "HTP_S3_BODY",
+  "quote": "три й більше однакових символи",
+  "problem": "after 'більше' the noun must be genitive plural: 'однакових символів'"
+ },
+ {
+  "slot": "slot_minotaur_temple_uk",
+  "key": "HTP_S4_BODY",
+  "quote": "Три й більше Бики",
+  "problem": "after 'більше' the noun must be genitive plural: 'Биків' (as already used in the title HTP_S4_TITLE 'Ловіть Биків')"
+ }
+]

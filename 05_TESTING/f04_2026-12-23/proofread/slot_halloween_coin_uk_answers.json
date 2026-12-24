@@ -1,0 +1,8 @@
+[
+ {
+  "slot": "slot_halloween_coin_uk",
+  "key": "PT_ANTE_3",
+  "quote": "У режиму власна стрічка",
+  "problem": "Wrong case after 'У': locative of 'режим' is 'режимі', so it should read 'У режимі власна стрічка'."
+ }
+]

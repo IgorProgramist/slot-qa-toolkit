@@ -1,0 +1,144 @@
+## level 0
+- banner:
+  - text: Joker 777 Demo · play money
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- complementary:
+  - text: "50"
+  - img "Max win"
+  - text: 12.5 7.5 5 4 3.5 3 2.5 2 1.5 1 0.5
+- img "Joker 777"
+- text: 1 línea ganadora
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Conectando…"
+
+## frames
+https://atata.games/games/slot_joker_777/play
+https://api.spingogames.com/lobby/game?session=R
+https://d28xgpeiu4ft2h.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fatata.games%2F
+
+## after press Menú
+- complementary:
+  - text: "50"
+  - img "Max win"
+  - text: 12.5 7.5 5 4 3.5 3 2.5 2 1.5 1 0.5
+- img "Joker 777"
+- text: 1 línea ganadora
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menú":
+  - heading "Menú" [level=2]
+  - heading "SONIDO" [level=3]
+  - text: Música
+  - switch "Música"
+  - text: Sonidos del juego
+  - switch "Sonidos del juego"
+  - heading "TECLADO" [level=3]
+  - text: Barra espaciadora para girar
+  - switch "Barra espaciadora para girar" [checked]
+  - heading "GENERAL" [level=3]
+  - button "Apuestas gratis"
+  - button "Mis apuestas"
+  - button "¿Cómo jugar?"
+  - button "Ir a la página de inicio"
+  - text: Desarrollado por
+  - img "ATATA Games"
+  - button "Cerrar"
+
+## after press ¿Cómo jugar?
+- complementary:
+  - text: "50"
+  - img "Max win"
+  - text: 12.5 7.5 5 4 3.5 3 2.5 2 1.5 1 0.5
+- img "Joker 777"
+- text: 1 línea ganadora
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "¿Cómo jugar?":
+  - heading "¿Cómo jugar?" [level=2]
+  - paragraph: Los premios cuentan de izquierda a derecha en la única línea de pago (fila central). Pagos × apuesta.
+  - heading "Tabla de pagos" [level=3]
+  - text: Joker
+  - term: "3"
+  - definition: 100× · 50 USD
+  - text: Siete
+  - term: "3"
+  - definition: 25× · 12.5 USD
+  - text: Campana
+  - term: "3"
+  - definition: 15× · 7.5 USD
+  - text: Bar
+  - term: "3"
+  - definition: 10× · 5 USD
+  - text: Sandía
+  - term: "3"
+  - definition: 8× · 4 USD
+  - text: Uvas
+  - term: "3"
+  - definition: 7× · 3.5 USD
+  - text: Ciruela
+  - term: "3"
+  - definition: 6× · 3 USD
+  - text: Naranja
+  - term: "3"
+  - definition: 5× · 2.5 USD
+  - text: Limón
+  - term: "3"
+  - definition: 4× · 2 USD
+  - text: Cereza
+  - term: "3"
+  - definition: 3× · 1.5 USD
+  - text: Cereza
+  - term: "2"
+  - definition: 2× · 1 USD
+  - term: "1"
+  - definition: 1× · 0.5 USD
+  - heading "Línea de pago" [level=3]
+  - button "Reglas"
+  - button "Información del juego"
+  - button "Atrás"
+  - button "Cerrar"

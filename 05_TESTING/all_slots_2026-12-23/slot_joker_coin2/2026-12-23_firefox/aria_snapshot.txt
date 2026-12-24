@@ -1,0 +1,152 @@
+## level 0
+- banner:
+  - text: Joker Coin Extra Row Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Bonus Buy"
+- dialog "Joker Coin Extra Row":
+  - dialog "Play":
+    - paragraph: Three Scatters trigger «Joker's Gift», three Coins — «Coin Vault». Double Chance Bonus boosts your bonus game odds 2× or more.
+    - button "Loading 76%" [disabled]
+- button "Double Chance — USD0.75": BET 0.75 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_joker_coin2/play
+https://api.spingogames.com/lobby/game?session=R
+https://d1iph38hxlifxz.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## t+11s
+- button "Bonus Buy"
+- dialog "Joker Coin Extra Row":
+  - dialog "Play":
+    - paragraph: Three Scatters trigger «Joker's Gift», three Coins — «Coin Vault». Double Chance Bonus boosts your bonus game odds 2× or more.
+    - button "Play"
+- button "Double Chance — USD0.75": BET 0.75 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+21s
+- button "Bonus Buy"
+- dialog "Joker Coin Extra Row":
+  - dialog "Play":
+    - paragraph: Three Scatters trigger «Joker's Gift», three Coins — «Coin Vault». Double Chance Bonus boosts your bonus game odds 2× or more.
+    - button "Play"
+- button "Double Chance — USD0.75": BET 0.75 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+32s
+- button "Bonus Buy"
+- dialog "Joker Coin Extra Row":
+  - dialog "Play":
+    - paragraph: Three Scatters trigger «Joker's Gift», three Coins — «Coin Vault». Double Chance Bonus boosts your bonus game odds 2× or more.
+    - button "Play"
+- button "Double Chance — USD0.75": BET 0.75 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+42s
+- button "Bonus Buy"
+- dialog "Joker Coin Extra Row":
+  - dialog "Play":
+    - paragraph: Three Scatters trigger «Joker's Gift», three Coins — «Coin Vault». Double Chance Bonus boosts your bonus game odds 2× or more.
+    - button "Play"
+- button "Double Chance — USD0.75": BET 0.75 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game" [disabled]
+  - button "No" [disabled]
+  - button "Yes" [disabled]
+
+## round over
+- button "Bonus Buy"
+- button "Double Chance — USD0.75": BET 0.75 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 24,999.5 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"

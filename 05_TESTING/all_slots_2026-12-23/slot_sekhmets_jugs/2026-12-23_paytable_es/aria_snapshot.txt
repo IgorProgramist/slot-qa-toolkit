@@ -1,0 +1,173 @@
+## level 0
+- banner:
+  - text: 3 Sekhmet's Jugs Demo · play money
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Jugar":
+    - button "Cargando 13%" [disabled]
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Conectando…"
+
+## frames
+https://atata.games/games/slot_sekhmets_jugs/play
+https://api.spingogames.com/lobby/game?session=R
+https://d16qsznd256mqu.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Menú
+- button "Buy Bonus"
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menú":
+  - heading "Menú" [level=2]
+  - heading "SONIDO" [level=3]
+  - text: Música
+  - switch "Música"
+  - text: Sonidos del juego
+  - switch "Sonidos del juego"
+  - heading "TECLADO" [level=3]
+  - text: Barra espaciadora para girar
+  - switch "Barra espaciadora para girar" [checked]
+  - heading "GENERAL" [level=3]
+  - button "Apuestas gratis"
+  - button "Mis apuestas"
+  - button "Tabla de pagos"
+  - button "¿Cómo jugar?"
+  - button "Ir a la página de inicio"
+  - text: Desarrollado por
+  - img "ATATA Games"
+  - button "Cerrar"
+
+## after press Tabla de pagos
+- button "Buy Bonus"
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Tabla de pagos":
+  - heading "Tabla de pagos" [level=2]
+  - paragraph: "3 Sekhmet's Jugs es una slot 5×3 con 20 líneas de pago fijas y un bono Hold&Win. Tres jarras sobre los rodillos se llenan de arena a medida que caen símbolos violeta, rojos y azules. Una jarra llena activa el bono y trae su extra: casillas de multiplicador, más filas o un boost para cada moneda. Las monedas reunidas en los rodillos pasan al bono. Llena todo el tablero para ganar el GRAND. Cada bono también se puede comprar directamente. Ganancia máxima de 5000× la apuesta."
+  - button "Reglas generales"
+  - heading "20 líneas de pago fijas" [level=3]
+  - figure "1"
+  - figure "2"
+  - figure "3"
+  - figure "4"
+  - figure "5"
+  - figure "6"
+  - figure "7"
+  - figure "8"
+  - figure "9"
+  - figure "10"
+  - figure "11"
+  - figure "12"
+  - figure "13"
+  - figure "14"
+  - figure "15"
+  - figure "16"
+  - figure "17"
+  - figure "18"
+  - figure "19"
+  - figure "20"
+  - paragraph: Todas las líneas pagan de izquierda a derecha.
+  - heading "Símbolos altos" [level=3]
+  - term: "5"
+  - definition: 100×
+  - term: "4"
+  - definition: 10×
+  - term: "3"
+  - definition: 2×
+  - term: "5"
+  - definition: 40×
+  - term: "4"
+  - definition: 6×
+  - term: "3"
+  - definition: 1.6×
+  - term: "5"
+  - definition: 24×
+  - term: "4"
+  - definition: 4×
+  - term: "3"
+  - definition: 1.2×
+  - heading "Símbolos bajos" [level=3]
+  - term: "5"
+  - definition: 12×
+  - term: "4"
+  - definition: 2×
+  - term: "3"
+  - definition: 0.8×
+  - term: "5"
+  - definition: 8×
+  - term: "4"
+  - definition: 1.6×
+  - term: "3"
+  - definition: 0.4×
+  - term: "5"
+  - definition: 6×
+  - term: "4"
+  - definition: 1.2×
+  - term: "3"
+  - definition: 0.4×
+  - term: "5"
+  - definition: 4×
+  - term: "4"
+  - definition: 0.8×
+  - term: "3"
+  - definition: 0.4×
+  - heading "Símbolos especiales" [level=3]
+  - paragraph: Wild, los símbolos de jarra y las monedas no tienen pagos de línea propios.
+  - button "Wild"
+  - button "Símbolos de jarra"
+  - button "Símbolo dorado"
+  - button "Monedas"
+  - button "Las jarras"
+  - button "Hold&Win — Reglas"
+  - button "Bonus Buy — Reglas"
+  - button "Grandes premios"
+  - button "Información del juego"
+  - button "Ganancia máxima (Win Cap)"
+  - button "Detalles estándar"
+  - button "Atrás"
+  - button "Cerrar"

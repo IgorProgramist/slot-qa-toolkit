@@ -1,0 +1,74 @@
+[
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "EPIC_WIN",
+  "quote": "EPIC WIN",
+  "problem": "Untranslated English win-tier label; Spanish needed (temple slot uses 'Premio épico')"
+ },
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "MEGA_WIN",
+  "quote": "MEGA WIN",
+  "problem": "Untranslated English win-tier label; Spanish needed (temple slot uses 'Mega premio')"
+ },
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "BIG_WIN",
+  "quote": "BIG WIN",
+  "problem": "Untranslated English win-tier label; Spanish needed (temple slot uses 'Gran premio')"
+ },
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "EXTRA_WIN",
+  "quote": "EXTRA WIN",
+  "problem": "Untranslated English win-tier label; Spanish needed (temple slot uses 'Premio extra')"
+ },
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "GRAND_WIN",
+  "quote": "GRAND WIN",
+  "problem": "Untranslated English win-tier label; Spanish needed (e.g. 'Gran premio' style used elsewhere)"
+ },
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "PT_TIER_EXTRA",
+  "quote": "EXTRA WIN",
+  "problem": "Untranslated English win-tier label; Spanish needed (temple slot uses 'Premio extra')"
+ },
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "PT_TIER_GRAND",
+  "quote": "GRAND WIN",
+  "problem": "Untranslated English win-tier label; Spanish needed"
+ },
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "PT_TIER_MAX",
+  "quote": "MAX WIN",
+  "problem": "Untranslated English win-tier label; Spanish needed (temple slot uses 'Premio máximo')"
+ },
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "VOICE_COMMENTS",
+  "quote": "Voice Comments",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Comentarios de voz')"
+ },
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "VOICE_CONTROL",
+  "quote": "Voice Control",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Control por voz')"
+ },
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "VOICE_ENABLED",
+  "quote": "Voice",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Voz')"
+ },
+ {
+  "slot": "slot_joker_coin2_es",
+  "key": "START_SCREEN_ABOUT",
+  "quote": "tres Monedas",
+  "problem": "Spelling: common noun 'monedas' should be lowercase in Spanish"
+ }
+]

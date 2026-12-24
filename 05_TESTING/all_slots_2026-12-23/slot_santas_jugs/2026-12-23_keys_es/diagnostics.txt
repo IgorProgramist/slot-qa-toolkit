@@ -1,0 +1,125 @@
+pressed: ["age gate: 18+","language: es","language: Apply","cookies: Reject","sound: No","Play","press: Menú","press: Tabla de pagos"]
+
+url: https://atata.games/games/slot_santas_jugs/play
+
+## level 0
+- banner:
+  - text: 3 Santa's Jugs Demo · play money
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Buy Bonus"
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Tabla de pagos":
+  - heading "Tabla de pagos" [level=2]
+  - paragraph: "3 Santa's Jugs es una slot 5×3 con 20 líneas de pago fijas y un bono Hold&Win. Tres calcetines sobre los rodillos se llenan de oro a medida que caen símbolos violeta, rojos y azules. Una calcetín lleno activa el bono y trae su extra: casillas de multiplicador, más filas o un boost para cada moneda. Las monedas reunidas en los rodillos pasan al bono. Llena todo el tablero para ganar el GRAND. Cada bono también se puede comprar directamente. Ganancia máxima de 5000× la apuesta."
+  - button "Reglas generales"
+  - heading "20 líneas de pago fijas" [level=3]
+  - figure "1"
+  - figure "2"
+  - figure "3"
+  - figure "4"
+  - figure "5"
+  - figure "6"
+  - figure "7"
+  - figure "8"
+  - figure "9"
+  - figure "10"
+  - figure "11"
+  - figure "12"
+  - figure "13"
+  - figure "14"
+  - figure "15"
+  - figure "16"
+  - figure "17"
+  - figure "18"
+  - figure "19"
+  - figure "20"
+  - paragraph: Todas las líneas pagan de izquierda a derecha.
+  - heading "Símbolos altos" [level=3]
+  - term: "5"
+  - definition: 100×
+  - term: "4"
+  - definition: 10×
+  - term: "3"
+  - definition: 2×
+  - term: "5"
+  - definition: 40×
+  - term: "4"
+  - definition: 6×
+  - term: "3"
+  - definition: 1.6×
+  - term: "5"
+  - definition: 24×
+  - term: "4"
+  - definition: 4×
+  - term: "3"
+  - definition: 1.2×
+  - heading "Símbolos bajos" [level=3]
+  - term: "5"
+  - definition: 12×
+  - term: "4"
+  - definition: 2×
+  - term: "3"
+  - definition: 0.8×
+  - term: "5"
+  - definition: 8×
+  - term: "4"
+  - definition: 1.6×
+  - term: "3"
+  - definition: 0.4×
+  - term: "5"
+  - definition: 6×
+  - term: "4"
+  - definition: 1.2×
+  - term: "3"
+  - definition: 0.4×
+  - term: "5"
+  - definition: 4×
+  - term: "4"
+  - definition: 0.8×
+  - term: "3"
+  - definition: 0.4×
+  - heading "Símbolos especiales" [level=3]
+  - paragraph: Wild, los símbolos de calcetín y las monedas no tienen pagos de línea propios.
+  - button "Wild"
+  - button "Símbolos de calcetín"
+  - button "Símbolo dorado"
+  - button "Monedas"
+  - button "Los calcetines"
+  - button "Hold&Win — Reglas"
+  - button "Bonus Buy — Reglas"
+  - button "Grandes premios"
+  - button "Información del juego"
+  - button "Ganancia máxima (Win Cap)"
+  - button "Detalles estándar"
+  - button "Atrás"
+  - button "Cerrar"
+
+## frames
+https://atata.games/games/slot_santas_jugs/play
+https://api.spingogames.com/lobby/game?session=R
+https://d37c4c78x6k6lb.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## page errors
+(none)
+
+## window clicks that failed
+(none)

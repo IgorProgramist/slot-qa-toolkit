@@ -1,0 +1,41 @@
+pressed: ["age gate: 18+","cookies: Reject"]
+
+url: https://atata.games/games/slot_santas_jugs/play
+
+## level 0
+- banner:
+  - text: 3 Santa's Jugs Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- dialog "Launch settings":
+  - heading "Choose game language" [level=2]
+  - paragraph: 3 Santa's Jugs
+  - button "Close"
+  - text: Language
+  - button "en English en"
+  - text: Favorites
+  - button "en English" [pressed]
+  - button "es Español"
+  - button "pt Português"
+  - button "hy Հայերեն"
+  - button "ka ქართული"
+  - button "he עברית"
+  - button "ru Русский"
+  - button "Apply"
+
+## level 1
+(no snapshot: locator.ariaSnapshot: Timeout 3000ms exceeded.)
+
+## level 2
+(no snapshot: locator.ariaSnapshot: Timeout 3000ms exceeded.)
+
+## frames
+https://atata.games/games/slot_santas_jugs/play
+
+## page errors
+(none)
+
+## window clicks that failed
+(none)

@@ -1,0 +1,126 @@
+## level 0
+- banner:
+  - text: GLIFO.EXE Ways Demo · play money
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- 'dialog "Se pagan 256 formas de ganar de izquierda a derecha. 3 o 4 >_ activan ROOT SPINS: 8 o 12 tiradas gratis con wilds multiplicadores. Un paquete de datos en cada rodillo activa GLYPH COINS."':
+  - img "GLIFO.EXE Ways"
+  - paragraph: "Se pagan 256 formas de ganar de izquierda a derecha. 3 o 4 >_ activan ROOT SPINS: 8 o 12 tiradas gratis con wilds multiplicadores. Un paquete de datos en cada rodillo activa GLYPH COINS."
+  - button "DOUBLE CHANCE tirada 0.75"
+  - text: "Double Chance: la tirada cuesta 1.5 × apuesta, probabilidad de activar cada uno de los dos bonos × 1.5."
+  - button "Cargando 57%" [disabled]
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Conectando…"
+
+## frames
+https://atata.games/games/slot_glifo/play
+https://api.spingogames.com/lobby/game?session=R
+https://duh4kq3rvmw14.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press JUGAR
+- button "STORE"
+- button "DOUBLE CHANCE tirada 0.75"
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## after press Menú
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menú":
+  - heading "Menú" [level=2]
+  - heading "SONIDO" [level=3]
+  - text: Música
+  - switch "Música"
+  - text: Sonidos del juego
+  - switch "Sonidos del juego"
+  - heading "TECLADO" [level=3]
+  - text: Barra espaciadora para girar
+  - switch "Barra espaciadora para girar" [checked]
+  - heading "GENERAL" [level=3]
+  - button "Apuestas gratis"
+  - button "Mis apuestas"
+  - button "Tabla de pagos"
+  - button "¿Cómo jugar?"
+  - button "Ir a la página de inicio"
+  - text: Desarrollado por
+  - img "ATATA Games"
+  - button "Cerrar"
+
+## after press ¿Cómo jugar?
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "¿Cómo jugar?":
+  - heading "¿Cómo jugar?" [level=2]
+  - heading "Juego base" [level=3]
+  - paragraph: Paso 1. Elige tu apuesta.
+  - paragraph: Pulsa la apuesta o − / + y elige el importe de la apuesta. Todos los premios son múltiplos de la apuesta.
+  - paragraph: Paso 2. Pulsa Girar.
+  - paragraph: Los rodillos giran y se detienen de izquierda a derecha. Pulsa Girar de nuevo para detenerlos más rápido.
+  - paragraph: Paso 3. Gana de 256 formas.
+  - paragraph: "Una forma es un camino con una casilla en cada rodillo, desde el rodillo 1 hacia la derecha, en cualquier fila. Una forma gana cuando el mismo símbolo cae en 3 o 4 rodillos seguidos desde el rodillo 1. El rodillo 1 debe mostrar ese símbolo: un wild no inicia una forma. Solo se paga la ganancia más larga de una forma. Las ganancias de todas las formas se suman."
+  - paragraph: Paso 4. El wild completa formas de ganar.
+  - paragraph: "* sustituye cualquier símbolo excepto >_ y los paquetes de datos, pero no inicia una ganancia por sí solo. El rodillo 1 debe mostrar un símbolo normal de esa forma. En el juego base los wilds no tienen multiplicador."
+  - paragraph: Paso 5. Recoge paquetes de datos.
+  - paragraph: Un paquete de datos muestra su valor en múltiplos de la apuesta. En el juego base los paquetes no pagan nada y desaparecen en la siguiente tirada. Un paquete en cada uno de los 4 rodillos a la vez activa GLYPH COINS.
+  - paragraph: Paso 6. Atrapa >_.
+  - paragraph: ">_ no paga por sí solo. 3 o 4 >_ en cualquier posición activan ROOT SPINS. Pueden caer varios >_ en un mismo rodillo. >_ no participa en las formas de ganar."
+  - button "ROOT SPINS"
+  - button "GLYPH COINS"
+  - button "Double Chance"
+  - button "Compra de bono"
+  - button "Controles"
+  - button "Atrás"
+  - button "Cerrar"

@@ -1,0 +1,50 @@
+pressed: ["age gate: 18+","cookies: Reject","age gate: 18+","cookies: Reject","age gate: 18+","cookies: Reject"]
+
+url: https://atata.games/games/slot_joker_777/play
+
+## level 0
+- banner:
+  - text: Joker 777 Demo · play money
+  - button "Launch settings · Ukrainian": uk
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- dialog "Are you 18 or older?":
+  - heading "Are you 18 or older?" [level=2]
+  - paragraph: The demo is intended for adults and for B2B evaluation. Please confirm your age to continue.
+  - button "Yes, I'm 18+"
+  - button "No"
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+(no snapshot: locator.ariaSnapshot: Timeout 3000ms exceeded.)
+
+## level 2
+(no snapshot: locator.ariaSnapshot: Timeout 3000ms exceeded.)
+
+## frames
+https://atata.games/games/slot_joker_777/play
+
+## page errors
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+uncaught: Can't find variable: AudioContext
+
+## window clicks that failed
+(none)

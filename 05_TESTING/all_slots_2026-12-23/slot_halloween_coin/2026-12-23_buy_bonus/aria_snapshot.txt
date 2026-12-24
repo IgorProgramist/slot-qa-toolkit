@@ -1,0 +1,99 @@
+## level 0
+- banner:
+  - text: Halloween Coin Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Loading 25%" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_halloween_coin/play
+https://api.spingogames.com/lobby/game?session=R
+https://d20q8wy0btuh75.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Bonus Buy
+- button "Bonus Buy"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Store":
+  - banner:
+    - heading "Store" [level=2]
+    - text: Balance
+    - button "Close"
+  - article:
+    - button "Details":
+      - button "Details"
+      - paragraph: 8 FREESPINS with multiplier Wild
+      - button "7.5 USD"
+  - article:
+    - button "Details":
+      - button "Details"
+      - paragraph: Coins stay locked · 3 respins to fill
+      - button "15 USD"
+  - contentinfo:
+    - button "Decrease bet"
+    - text: Bet
+    - button "Increase bet"
+
+## after press 7.5 USD
+- button "Bonus Buy" [disabled]
+- button "Double Chance — USD0.75" [disabled]: "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet" [disabled]
+- button "Skip" [disabled]
+- button "Decrease bet" [disabled]
+- text: Balance 24,992.5 USD Win 0.00 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+
+## round over
+- button "Bonus Buy"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 24,996.25 USD Win 3.75 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"

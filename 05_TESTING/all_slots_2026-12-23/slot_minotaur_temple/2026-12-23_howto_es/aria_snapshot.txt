@@ -1,0 +1,99 @@
+## level 0
+- banner:
+  - text: Temple of Minotaur Demo · play money
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- text: 5 · 125.00 4 · 25.00 3 · 5.00 5 · 500.00 4 · 100.00 3 · 10.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 2 · 0.50
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Conectando…"
+
+## frames
+https://atata.games/games/slot_minotaur_temple/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3k0v9ajwvfwh1.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Menú
+- text: 5 · 125.00 4 · 25.00 3 · 5.00 5 · 500.00 4 · 100.00 3 · 10.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 2 · 0.50
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menú":
+  - heading "Menú" [level=2]
+  - heading "SONIDO" [level=3]
+  - text: Música
+  - switch "Música"
+  - text: Sonidos del juego
+  - switch "Sonidos del juego"
+  - heading "TECLADO" [level=3]
+  - text: Barra espaciadora para girar
+  - switch "Barra espaciadora para girar" [checked]
+  - heading "GENERAL" [level=3]
+  - button "Mis apuestas"
+  - button "Tabla de pagos"
+  - button "¿Cómo jugar?"
+  - button "Ir a la página de inicio"
+  - text: Desarrollado por
+  - img "ATATA Games"
+  - button "Cerrar"
+
+## after press ¿Cómo jugar?
+- text: 5 · 125.00 4 · 25.00 3 · 5.00 5 · 500.00 4 · 100.00 3 · 10.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 100.00 4 · 20.00 3 · 5.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 5.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 5 · 20.00 4 · 4.00 3 · 2.00 2 · 0.50
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "¿Cómo jugar?":
+  - heading "¿Cómo jugar?" [level=2]
+  - heading "Cómo jugar" [level=3]
+  - paragraph: Elige la apuesta
+  - text: Ajusta la apuesta con − y + o en el panel de apuesta.
+  - paragraph: Gira
+  - text: "Cada una de las 5 filas es un rodillo: gira de derecha a izquierda. Las filas se detienen una a una de arriba abajo."
+  - figure "Línea 1"
+  - paragraph: Lee las líneas
+  - text: Las líneas van desde la fila superior hacia abajo. Tres o más símbolos iguales seguidos pagan; la Diosa paga desde dos.
+  - paragraph: Atrapa los Toros
+  - text: Tres o más Toros en cualquier lugar de la cuadrícula pagan además de los premios de línea.
+  - button "Atrás"
+  - button "Cerrar"

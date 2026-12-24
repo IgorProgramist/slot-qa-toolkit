@@ -1,0 +1,20 @@
+[
+ {
+  "slot": "slot_sekhmets_jugs_es",
+  "key": "VOICE_COMMENTS",
+  "quote": "Voice Comments",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Comentarios de voz')"
+ },
+ {
+  "slot": "slot_sekhmets_jugs_es",
+  "key": "VOICE_CONTROL",
+  "quote": "Voice Control",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Control por voz')"
+ },
+ {
+  "slot": "slot_sekhmets_jugs_es",
+  "key": "VOICE_ENABLED",
+  "quote": "Voice",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Voz')"
+ }
+]

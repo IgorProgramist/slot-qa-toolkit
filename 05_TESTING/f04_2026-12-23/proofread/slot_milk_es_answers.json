@@ -1,0 +1,182 @@
+[
+ {
+  "slot": "slot_milk_es",
+  "key": "WIN_TOTAL",
+  "quote": "Win",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Ganancia')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "WIN_BIG",
+  "quote": "Big Win",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Gran premio')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "WIN_MEGA",
+  "quote": "Mega Win",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Mega premio')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "WIN_EXTRA",
+  "quote": "Extra Win",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Premio extra')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "WIN_EPIC",
+  "quote": "Epic Win",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Premio épico')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "WIN_MAX",
+  "quote": "Max Win",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Premio máximo')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "REPLAY_UNAVAILABLE",
+  "quote": "Replay unavailable",
+  "problem": "Untranslated; Spanish needed ('Repetición no disponible')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "FS_SPINS_LABEL",
+  "quote": "free spins",
+  "problem": "Untranslated; Spanish needed ('giros gratis')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "FS_RETRIGGER",
+  "quote": "+{n} FREE SPINS",
+  "problem": "Untranslated; Spanish needed ('+{n} GIROS GRATIS')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "FS_TOTAL_TEXT",
+  "quote": "Free spins are over",
+  "problem": "Untranslated; Spanish needed ('Los giros gratis han terminado')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "FS_TOTAL_LABEL",
+  "quote": "total win",
+  "problem": "Untranslated; Spanish needed ('ganancia total')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_TITLE",
+  "quote": "Cat or Dog",
+  "problem": "Untranslated; Spanish needed ('Gato o Perro', as used in the PT_ and HTP_ keys)"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_AT_STAKE",
+  "quote": "Win at stake",
+  "problem": "Untranslated; Spanish needed ('Ganancia en juego')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_CAT",
+  "quote": "Cat",
+  "problem": "Untranslated; Spanish needed ('Gato')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_DOG",
+  "quote": "Dog",
+  "problem": "Untranslated; Spanish needed ('Perro')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_COLLECT",
+  "quote": "Collect",
+  "problem": "Untranslated; Spanish needed ('Cobrar')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_PICK",
+  "quote": "Pick cat or dog to double the win",
+  "problem": "Untranslated; Spanish needed ('Elige gato o perro para doblar la ganancia')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_WON",
+  "quote": "Doubled!",
+  "problem": "Untranslated; Spanish needed ('¡Doblado!')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_LOST",
+  "quote": "No luck this time",
+  "problem": "Untranslated; Spanish needed ('Esta vez no hubo suerte')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_LAST_STEP",
+  "quote": "Last step",
+  "problem": "Untranslated; Spanish needed ('Último paso')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_AUTO_COLLECT",
+  "quote": "Auto collect in {n} s",
+  "problem": "Untranslated; Spanish needed ('Cobro automático en {n} s')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_SEED",
+  "quote": "Server seed",
+  "problem": "Untranslated; Spanish needed ('Semilla del servidor')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_SEED_HASH",
+  "quote": "Server seed hash",
+  "problem": "Untranslated; Spanish needed ('Hash de la semilla del servidor')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_ERROR",
+  "quote": "Gamble is unavailable right now",
+  "problem": "Untranslated; Spanish needed ('El juego de doblar no está disponible ahora')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "GAMBLE_NEXT",
+  "quote": "next: {amount}",
+  "problem": "Untranslated; Spanish needed ('siguiente: {amount}')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "VOICE_COMMENTS",
+  "quote": "Voice Comments",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Comentarios de voz')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "VOICE_CONTROL",
+  "quote": "Voice Control",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Control por voz')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "VOICE_ENABLED",
+  "quote": "Voice",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Voz')"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "BONUS_BUY_LUXURY_INFO",
+  "quote": "completamente wild",
+  "problem": "English adjective left untranslated in Spanish text; Spanish needed, e.g. 'completamente Wild' with the game term capitalised"
+ },
+ {
+  "slot": "slot_milk_es",
+  "key": "HTP_F2_BODY",
+  "quote": "el envío de esta carrera",
+  "problem": "Garbled phrase with no meaning in this context (apparent mistranslation or leftover text); needs rewording to describe the Carga symbol draw"
+ }
+]

@@ -1,0 +1,90 @@
+## level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Play":
+    - button "Loading 10%" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_milk/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3ni911mnttpty.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press @956,882
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Store":
+  - banner:
+    - heading "Store" [level=2]
+    - text: Balance
+    - button "Close"
+  - article:
+    - button "Details":
+      - button "Details"
+      - paragraph: 3 Scatters · 10 free spins
+      - button "10 USD"
+  - article:
+    - button "Details":
+      - button "Details"
+      - paragraph: 4 Scatters · 15 free spins
+      - button "15 USD"
+  - article:
+    - button "Details":
+      - button "Details"
+      - paragraph: 4 Scatters · 15 free spins · Wild Cargo
+      - button "30 USD"
+  - contentinfo:
+    - button "Decrease bet"
+    - text: Bet
+    - button "Increase bet"
+
+## round over
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Gamble" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: Balance 24,994.6 USD Win 4.60 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"

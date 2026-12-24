@@ -1,0 +1,45 @@
+pressed: ["age gate: 18+","language: he","language: Apply","cookies: Reject","sound: No"]
+
+url: https://atata.games/games/slot_christmas_coin/play
+
+## level 0
+- banner:
+  - text: Christmas Coin Demo · play money
+  - button "Launch settings · Hebrew": he
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Bonus Buy"
+- dialog "Christmas Coin":
+  - dialog "סיכוי 2× להפעיל FROSTY SPINS או COIN STOCKING.":
+    - paragraph: סיכוי 2× להפעיל FROSTY SPINS או COIN STOCKING.
+    - button "לשחק"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "מנחה קולי"
+- button "תפריט"
+- button "חזרה לדף הבית": לובי
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: יתרה 25,000 USD זכייה 0.00 USD
+- button "הימור 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+
+## frames
+https://atata.games/games/slot_christmas_coin/play
+https://api.spingogames.com/lobby/game?session=R
+https://d5ggmgztm1x97.cloudfront.net/?currency=USD&lang=he&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## page errors
+(none)
+
+## window clicks that failed
+(none)

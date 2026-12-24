@@ -1,0 +1,112 @@
+## level 0
+- banner:
+  - text: Halloween Coin Demo · play money
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- dialog "Halloween Coin":
+  - dialog "2× probabilidad de activar SPOOKY SPINS o COIN CAULDRON.":
+    - paragraph: 2× probabilidad de activar SPOOKY SPINS o COIN CAULDRON.
+    - button "Cargando 28%" [disabled]
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Conectando…"
+
+## frames
+https://atata.games/games/slot_halloween_coin/play
+https://api.spingogames.com/lobby/game?session=R
+https://d20q8wy0btuh75.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Menú
+- button "Bonus Buy"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menú":
+  - heading "Menú" [level=2]
+  - heading "SONIDO" [level=3]
+  - text: Música
+  - switch "Música"
+  - text: Sonidos del juego
+  - switch "Sonidos del juego"
+  - heading "TECLADO" [level=3]
+  - text: Barra espaciadora para girar
+  - switch "Barra espaciadora para girar" [checked]
+  - heading "GENERAL" [level=3]
+  - button "Apuestas gratis"
+  - button "Mis apuestas"
+  - button "Tabla de pagos"
+  - button "¿Cómo jugar?"
+  - button "Ir a la página de inicio"
+  - text: Desarrollado por
+  - img "ATATA Games"
+  - button "Cerrar"
+
+## after press ¿Cómo jugar?
+- button "Bonus Buy"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "¿Cómo jugar?":
+  - heading "¿Cómo jugar?" [level=2]
+  - heading "Juego base" [level=3]
+  - paragraph: Paso 1. Elige tu apuesta.
+  - text: Abre el panel de apuesta y selecciona su importe.
+  - paragraph: Paso 2. Inicia el spin.
+  - text: Pulsa el botón de spin. Cada uno de los tres rodillos gira como una sola tira; las columnas se asientan de izquierda a derecha.
+  - paragraph: Paso 3. Gana en las líneas de pago.
+  - text: "El juego tiene 14 líneas de pago fijas: cuatro filas horizontales, cuatro diagonales y seis chevrones. Una combinación ganadora son 3 símbolos idénticos en una línea, de izquierda a derecha. Los premios de distintas líneas se suman."
+  - paragraph: Paso 4. Wild ayuda a completar combinaciones.
+  - text: El símbolo Wild sustituye cualquier símbolo del juego (excepto Scatter y monedas) y ayuda a cerrar una línea ganadora.
+  - paragraph: Paso 5. Vigila las monedas.
+  - text: 3 monedas en la cuadrícula al mismo tiempo activan el bono «COIN CAULDRON».
+  - paragraph: Paso 6. Atrapa los Scatter.
+  - text: 3 símbolos Scatter en cualquier posición activan el bono «SPOOKY SPINS».
+  - button "SPOOKY SPINS"
+  - button "COIN CAULDRON"
+  - button "Double Chance"
+  - button "Bonus Buy"
+  - button "Atrás"
+  - button "Cerrar"

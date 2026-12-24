@@ -1,0 +1,38 @@
+[
+ {
+  "slot": "slot_joker_coin_es",
+  "key": "EPIC_WIN",
+  "quote": "EPIC WIN",
+  "problem": "Untranslated English win-tier label; Spanish needed (temple slot uses 'Premio épico')"
+ },
+ {
+  "slot": "slot_joker_coin_es",
+  "key": "MEGA_WIN",
+  "quote": "MEGA WIN",
+  "problem": "Untranslated English win-tier label; Spanish needed (temple slot uses 'Mega premio')"
+ },
+ {
+  "slot": "slot_joker_coin_es",
+  "key": "BIG_WIN",
+  "quote": "BIG WIN",
+  "problem": "Untranslated English win-tier label; Spanish needed (temple slot uses 'Gran premio')"
+ },
+ {
+  "slot": "slot_joker_coin_es",
+  "key": "VOICE_COMMENTS",
+  "quote": "Voice Comments",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Comentarios de voz')"
+ },
+ {
+  "slot": "slot_joker_coin_es",
+  "key": "VOICE_CONTROL",
+  "quote": "Voice Control",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Control por voz')"
+ },
+ {
+  "slot": "slot_joker_coin_es",
+  "key": "VOICE_ENABLED",
+  "quote": "Voice",
+  "problem": "Untranslated; Spanish needed (temple slot uses 'Voz')"
+ }
+]

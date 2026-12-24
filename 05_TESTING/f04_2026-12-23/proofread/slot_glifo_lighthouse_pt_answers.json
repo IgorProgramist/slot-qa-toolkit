@@ -1,0 +1,26 @@
+[
+ {
+  "slot": "slot_glifo_lighthouse",
+  "key": "rules.hw.lands",
+  "quote": "o lanterna mínimo",
+  "problem": "'lanterna' is feminine: should be 'a lanterna mínima'"
+ },
+ {
+  "slot": "slot_glifo_lighthouse",
+  "key": "VOICE_COMMENTS",
+  "quote": "Voice Comments",
+  "problem": "English left untranslated; pt form e.g. 'Comentários de voz'"
+ },
+ {
+  "slot": "slot_glifo_lighthouse",
+  "key": "VOICE_CONTROL",
+  "quote": "Voice Control",
+  "problem": "English left untranslated; pt form e.g. 'Controle por voz'"
+ },
+ {
+  "slot": "slot_glifo_lighthouse",
+  "key": "VOICE_ENABLED",
+  "quote": "Voice",
+  "problem": "English left untranslated; pt form e.g. 'Voz'"
+ }
+]

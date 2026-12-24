@@ -1,0 +1,26 @@
+[
+ {
+  "slot": "slot_milk_uk",
+  "key": "FS_SPINS_LABEL",
+  "quote": "фриспінів",
+  "problem": "spelling: Ukrainian is 'фріспінів' (transliteration error, as in other slots)"
+ },
+ {
+  "slot": "slot_milk_uk",
+  "key": "FS_RETRIGGER",
+  "quote": "ФРИСПІНІВ",
+  "problem": "spelling: Ukrainian is 'ФРІСПІНІВ'"
+ },
+ {
+  "slot": "slot_milk_uk",
+  "key": "FS_TOTAL_TEXT",
+  "quote": "Фриспіни закінчено",
+  "problem": "spelling: Ukrainian is 'Фріспіни закінчено'"
+ },
+ {
+  "slot": "slot_milk_uk",
+  "key": "HTP_S6_TITLE",
+  "quote": "Подвоїть виграш",
+  "problem": "wrong imperative: 'Подвоїть' is the 3rd-person future form; the instruction title needs the formal imperative 'Подвойте' (like the other step titles)"
+ }
+]

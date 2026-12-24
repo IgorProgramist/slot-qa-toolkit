@@ -1,0 +1,125 @@
+pressed: ["age gate: 18+","cookies: Reject","language: list","language: uk","language: Apply","sound: No","Play","press: Меню","press: Таблиця виплат"]
+
+url: https://atata.games/games/slot_santas_jugs/play
+
+## level 0
+- banner:
+  - text: 3 Santa's Jugs Demo · play money
+  - button "Launch settings · Ukrainian": uk
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Buy Bonus"
+- button "Sound off" [pressed]
+- button "Голосовий ведучий"
+- button "Меню"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: БАЛАНС 25,000 USD ВИГРАШ 0.00 USD
+- button "Ставка 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Таблиця виплат":
+  - heading "Таблиця виплат" [level=2]
+  - paragraph: "3 Santa's Jugs — слот 5×3 з 20 фіксованими лініями та бонусом Hold&Win. Три шкарпетки над барабанами наповнюються золотом, коли випадають фіолетові, червоні й сині символи. Повна шкарпетка запускає бонус і приносить свій додаток: клітинки-множники, більше рядів або буст для кожної монети. Монети, зібрані на барабанах, переходять у бонус. Заповніть усе поле, щоб виграти GRAND. Кожен бонус можна купити напряму. Максимальний виграш 5000× ставки."
+  - button "Загальні правила"
+  - heading "20 фіксованих ліній" [level=3]
+  - figure "1"
+  - figure "2"
+  - figure "3"
+  - figure "4"
+  - figure "5"
+  - figure "6"
+  - figure "7"
+  - figure "8"
+  - figure "9"
+  - figure "10"
+  - figure "11"
+  - figure "12"
+  - figure "13"
+  - figure "14"
+  - figure "15"
+  - figure "16"
+  - figure "17"
+  - figure "18"
+  - figure "19"
+  - figure "20"
+  - paragraph: Усі лінії платять зліва направо.
+  - heading "Старші символи" [level=3]
+  - term: "5"
+  - definition: 100×
+  - term: "4"
+  - definition: 10×
+  - term: "3"
+  - definition: 2×
+  - term: "5"
+  - definition: 40×
+  - term: "4"
+  - definition: 6×
+  - term: "3"
+  - definition: 1.6×
+  - term: "5"
+  - definition: 24×
+  - term: "4"
+  - definition: 4×
+  - term: "3"
+  - definition: 1.2×
+  - heading "Молодші символи" [level=3]
+  - term: "5"
+  - definition: 12×
+  - term: "4"
+  - definition: 2×
+  - term: "3"
+  - definition: 0.8×
+  - term: "5"
+  - definition: 8×
+  - term: "4"
+  - definition: 1.6×
+  - term: "3"
+  - definition: 0.4×
+  - term: "5"
+  - definition: 6×
+  - term: "4"
+  - definition: 1.2×
+  - term: "3"
+  - definition: 0.4×
+  - term: "5"
+  - definition: 4×
+  - term: "4"
+  - definition: 0.8×
+  - term: "3"
+  - definition: 0.4×
+  - heading "Особливі символи" [level=3]
+  - paragraph: Wild, символи шкарпеток і монети не мають власних виплат на лініях.
+  - button "Wild"
+  - button "Символи шкарпеток"
+  - button "Золотий символ"
+  - button "Монети"
+  - button "Шкарпетки"
+  - button "Hold&Win — правила"
+  - button "Bonus Buy — правила"
+  - button "Великі виграші"
+  - button "Про гру"
+  - button "Максимальний виграш (Win Cap)"
+  - button "Стандартні умови"
+  - button "Назад"
+  - button "Закрити"
+
+## frames
+https://atata.games/games/slot_santas_jugs/play
+https://api.spingogames.com/lobby/game?session=R
+https://d37c4c78x6k6lb.cloudfront.net/?currency=USD&lang=uk&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## page errors
+(none)
+
+## window clicks that failed
+(none)

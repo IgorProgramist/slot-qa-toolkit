@@ -1,0 +1,139 @@
+## level 0
+- banner:
+  - text: Joker Coin Extra Row Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Bonus Buy"
+- dialog "Joker Coin Extra Row":
+  - dialog "Play":
+    - paragraph: Three Scatters trigger «Joker's Gift», three Coins — «Coin Vault». Double Chance Bonus boosts your bonus game odds 2× or more.
+    - button "Loading 43%" [disabled]
+- button "Double Chance — USD0.75": BET 0.75 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_joker_coin2/play
+https://api.spingogames.com/lobby/game?session=R
+https://d1iph38hxlifxz.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Menu
+- button "Bonus Buy"
+- button "Double Chance — USD0.75": BET 0.75 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menu":
+  - heading "Menu" [level=2]
+  - heading "SOUND" [level=3]
+  - text: Music
+  - switch "Music"
+  - text: Game sounds
+  - switch "Game sounds"
+  - heading "KEYBOARD" [level=3]
+  - text: Spacebar for spin
+  - switch "Spacebar for spin" [checked]
+  - heading "GENERAL" [level=3]
+  - button "Free bets"
+  - button "My bets"
+  - button "Paytable"
+  - button "How to play?"
+  - button "ATATA CLUB"
+  - text: Powered by
+  - img "ATATA Games"
+  - button "Close"
+
+## after press Paytable
+- button "Bonus Buy"
+- button "Double Chance — USD0.75": BET 0.75 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Paytable":
+  - heading "Paytable" [level=2]
+  - paragraph: Joker Coin Extra Row is a 3×4 slot featuring 12 fixed paylines, blending a fruit-and-joker theme with modern bonus mechanics. In the base game, landing three coins triggers the Coin Vault bonus with respins. Special coins include the Payer, which pays its value to all coins; the Sweeper, which collects coins to make room for new ones; and the Collector, which copies the grid's total value. Three Scatter symbols unlock Joker's Gift, where multipliers can reach up to 50× on a single Wild. Both bonuses can be purchased for 15× and 30× the bet. The maximum win is 1000× the bet.
+  - button "General Rules"
+  - heading "12 fixed paylines" [level=3]
+  - paragraph: Four horizontal rows, four diagonals and four chevrons. All lines are always active.
+  - figure "1"
+  - figure "2"
+  - figure "3"
+  - figure "4"
+  - figure "5"
+  - figure "6"
+  - figure "7"
+  - figure "8"
+  - figure "9"
+  - figure "10"
+  - figure "11"
+  - figure "12"
+  - heading "High symbols" [level=3]
+  - term: "3"
+  - definition: 10.0×
+  - term: "3"
+  - definition: 4.0×
+  - term: "3"
+  - definition: 2.0×
+  - heading "Low symbols" [level=3]
+  - term: "3"
+  - definition: 0.8×
+  - term: "3"
+  - definition: 0.6×
+  - term: "3"
+  - definition: 0.5×
+  - term: "3"
+  - definition: 0.4×
+  - term: "3"
+  - definition: 0.3×
+  - term: "3"
+  - definition: 0.2×
+  - heading "Special symbols" [level=3]
+  - paragraph: Wild, Scatter, coins and special coins have no line payouts of their own.
+  - button "Wild"
+  - button "Scatter"
+  - button "Coins"
+  - button "Joker's Gift — Rules"
+  - button "Coin Vault — Rules"
+  - button "Double Chance — Rules"
+  - button "Bonus Buy — Rules"
+  - button "Big Wins"
+  - button "Game info"
+  - button "Maximum Win (Win Cap)"
+  - button "Standard Details"
+  - button "Back"
+  - button "Close"

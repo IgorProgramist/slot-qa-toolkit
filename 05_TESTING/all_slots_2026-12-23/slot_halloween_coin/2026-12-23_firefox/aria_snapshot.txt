@@ -1,0 +1,439 @@
+## level 0
+- banner:
+  - text: Halloween Coin Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Loading 71%" [disabled]
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status: Slow internet connection
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_halloween_coin/play
+https://api.spingogames.com/lobby/game?session=R
+https://d20q8wy0btuh75.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+https://d20q8wy0btuh75.cloudfront.net/assets/hc/intro/desktop/index.html?v=hc2
+
+## t+11s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+21s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+32s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+43s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+54s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+64s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+75s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+86s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+96s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+107s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+118s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+128s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+139s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+150s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+160s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"
+
+## t+171s
+- button "Bonus Buy"
+- dialog "Halloween Coin":
+  - dialog "2× chance to trigger SPOOKY SPINS or COIN CAULDRON.":
+    - paragraph: 2× chance to trigger SPOOKY SPINS or COIN CAULDRON.
+    - button "Play"
+- button "Double Chance — USD0.75": "0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0.00 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Play with sound?":
+  - heading "Play with sound?" [level=2]
+  - paragraph: The game has music and sound effects
+  - switch "Voice host A host who talks to you during the game"
+  - button "No"
+  - button "Yes"

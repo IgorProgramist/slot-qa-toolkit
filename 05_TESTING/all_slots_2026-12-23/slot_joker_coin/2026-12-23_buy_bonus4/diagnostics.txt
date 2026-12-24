@@ -1,0 +1,41 @@
+pressed: ["age gate: 18+","language: en","cookies: Reject","language: en","sound: No","Play","press: Bonus Buy","press: 10 USD","Play"]
+
+url: https://atata.games/games/slot_joker_coin/play
+
+## level 0
+- banner:
+  - text: Joker Coin Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- button "Bonus Buy"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 24,990 USD Win 1 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- button "Spin"
+
+## frames
+https://atata.games/games/slot_joker_coin/play
+https://api.spingogames.com/lobby/game?session=R
+https://d2rxhu63gu6m05.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## page errors
+(none)
+
+## window clicks that failed
+language: Apply: locator.click: Timeout 1500ms exceeded. | Call log: | [2m  - waiting for getByRole('dialog').filter({ has: getByRole('heading', { name: /language/i }) }).getByRole('button', { name: /^apply$/i }).first()[22m

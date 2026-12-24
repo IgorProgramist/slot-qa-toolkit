@@ -1,0 +1,38 @@
+[
+ {
+  "slot": "slot_halloween_coin_es",
+  "key": "VOICE_COMMENTS",
+  "quote": "Voice Comments",
+  "problem": "Entire UI label left in English in an 'es' file; should be translated, e.g. 'Comentarios de voz'."
+ },
+ {
+  "slot": "slot_halloween_coin_es",
+  "key": "VOICE_CONTROL",
+  "quote": "Voice Control",
+  "problem": "Entire UI label left in English in an 'es' file; should be translated, e.g. 'Control de voz'."
+ },
+ {
+  "slot": "slot_halloween_coin_es",
+  "key": "VOICE_ENABLED",
+  "quote": "Voice",
+  "problem": "Entire UI label left in English in an 'es' file; should be translated, e.g. 'Voz'."
+ },
+ {
+  "slot": "slot_halloween_coin_es",
+  "key": "RETRIGGER",
+  "quote": "RETRIGGER",
+  "problem": "Untranslated English word; the joker_256 file uses the Spanish term 'Reactivación' for the same mechanic."
+ },
+ {
+  "slot": "slot_halloween_coin_es",
+  "key": "PT_FS_5",
+  "quote": "Retrigger:",
+  "problem": "Untranslated English label in a Spanish rule text; the joker_256 file uses 'Reactivación:'."
+ },
+ {
+  "slot": "slot_halloween_coin_es",
+  "key": "HTP_FS_S4",
+  "quote": "retriggers",
+  "problem": "Untranslated English plural in Spanish text; use 'reactivaciones' (as in the joker_256 file)."
+ }
+]

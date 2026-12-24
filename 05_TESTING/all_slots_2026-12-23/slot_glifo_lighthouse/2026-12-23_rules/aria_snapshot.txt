@@ -1,0 +1,156 @@
+## level 0
+- banner:
+  - text: "Glifo: Lighthouse Demo · play money"
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- 'dialog "Pay 256 ways from left to right. 3 or 4 Storm start STORM SPINS: 8 or 12 free spins with multiplier wilds. A lamp on every reel starts HOLD THE LIGHT."':
+  - img "GLIFO.EXE Lighthouse"
+  - paragraph: "Pay 256 ways from left to right. 3 or 4 Storm start STORM SPINS: 8 or 12 free spins with multiplier wilds. A lamp on every reel starts HOLD THE LIGHT."
+  - button "DOUBLE CHANCE spin 0.75"
+  - text: "Double Chance: spin costs 1.5 × bet, chance to trigger both bonuses × 1.5."
+  - button "Loading 49%" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_glifo_lighthouse/play
+https://api.spingogames.com/lobby/game?session=R
+https://d164rzlwabkghb.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Menu
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menu":
+  - heading "Menu" [level=2]
+  - heading "SOUND" [level=3]
+  - text: Music
+  - switch "Music"
+  - text: Game sounds
+  - switch "Game sounds"
+  - heading "KEYBOARD" [level=3]
+  - text: Spacebar for spin
+  - switch "Spacebar for spin" [checked]
+  - heading "GENERAL" [level=3]
+  - button "My bets"
+  - button "Paytable"
+  - button "How to play?"
+  - button "ATATA CLUB"
+  - text: Powered by
+  - img "ATATA Games"
+  - button "Close"
+
+## after press Paytable
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "ATATA CLUB"
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Paytable":
+  - heading "Paytable" [level=2]
+  - paragraph: "GLIFO.EXE Lighthouse is a 4×4 slot on a stormy coast with 256 ways to win. A lamp on each of the 4 reels starts HOLD THE LIGHT: respins, locked lamps and the special lamps Oil, Tide, Chest and Lens. 3 or 4 Storm start STORM SPINS, where every wild carries a multiplier up to ×50. The maximum win is 1000× bet."
+  - button "General rules"
+  - heading "Ways" [level=3]
+  - paragraph: "The symbol of a way is the regular symbol on reel 1. A wild on reel 1 does not start a way by itself: it only adds ways to the regular symbols on reel 1. A way made only of wilds does not pay."
+  - paragraph: Bottle Light Light Light pays as Bottle for 4. reel 1 shows the regular symbol.
+  - paragraph: Light Light Light Light does not pay. A way of only wilds does not start a win.
+  - paragraph: Light Light Light Key does not pay. reel 1 has no regular symbol, so the wilds do not start this way.
+  - heading "High symbols" [level=3]
+  - img "H1"
+  - text: Lighthouse
+  - term: 4 on a way
+  - definition: 5×
+  - term: 3 on a way
+  - definition: 1×
+  - img "H2"
+  - text: Ship
+  - term: 4 on a way
+  - definition: 2.5×
+  - term: 3 on a way
+  - definition: 0.5×
+  - img "H3"
+  - text: Anchor
+  - term: 4 on a way
+  - definition: 1.5×
+  - term: 3 on a way
+  - definition: 0.3×
+  - heading "Low symbols" [level=3]
+  - img "L1"
+  - term: 4 on a way
+  - definition: 0.8×
+  - term: 3 on a way
+  - definition: 0.2×
+  - img "L2"
+  - term: 4 on a way
+  - definition: 0.6×
+  - term: 3 on a way
+  - definition: 0.2×
+  - img "L3"
+  - term: 4 on a way
+  - definition: 0.5×
+  - term: 3 on a way
+  - definition: 0.1×
+  - img "L4"
+  - term: 4 on a way
+  - definition: 0.4×
+  - term: 3 on a way
+  - definition: 0.1×
+  - img "L5"
+  - term: 4 on a way
+  - definition: 0.3×
+  - term: 3 on a way
+  - definition: 0.1×
+  - img "L6"
+  - term: 4 on a way
+  - definition: 0.2×
+  - term: 3 on a way
+  - definition: 0.1×
+  - paragraph: Wins are multiples of the bet.
+  - heading "Special symbols" [level=3]
+  - paragraph: Wild, Storm and lamps have no payouts of their own.
+  - button "Wild Light"
+  - button "Scatter Storm"
+  - button "Lamps"
+  - button "STORM SPINS"
+  - button "HOLD THE LIGHT"
+  - button "Double Chance"
+  - button "Bonus Buy"
+  - button "Big wins"
+  - button "Game info"
+  - button "Maximum win"
+  - button "Other rules"
+  - button "Back"
+  - button "Close"

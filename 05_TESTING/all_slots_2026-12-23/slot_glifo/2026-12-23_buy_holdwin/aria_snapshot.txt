@@ -1,0 +1,97 @@
+## level 0
+- banner:
+  - text: GLIFO.EXE Ways Demo · play money
+  - button "Launch settings · English": en
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+
+## level 1
+- iframe
+
+## level 2
+- 'dialog "Pay 256 ways from left to right. 3 or 4 >_ start ROOT SPINS: 8 or 12 free spins with multiplier wilds. A data packet on every reel starts GLYPH COINS."':
+  - img "GLIFO.EXE Ways"
+  - paragraph: "Pay 256 ways from left to right. 3 or 4 >_ start ROOT SPINS: 8 or 12 free spins with multiplier wilds. A data packet on every reel starts GLYPH COINS."
+  - button "DOUBLE CHANCE spin 0.75"
+  - text: "Double Chance: spin costs 1.5 × bet, chance to trigger both bonuses × 1.5."
+  - button "Loading 75%" [disabled]
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Connecting…"
+
+## frames
+https://atata.games/games/slot_glifo/play
+https://api.spingogames.com/lobby/game?session=R
+https://duh4kq3rvmw14.cloudfront.net/?currency=USD&lang=en&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press @109,553
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Store":
+  - banner:
+    - heading "Store" [level=2]
+    - text: Balance
+    - button "Close"
+  - article:
+    - button "Details":
+      - button "Details"
+      - paragraph: 8 free spins with multiplier wilds
+      - button "7.5 USD"
+  - article:
+    - button "Details":
+      - button "Details"
+      - paragraph: Hold & Win with 4 data packets
+      - button "15 USD"
+  - contentinfo:
+    - button "Decrease bet"
+    - text: Bet
+    - button "Increase bet"
+
+## after press 15 USD
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet" [disabled]
+- button "Skip" [disabled]
+- button "Decrease bet" [disabled]
+- text: Balance 24,985 USD Win 0 USD
+- button "Bet 0.5 USD" [disabled]
+- button "Turbo"
+- button "Autoplay" [disabled]
+
+## round over
+- button "STORE"
+- button "DOUBLE CHANCE spin 0.75"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- button "Back to home": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: Balance 25,000 USD Win 15 USD
+- button "Bet 0.5 USD"
+- button "Turbo"
+- button "Autoplay"

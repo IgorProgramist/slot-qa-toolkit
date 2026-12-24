@@ -1,0 +1,142 @@
+## level 0
+- banner:
+  - text: Milk Runners Demo · play money
+  - button "Launch settings · Armenian": hy
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- dialog:
+  - dialog "Խաղալ":
+    - button "Բեռնում 7%" [disabled]
+- button "Sound off" [pressed]
+- button "Ձայնային վարող"
+- button "Մենյու"
+- button "ATATA CLUB"
+- button "Ռիսկի խաղ" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: ՀԱՇՎԵԿՇԻՌ 25,000 USD ՇԱՀՈՒՄ 0.00 USD
+- button "ԽԱՂԱԴՐՈՒՅՔ 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Միացում…"
+
+## frames
+https://atata.games/games/slot_milk/play
+https://api.spingogames.com/lobby/game?session=R
+https://d3ni911mnttpty.cloudfront.net/?currency=USD&lang=hy&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Մենյու
+- button "Sound off" [pressed]
+- button "Ձայնային վարող"
+- button "Մենյու"
+- button "ATATA CLUB"
+- button "Ռիսկի խաղ" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: ՀԱՇՎԵԿՇԻՌ 25,000 USD ՇԱՀՈՒՄ 0.00 USD
+- button "ԽԱՂԱԴՐՈՒՅՔ 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Մենյու":
+  - heading "Մենյու" [level=2]
+  - heading "ՁԱՅՆ" [level=3]
+  - text: Երաժշտություն
+  - switch "Երաժշտություն"
+  - text: Խաղի ձայներ
+  - switch "Խաղի ձայներ"
+  - heading "ՍՏԵՂՆԱՇԱՐ" [level=3]
+  - text: Պտույտ բացատ ստեղնով
+  - switch "Պտույտ բացատ ստեղնով" [checked]
+  - heading "ԸՆԴՀԱՆՈՒՐ" [level=3]
+  - button "Իմ խաղադրույքները"
+  - button "Վճարումների աղյուսակ"
+  - button "Ինչպե՞ս խաղալ"
+  - button "ATATA CLUB"
+  - text: Տեխնոլոգիան՝
+  - img "ATATA Games"
+  - button "Փակել"
+
+## after press Ինչպե՞ս խաղալ
+- button "Sound off" [pressed]
+- button "Ձայնային վարող"
+- button "Մենյու"
+- button "ATATA CLUB"
+- button "Ռիսկի խաղ" [disabled]
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- button "Buy bonus"
+- text: ՀԱՇՎԵԿՇԻՌ 25,000 USD ՇԱՀՈՒՄ 0.00 USD
+- button "ԽԱՂԱԴՐՈՒՅՔ 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Ինչպե՞ս խաղալ":
+  - heading "Ինչպե՞ս խաղալ" [level=2]
+  - heading "Base game" [level=3]
+  - paragraph: Step 1. Set your bet
+  - text: Open the bet panel and choose the bet. All 24 paylines are always active — the bet covers the whole spin.
+  - paragraph: Step 2. Start the spin
+  - text: Press Spin. The reels stop one after another from left to right and fill the 4×4 grid.
+  - figure "1"
+  - paragraph: Step 3. Win on paylines
+  - text: "The game has 24 fixed paylines. A win is 3 or 4 identical symbols in a row on a payline, from left to right, starting on the first reel. Wins on different lines are added together. Example: Sheriff Bulldoginho on all four reels of a line pays 12× the bet; on the first three reels — 6× the bet."
+  - paragraph: Step 4. Wild completes the line
+  - text: Don Gato the Cat is the Wild. He substitutes for any game symbol except Scatter and helps complete or extend a winning line.
+  - paragraph: Step 5. Catch the Scatters
+  - text: Isabela the Cow is the Scatter. 3 Cows at the same time — on three different reels, in any rows — start the Milk Route free spins with 10 spins. 4 Cows — one on each reel — award 15 spins.
+  - paragraph: Step 6. Double the win in the Gamble
+  - text: After a winning base spin with no free spins, the Gamble button appears next to the win. It also appears after free spins that paid, when the spin that started them had a paying line. Press it to double the win in Cat or Dog, or collect.
+  - heading "Milk Route free spins" [level=3]
+  - paragraph: Step 1. How the bonus starts
+  - text: 3 Scatters award 10 free spins, 4 Scatters award 15. Winning lines on the spin that triggered the bonus are paid too.
+  - paragraph: Step 2. A Cargo symbol is chosen
+  - text: "At the start, one Cargo symbol is drawn at random — the shipment of this run. It is one of five: Kaira the Llama, Luis the Pig, Sheriff Bulldoginho the Dog, Rodrigo the Sicario Rooster or Don Gato the Cat (Wild). The chosen symbol stays until the bonus ends."
+  - paragraph: Step 3. The Cargo covers the reel
+  - text: "Every time the Cargo symbol lands on a reel, it expands to cover the whole reel — all four positions become the Cargo symbol. A Wild on that reel stays Wild. Example: the Cargo is Luis the Pig and it lands on reels 1, 2 and 4. Those reels fill with Pigs, and every payline through them collects a Pig × 3 or × 4."
+  - paragraph: Step 4. Wild as Cargo
+  - text: If the Cargo is Don Gato the Cat, every reel where he appears fills completely with Wilds. This is the richest case of the bonus.
+  - paragraph: Step 5. Extra spins
+  - text: "Cows during free spins add spins: 3 Scatters add 5, 4 Scatters add 7. A Cow counts even if the Cargo then expands over her reel. Retriggers have no limit."
+  - paragraph: Step 6. The bonus ends
+  - text: The bonus ends when the free-spins counter reaches zero. The total bonus win is added to the round win.
+  - heading "Cat or Dog" [level=3]
+  - paragraph: Step 1. Open the Gamble
+  - text: Press Gamble after a winning base spin with no free spins, or after free spins that paid when the starting spin had a paying line. The stake is the whole win.
+  - paragraph: Step 2. Guess the seal
+  - text: "A milk bottle with a sealed cap is in front of you. Guess whose seal is under it: CAT (Don Gato) or DOG (Sheriff Bulldoginho). The odds are even — 50/50."
+  - paragraph: Step 3. Right or wrong
+  - text: Guess right — the win is doubled, and you can collect or take the next step. Guess wrong — the round win is lost entirely.
+  - paragraph: Step 4. Up to 3 steps
+  - text: Up to 3 steps in a row. The server ends the gamble on the last step or when the next double would exceed 1000× the bet. The win is not raised to the cap.
+  - paragraph: Step 5. Collect
+  - text: You can collect at any moment. If you make no choice for 60 seconds, the current amount is credited to your balance automatically.
+  - heading "Bonus Buy" [level=3]
+  - paragraph: Step 1. Open Bonus Buy
+  - text: Press the Bonus Buy button next to the game grid.
+  - paragraph: Step 2. Choose an option
+  - paragraph: "Standard — 20× the bet: 3 Scatters on the opening spin, 10 free spins, random Cargo."
+  - paragraph: "Premium — 30× the bet: 4 Scatters on the opening spin, 15 free spins, random Cargo."
+  - paragraph: "Luxury — 60× the bet: 4 Scatters on the opening spin, 15 free spins, Cargo guaranteed to be Don Gato the Cat (Wild)."
+  - paragraph: Step 3. The bonus starts
+  - text: The price is taken from your balance, and the opening spin is guaranteed to contain the selected number of Scatters. The bonus then follows the usual rules. Free spins, bonus buys and free bets are not gambled.
+  - button "Հետ"
+  - button "Փակել"

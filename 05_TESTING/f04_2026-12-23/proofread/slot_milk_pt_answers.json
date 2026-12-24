@@ -1,0 +1,158 @@
+[
+ {
+  "slot": "slot_milk",
+  "key": "WIN_TOTAL",
+  "quote": "Win",
+  "problem": "Untranslated; should be 'Ganho'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "REPLAY_UNAVAILABLE",
+  "quote": "Replay unavailable",
+  "problem": "Untranslated; should be 'Repetição indisponível'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "FS_SPINS_LABEL",
+  "quote": "free spins",
+  "problem": "Untranslated; should be 'giros grátis'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "FS_RETRIGGER",
+  "quote": "+{n} FREE SPINS",
+  "problem": "Untranslated; should be '+{n} GIROS GRÁTIS'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "FS_TOTAL_TEXT",
+  "quote": "Free spins are over",
+  "problem": "Untranslated; should be 'Giros grátis terminados'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "FS_TOTAL_LABEL",
+  "quote": "total win",
+  "problem": "Untranslated; should be 'ganho total'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_TITLE",
+  "quote": "Cat or Dog",
+  "problem": "Untranslated; should be 'Gato ou Cão'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_AT_STAKE",
+  "quote": "Win at stake",
+  "problem": "Untranslated; should be 'Ganho em jogo'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_CAT",
+  "quote": "Cat",
+  "problem": "Untranslated; should be 'Gato'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_DOG",
+  "quote": "Dog",
+  "problem": "Untranslated; should be 'Cão'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_COLLECT",
+  "quote": "Collect",
+  "problem": "Untranslated; should be 'Recolher'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_PICK",
+  "quote": "Pick cat or dog to double the win",
+  "problem": "Untranslated; should be 'Escolha gato ou cão para dobrar o ganho'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_WON",
+  "quote": "Doubled!",
+  "problem": "Untranslated; should be 'Dobrado!'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_LOST",
+  "quote": "No luck this time",
+  "problem": "Untranslated; should be 'Sem sorte desta vez'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_LAST_STEP",
+  "quote": "Last step",
+  "problem": "Untranslated; should be 'Último passo'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_AUTO_COLLECT",
+  "quote": "Auto collect in {n} s",
+  "problem": "Untranslated; should be 'Recolha automática em {n} s'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_SEED",
+  "quote": "Server seed",
+  "problem": "Untranslated; should be 'Semente do servidor'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_SEED_HASH",
+  "quote": "Server seed hash",
+  "problem": "Untranslated; should be 'Hash da semente do servidor'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_ERROR",
+  "quote": "Gamble is unavailable right now",
+  "problem": "Untranslated; should be 'O jogo de dobrar não está disponível de momento'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "GAMBLE_NEXT",
+  "quote": "next: {amount}",
+  "problem": "Untranslated; should be 'próximo: {amount}'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "PT_INTRO",
+  "quote": "galo sicario",
+  "problem": "Spelling: 'sicário' needs the accent"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "PT_FS_2",
+  "quote": "galo sicario",
+  "problem": "Spelling: 'sicário' needs the accent"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "HTP_F2_BODY",
+  "quote": "galo sicario",
+  "problem": "Spelling: 'sicário' needs the accent"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "VOICE_COMMENTS",
+  "quote": "Voice Comments",
+  "problem": "English left untranslated; pt form e.g. 'Comentários de voz'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "VOICE_CONTROL",
+  "quote": "Voice Control",
+  "problem": "English left untranslated; pt form e.g. 'Controle por voz'"
+ },
+ {
+  "slot": "slot_milk",
+  "key": "VOICE_ENABLED",
+  "quote": "Voice",
+  "problem": "English left untranslated; pt form e.g. 'Voz'"
+ }
+]

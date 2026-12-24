@@ -1,0 +1,112 @@
+## level 0
+- banner:
+  - text: Joker 256 Ways Demo · play money
+  - button "Launch settings · Spanish": es
+  - button "Restart"
+  - button "Fullscreen"
+  - button "Close demo"
+- iframe
+- region "Cookie consent":
+  - paragraph:
+    - text: We'd like to use Google Analytics cookies to see how visitors use the site. They stay off unless you accept.
+    - link "Cookie Policy":
+      - /url: /cookies
+  - button "Accept"
+  - button "Reject"
+
+## level 1
+- iframe
+
+## level 2
+- dialog "Joker 256 Ways":
+  - dialog "Jugar":
+    - paragraph: 2.25× probabilidad de activar VOLT SPINS o POWER COINS.
+    - button "Cargando 29%" [disabled]
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- status:
+  - progressbar "Conectando…"
+
+## frames
+https://atata.games/games/slot_joker_256_ways/play
+https://api.spingogames.com/lobby/game?session=R
+https://d38x0ejc28nc9l.cloudfront.net/?currency=USD&lang=es&session=R&fun_game=True&base_url=https%3A%2F%2Fapi.spingogames.com%2Fslot&lobby_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR&return_url=https%3A%2F%2Fapi.spingogames.com%2Flobby%2F%3Flobby_session%3DR
+
+## after press Menú
+- button "Bonus Buy"
+- button "Bonus Chance x2 — USD0.75": GIRO 0.75
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "Menú":
+  - heading "Menú" [level=2]
+  - heading "SONIDO" [level=3]
+  - text: Música
+  - switch "Música"
+  - text: Sonidos del juego
+  - switch "Sonidos del juego"
+  - heading "TECLADO" [level=3]
+  - text: Barra espaciadora para girar
+  - switch "Barra espaciadora para girar" [checked]
+  - heading "GENERAL" [level=3]
+  - button "Apuestas gratis"
+  - button "Mis apuestas"
+  - button "Tabla de pagos"
+  - button "¿Cómo jugar?"
+  - button "Ir a la página de inicio"
+  - text: Desarrollado por
+  - img "ATATA Games"
+  - button "Cerrar"
+
+## after press ¿Cómo jugar?
+- button "Bonus Buy"
+- button "Bonus Chance x2 — USD0.75": GIRO 0.75
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- button "Ir a la página de inicio": Lobby
+- button "Increase bet"
+- button "Spin"
+- button "Decrease bet"
+- text: SALDO 25,000 USD GANANCIA 0.00 USD
+- button "Apuesta 0.5 USD"
+- button "Turbo"
+- button "Autoplay"
+- dialog "¿Cómo jugar?":
+  - heading "¿Cómo jugar?" [level=2]
+  - heading "Juego base" [level=3]
+  - paragraph: Paso 1. Elige tu apuesta.
+  - text: Abre el panel de apuesta y selecciona su importe.
+  - paragraph: Paso 2. Inicia el spin.
+  - text: Pulsa el botón Spin. Los cuatro rodillos arrancan uno tras otro, cada uno gira como una sola tira, y las columnas se detienen de izquierda a derecha.
+  - paragraph: Paso 3. Gana con 256 formas.
+  - text: "No hay líneas de pago: un premio son 3 o 4 símbolos iguales en rodillos adyacentes de izquierda a derecha, empezando por el primer rodillo, en cualquier fila. Cada conjunto de posiciones coincidentes es una forma distinta, y el premio es el pago del símbolo multiplicado por el número de formas. Los premios de símbolos distintos se suman."
+  - paragraph: Paso 4. Wild ayuda a completar combinaciones.
+  - text: El símbolo Wild sustituye a cualquier símbolo del juego (excepto Scatter y monedas) y añade formas a una combinación ganadora. Una combinación siempre empieza con un símbolo real en el primer rodillo.
+  - paragraph: Paso 5. Vigila las monedas.
+  - text: 4 monedas en la cuadrícula al mismo tiempo activan el bono «POWER COINS».
+  - paragraph: Paso 6. Atrapa los Scatter.
+  - text: 3 o 4 símbolos Scatter en cualquier posición activan el bono «VOLT SPINS».
+  - button "VOLT SPINS"
+  - button "POWER COINS"
+  - button "Double Chance"
+  - button "Bonus Buy"
+  - button "Atrás"
+  - button "Cerrar"

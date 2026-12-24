@@ -1,0 +1,26 @@
+[
+ {
+  "slot": "slot_joker_256_ways_es",
+  "key": "VOICE_COMMENTS",
+  "quote": "Voice Comments",
+  "problem": "Entire UI label left in English in an 'es' file; should be translated, e.g. 'Comentarios de voz'."
+ },
+ {
+  "slot": "slot_joker_256_ways_es",
+  "key": "VOICE_CONTROL",
+  "quote": "Voice Control",
+  "problem": "Entire UI label left in English in an 'es' file; should be translated, e.g. 'Control de voz'."
+ },
+ {
+  "slot": "slot_joker_256_ways_es",
+  "key": "VOICE_ENABLED",
+  "quote": "Voice",
+  "problem": "Entire UI label left in English in an 'es' file; should be translated, e.g. 'Voz'."
+ },
+ {
+  "slot": "slot_joker_256_ways_es",
+  "key": "RETRIGGER",
+  "quote": "RETRIGGER",
+  "problem": "Untranslated English word; use the Spanish term 'REACTIVACIÓN' (as in this file's PT_FS_5 rules)."
+ }
+]

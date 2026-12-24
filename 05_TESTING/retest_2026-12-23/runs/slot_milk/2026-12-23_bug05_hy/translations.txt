@@ -1,0 +1,2 @@
+200 d3ni911mnttpty.cloudfront.net/translations/lang_en.json
+403 d3ni911mnttpty.cloudfront.net/translations/lang_hy.json

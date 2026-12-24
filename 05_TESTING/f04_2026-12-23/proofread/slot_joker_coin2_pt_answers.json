@@ -1,0 +1,26 @@
+[
+ {
+  "slot": "slot_joker_coin2",
+  "key": "START_SCREEN_ABOUT",
+  "quote": "três Moedas",
+  "problem": "Common noun capitalized mid-sentence: should be 'moedas'"
+ },
+ {
+  "slot": "slot_joker_coin2",
+  "key": "VOICE_COMMENTS",
+  "quote": "Voice Comments",
+  "problem": "English left untranslated; pt form e.g. 'Comentários de voz'"
+ },
+ {
+  "slot": "slot_joker_coin2",
+  "key": "VOICE_CONTROL",
+  "quote": "Voice Control",
+  "problem": "English left untranslated; pt form e.g. 'Controle por voz'"
+ },
+ {
+  "slot": "slot_joker_coin2",
+  "key": "VOICE_ENABLED",
+  "quote": "Voice",
+  "problem": "English left untranslated; pt form e.g. 'Voz'"
+ }
+]

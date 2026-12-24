@@ -1,0 +1,2 @@
+200 d2rxhu63gu6m05.cloudfront.net/translations/lang_en.json
+200 d2rxhu63gu6m05.cloudfront.net/translations/lang_es.json

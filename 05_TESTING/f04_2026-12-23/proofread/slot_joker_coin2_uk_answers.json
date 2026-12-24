@@ -1,0 +1,14 @@
+[
+ {
+  "slot": "slot_joker_coin2_uk",
+  "key": "PT_ANTE_3",
+  "quote": "У режиму власна стрічка",
+  "problem": "wrong case after 'у': should be 'У режимі' (locative), not 'режиму'"
+ },
+ {
+  "slot": "slot_joker_coin2_uk",
+  "key": "FS_INTRO_SCATTERS",
+  "quote": "Фриспіни за 2 або 3 Scatter",
+  "problem": "spelling: Ukrainian is 'Фріспіни' (used everywhere else in this slot)"
+ }
+]
