@@ -1,0 +1,23 @@
+- button "Bonus Buy"
+- button "Back to home": Lobby
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: Balance 24,999.5 USD Win 0 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- dialog "My bets":
+  - heading "My bets" [level=2]
+  - heading "Today" [level=4]
+  - list:
+    - listitem:
+      - button "Bet details":
+        - text: 02:43 AM —
+        - button "Replay"
+  - button "Back"
+  - button "Close"
+- button "select to enable accessibility for this content"

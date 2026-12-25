@@ -40,7 +40,7 @@ def verdicts(runs: Path, base: Path, keys: dict[str, str]) -> list[dict]:
         picture = PICTURES / f"{slot}_sound_window.png"
         (Path(base) / PICTURES).mkdir(parents=True, exist_ok=True)
         shutil.copyfile(shot, Path(base) / picture)
-        fact = (f"кнопки вікна звуку за екраном: {', '.join(hidden)}; саме 812×375 окремо не міряли" if hidden
+        fact = (f"кнопки вікна звуку за екраном: {', '.join(hidden)}" + ("" if "phone_812x375" in sizes else "; саме 812×375 окремо не міряли") if hidden
                 else f"кнопки вікна звуку на екрані на {len(sizes)} розмірах із {len(sizes)}")
         found.append({"slot": slot, "check": "sound_window", "case_key": key, "bug": "BUG-07",
                       "status": "fail" if hidden else "pass", "fact": fact, "picture": picture.as_posix()})
@@ -78,8 +78,8 @@ def landscape_keys() -> dict[str, str]:
     return keys
 
 
-def main() -> int:
-    found = verdicts(RUNS, BASE, landscape_keys())
+def main(argv: list[str] = ()) -> int:
+    found = verdicts(Path(argv[0]) if argv else RUNS, BASE, landscape_keys())
     for row in found:
         print(f"{row['slot']:26} {row['status']:5} {row['fact']}")
     if not found:
@@ -91,4 +91,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

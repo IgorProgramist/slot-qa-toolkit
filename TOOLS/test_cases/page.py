@@ -192,8 +192,42 @@ def _case_row(case: dict, result: Result, checklist: dict) -> str:
     note = f"<br><small>{label}: {escape('; '.join(beside))}</small>" if beside else ""
     return (f'<tr class="{result.status}" data-status="{result.status}"><td>{escape(case["id"])}<br><small>{escape(case["priority"])}</small></td>'
             f'<td>{escape(case["steps"])}<br><small>{escape(case["requirement_source"])}</small></td>'
-            f'<td>{escape(case["expected_exact"])}</td>'
+            f'<td>{escape(case["expected_exact"])}{_combinations(case["rows"]) if "rows" in case else ""}</td>'
             f'<td class="st">{STATUS_WORDS[result.status]}</td><td>{escape(fact_uk(result.fact))}{picture}{note}</td></tr>')
+
+
+# A case waits for a random event when nothing but luck (or a developer's cheat) brings it about.
+EVENT = re.compile(r"доки .*випаде|тримати \d+ скатер|рідкісна подія")
+CHEATS = ("<p>Ці кейси чекають на випадкову подію: потрібну комбінацію на демо не викликати. Щоб пройти їх цілком, у команді "
+          "потрібні чіти гри (дозвіл розробника викликати будь-яку комбінацію). Зараз статус мають лише ті, що випали в записах.</p>")
+
+
+def by_event(case: dict) -> bool:
+    return bool(EVENT.search(case["steps"]))
+
+
+def fold(slot: str, cases: list[tuple[dict, Result]]) -> list[tuple[dict, Result]]:
+    """One payout case per slot: its combinations are rows inside it, each with its own status."""
+    rows = [(case, result) for case, result in cases if case["feature"] == "paytable"]
+    if not rows:
+        return list(cases)
+    seen = sum(result.status in ("pass", "fail") for _, result in rows)
+    wrong = sum(result.status == "fail" for _, result in rows)
+    status = "fail" if wrong else "pass" if seen == len(rows) else "not_run"
+    fact = f"комбінацій: {len(rows)}; перевірено {seen} з {len(rows)}" + (f", не зійшлося {wrong}" if wrong else "")
+    whole = {"id": f"TC-{slot.removeprefix('slot_').upper()}-PAYOUTS", "feature": "paytable", "priority": "High", "rows": rows,
+             "requirement_source": "initial_state settings.paytable; REL-1.1", "expected_exact": "Кожен виграш дорівнює рядку таблиці нижче",
+             "steps": "Зіграти спіни, доки випаде кожна комбінація таблиці, та звірити кожен виграш"}
+    folded = [(case, result) for case, result in cases if case["feature"] != "paytable"]
+    at = next(i for i, (case, _) in enumerate(cases) if case["feature"] == "paytable")
+    folded.insert(at, (whole, Result(status, fact)))
+    return folded
+
+
+def _combinations(rows: list[tuple[dict, Result]]) -> str:
+    body = "".join(f'<tr class="{r.status}"><td>{escape(c["expected_exact"])}</td><td class="st">{STATUS_WORDS[r.status]}</td>'
+                   f'<td>{escape(fact_uk(r.fact))}</td></tr>' for c, r in rows)
+    return f"<details><summary>таблиця комбінацій ({len(rows)})</summary><table>{body}</table></details>"
 
 
 def _slot_panel(item: dict, counts: Counter) -> str:
@@ -205,14 +239,23 @@ def _slot_panel(item: dict, counts: Counter) -> str:
     totals = ", ".join(f"{STATUS_WORDS[s]} {counts[s]}" for s in STATUS_WORDS if counts[s])
     waiting = _plural(counts["not_run"], "кейс не проходився", "кейси не проходились", "кейсів не проходились")
     head += f"<p>Кейсів: {sum(counts.values())}. {totals}.</p><p>Sign-off слота: не підписано (демо; {waiting}).</p>"
+    for case, _ in item["cases"]:
+        if "rows" in case:
+            judged = sum(result.status in ("pass", "fail") for _, result in case["rows"])
+            head += f"<p>Комбінацій виплат перевірено: {judged} з {len(case['rows'])} (усі зібрані в один кейс).</p>"
     checks = "".join(f'<tr class="{escape(r["status"])}"><td>{escape(TITLES.get(r["check"], r["check"]))}</td><td class="st">{STATUS_WORDS.get(r["status"], escape(r["status"]))}</td>'
                      f'<td>{escape(fact_uk(r["fact"]))}</td></tr>' for r in item["checks"])
     table = f'<h3>Перевірки слота</h3><div class="scroll"><table><tr><th>Перевірка</th><th>Статус</th><th>Факт (вивід перевірки)</th></tr>{checks}</table></div>' if checks else ""
     buttons = '<button class="filter on" data-status="all">усі</button>' + "".join(
         f'<button class="filter" data-status="{s}">{STATUS_WORDS[s]} ({counts[s]})</button>' for s in STATUS_WORDS if counts[s])
-    rows = "".join(_case_row(case, result, item["checklist"]) for case, result in item["cases"])
-    return (head + table + f"<h3>Тест-кейси</h3><p>{buttons}</p>"
-            f'<div class="scroll"><table><tr><th>ID</th><th>Крок</th><th>Очікувано</th><th>Статус</th><th>Факт</th></tr>{rows}</table></div>')
+    waits = [case.get("rows") is not None or by_event(case) for case, _ in item["cases"]]
+    parts = ""
+    for title, note, wanted in (("Основний набір", "", False), ("За подією (потрібен чіт)", CHEATS, True)):
+        rows = "".join(_case_row(case, result, item["checklist"]) for (case, result), event in zip(item["cases"], waits) if event is wanted)
+        if rows:
+            parts += (f'<h4>{title}</h4>{note}<div class="scroll"><table><tr><th>ID</th><th>Крок</th><th>Очікувано</th>'
+                      f"<th>Статус</th><th>Факт</th></tr>{rows}</table></div>")
+    return head + table + f"<h3>Тест-кейси</h3><p>{buttons}</p>{parts}"
 
 
 def load_extra(path: Path = EXTRA) -> list[dict]:
@@ -233,6 +276,7 @@ def _extra_panel(rows: list[dict]) -> str:
 
 
 def render(items: list[dict], extra: list[dict] = (), bugs: list[dict] = ()) -> str:
+    items = [item | {"cases": fold(item["slot"], item["cases"])} for item in items]
     counts = {item["slot"]: Counter(result.status for _, result in item["cases"]) for item in items}
     tabs = '<button class="tab on" data-tab="how">Як ми тестуємо</button>' + "".join(
         f'<button class="tab" data-tab="{escape(item["slot"])}">{escape(item["title"])}</button>' for item in items)

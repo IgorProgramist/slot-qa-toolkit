@@ -119,6 +119,8 @@ export async function capture({
   secondWindowWaitS = 20,
   // A step of the caller on the open game, after the run (screens.mjs walks the menus there).
   beforeClose = null,
+  // A debugging proxy (Charles): all traffic goes through it, its certificate is accepted in this run only.
+  proxy = null,
   log = (line) => console.error(line),
 }) {
   if (!url) throw new CaptureError('NO_URL', 'the game URL is empty (set ATATA_GAME_URL or pass --page-url)', 2);
@@ -129,6 +131,7 @@ export async function capture({
   const size = viewport === null ? null : /^(\d+)x(\d+)$/.exec(viewport);
   if (viewport !== null && !size) throw new CaptureError('BAD_ARG', `--viewport is <width>x<height>, got ${viewport}`, 2);
   // A real phone over adb: its own Chrome, its own screen.
+  if (android && proxy) throw new CaptureError('BAD_ARG', '--proxy is for the browsers of this computer: the phone keeps its own network', 2);
   if (android && (device || size || headed || video || browserName !== 'chromium')) throw new CaptureError('BAD_ARG', '--android takes the phone as it is: no --device, --viewport, --headed, --video or --browser', 2);
   if (device && size) throw new CaptureError('BAD_ARG', '--viewport cannot be used with --device: the phone has its own size', 2);
   // what a person can watch is always full screen. A fixed size is for the invisible test browser only.
@@ -233,7 +236,7 @@ export async function capture({
   const chromiumArgs = ['--disable-features=Translate,TranslateUI', ...(headed ? ['--start-maximized'] : gpuArgs)];
   const phone = android ? (await androidApi.devices())[0] : null;
   if (android && !phone) throw new CaptureError('NO_PHONE', 'no Android phone over adb: USB debugging on, the cable in, the question on the screen answered', 2);
-  const browser = phone ? null : await engine.launch({ headless: !headed, ...(browserName === 'msedge' ? { channel: 'msedge' } : {}), ...(engine === chromium ? { args: chromiumArgs } : {}) });
+  const browser = phone ? null : await engine.launch({ headless: !headed, ...(proxy ? { proxy: { server: proxy } } : {}), ...(browserName === 'msedge' ? { channel: 'msedge' } : {}), ...(engine === chromium ? { args: chromiumArgs } : {}) });
   const browserLabel = phone ? `android ${phone.model()}` : `${browserName} ${browser.version()}`;
   tempScreenshotsDir = mkdtempSync(path.join(os.tmpdir(), 'ws_capture_'));
   let phoneContext = null;
@@ -248,7 +251,7 @@ export async function capture({
     const recording = video ? { recordVideo: { dir: path.resolve(video), size: { width: 1280, height: 800 } } } : {};
     phoneContext = phone ? await phone.launchBrowser() : null;
     // The phone's Chrome opens with one tab of its own: that one is used, and every tab is closed at the end.
-    const page = phoneContext?.pages()[0] ?? await (phoneContext ?? await browser.newContext({ ...context, ...recording })).newPage();
+    const page = phoneContext?.pages()[0] ?? await (phoneContext ?? await browser.newContext({ ...context, ...recording, ...(proxy ? { ignoreHTTPSErrors: true } : {}) })).newPage();
     if (video) videoPath = await page.video().path(); // the file is complete once the browser is closed
     if (headed && !device && engine !== chromium) {
       // No window control outside Chromium: the page is given the whole screen instead.
@@ -856,6 +859,8 @@ export async function capture({
       if (secondWindow) await openSecondWindow();
       driving = false;
       await roundOver();
+      if (beforeClose) await beforeClose(page);
+      if (stopError) throw stopError;
       return result();
     }
 
@@ -993,6 +998,7 @@ function parseArgs(argv) {
     else if (flag === '--aria-snapshot') args.ariaSnapshot = true;
     else if (flag === '--second-window') args.secondWindow = true;
     else if (flag === '--android') args.android = true;
+    else if (flag === '--proxy') args.proxy = textArg(flag, argv[++i]);
     else if (flag === '--keep-screenshots') args.keepScreenshots = true;
     else if (flag === '--exact-press') args.exactPress = true;
     else if (flag === '--manual-spins') args.manualSpins = true;
@@ -1033,7 +1039,7 @@ async function main() {
     const args = parseArgs(process.argv.slice(2));
     const url = args.waitForGate ? args.pageUrl || process.env.ATATA_SLOT_PAGE : args.pageUrl || process.env.ATATA_GAME_URL; // the address on the command line wins
     const options = { url, outDir: args.out, headed: args.headed, waitForGate: args.waitForGate, spins: args.spins };
-    for (const key of ['gateTimeoutS', 'paceMs', 'humanTimeoutS', 'observeS', 'autoDialogs', 'lang', 'maxRequestsPerRun', 'device', 'press', 'exactPress', 'doubleClick', 'manualSpins', 'bonusWaitS', 'stallS', 'heartbeatS', 'reconnectWaitS', 'viewport', 'video', 'dropAfterSpinMs', 'browserName', 'secondWindow', 'android']) if (args[key] !== undefined) options[key] = args[key];
+    for (const key of ['proxy', 'gateTimeoutS', 'paceMs', 'humanTimeoutS', 'observeS', 'autoDialogs', 'lang', 'maxRequestsPerRun', 'device', 'press', 'exactPress', 'doubleClick', 'manualSpins', 'bonusWaitS', 'stallS', 'heartbeatS', 'reconnectWaitS', 'viewport', 'video', 'dropAfterSpinMs', 'browserName', 'secondWindow', 'android']) if (args[key] !== undefined) options[key] = args[key];
     if (args.ariaSnapshot) options.ariaSnapshot = true;
     if (args.keepScreenshots) options.keepScreenshots = true;
     if (!args.out) throw new CaptureError('NO_OUT', 'pass --out <dir>', 2);

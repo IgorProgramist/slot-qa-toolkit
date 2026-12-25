@@ -35,6 +35,14 @@ def test_a_hidden_button_fails_the_slot_and_names_the_sizes_with_a_copied_pictur
     assert (tmp_path / row["picture"]).read_bytes() == b"png"
 
 
+def test_the_size_of_the_case_is_not_said_to_be_unmeasured_once_it_was_measured(tmp_path) -> None:
+    _matrix(tmp_path / "runs", "slot_a", hidden=("phone_812x375",))
+    with (tmp_path / "runs" / "slot_a" / "matrix" / "matrix.csv").open("a", encoding="utf-8", newline="") as handle:
+        csv.writer(handle).writerow(("phone_812x375", "1x1", "No", 0, 0, "false"))
+    [row] = matrix_verdicts.verdicts(tmp_path / "runs", tmp_path, {"slot_a": KEY})
+    assert row["status"] == "fail" and "не міряли" not in row["fact"]
+
+
 def test_a_slot_with_every_button_on_screen_passes_with_the_count_of_sizes(tmp_path) -> None:
     _matrix(tmp_path / "runs", "slot_a")
 

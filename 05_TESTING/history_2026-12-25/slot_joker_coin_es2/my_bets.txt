@@ -1,0 +1,23 @@
+- button "Bonus Buy"
+- button "Ir a la página de inicio": Lobby
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: SALDO 24,999.5 USD GANANCIA 0 USD
+- button "Apuesta 0.5 USD"
+- button "Sound off" [pressed]
+- button "Presentador de voz"
+- button "Menú"
+- dialog "Mis apuestas":
+  - heading "Mis apuestas" [level=2]
+  - heading "Hoy" [level=4]
+  - list:
+    - listitem:
+      - button "Detalles de la apuesta":
+        - text: 02:51 —
+        - button "Repetición"
+  - button "Atrás"
+  - button "Cerrar"
+- button "select to enable accessibility for this content"

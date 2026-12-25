@@ -202,3 +202,40 @@ def test_a_crash_inside_a_case_check_is_not_published_as_not_run(tmp_path, monke
         page.build(tmp_path / "p.html")
     assert not (tmp_path / "p.html").exists()
 
+
+def _payout(symbol: str, count: int) -> dict:
+    case = _case("paytable", f"initial_state settings.paytable.{symbol}.{count}; REL-1.1")
+    return case | {"id": f"TC-X-{symbol}{count}", "steps": f"Зіграти спіни, доки на одній лінії випаде {count} × {symbol}; ставка 0.5 USD",
+                   "expected_exact": f"{count} × {symbol}: виграш {count} USD"}
+
+
+def test_a_case_that_waits_for_a_random_event_is_told_apart() -> None:
+    assert page.by_event(_payout("H1", 3))
+    assert page.by_event(_case("free_spins", "r") | {"steps": "Під час фріспінів отримати 3 скатери"})
+    assert page.by_event(_case("hold_and_win", "REL-3.4") | {"steps": "Зібрати повне поле в Hold&Win (рідкісна подія)"})
+    assert not page.by_event(_case("sound", "REL-6.2") | {"steps": "Вимкнути звук і перезавантажити сторінку"})
+
+
+def test_the_payouts_of_a_slot_are_one_case_with_every_combination_inside() -> None:
+    cases = [(_payout("H1", 3), kit.Result("pass", "1")), (_payout("H1", 4), kit.Result("fail", "2")),
+             (_payout("L1", 3), kit.Result("not_run", "x")), (_case("sound", "REL-6.2"), kit.Result("pass", "y"))]
+    folded = page.fold("slot_milk", cases)
+    assert [c["id"] for c, _ in folded] == ["TC-MILK-PAYOUTS", "TC-X-1"]
+    case, result = folded[0]
+    assert result.status == "fail" and "перевірено 2 з 3" in result.fact and "не зійшлося 1" in result.fact
+    assert [r.status for _, r in case["rows"]] == ["pass", "fail", "not_run"]
+    passed = page.fold("slot_milk", [(_payout("H1", 3), kit.Result("pass", "1"))])
+    assert passed[0][1].status == "pass"
+    assert page.fold("slot_milk", [(_payout("H1", 3), kit.Result("not_run", "x"))])[0][1].status == "not_run"
+
+
+def test_the_slot_shows_the_core_set_and_the_cases_that_need_a_cheat_apart() -> None:
+    cases = [(_payout("H1", 3), kit.Result("not_run", "x")), (_payout("H1", 4), kit.Result("not_run", "x")),
+             (_case("sound", "REL-6.2"), kit.Result("pass", "y"))]
+    item = {"slot": "slot_milk", "title": "Milk", "build": "x", "shared": [], "note": "", "cases": cases, "checks": [], "checklist": {}}
+    html = page.render([item])
+    core, event = html.split("За подією", 1)
+    assert "Основний набір" in core and "TC-X-1" in core and "TC-MILK-PAYOUTS" in event
+    assert "чіти" in event and "3 × H1" in event and "4 × H1" in event
+    assert "Кейсів: 2" in html and '"not_run": 1' in html and '"pass": 1' in html
+    assert "Комбінацій виплат перевірено: 0 з 2" in html  # folding must not hide how many were judged

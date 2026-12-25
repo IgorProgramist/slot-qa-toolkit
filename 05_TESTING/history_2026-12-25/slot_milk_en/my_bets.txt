@@ -1,0 +1,25 @@
+- button "ATATA CLUB"
+- button "Buy bonus"
+- button "Gamble"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Turbo"
+- button "Autoplay"
+- text: Balance 24,999.85 USD Win 0.35 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- dialog "My bets":
+  - heading "My bets" [level=2]
+  - heading "Today" [level=4]
+  - list:
+    - listitem:
+      - button "Bet details":
+        - text: 02:40 AM ×0.7
+        - button "Replay"
+  - button "Back"
+  - button "Close"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"

@@ -1167,3 +1167,10 @@ test('--android uses the tab the browser opened with and leaves no tab behind', 
   expect([opened, left]).toEqual([0, 0]);
 });
 
+
+// Seen on the phone: with no spin asked the step of the caller was skipped without a word, and the run looked done.
+test('the step of the caller runs on a run without spins too', async ({}, testInfo) => {
+  let ran = false;
+  await capture({ url: BASE, outDir: testInfo.outputPath('run'), spins: 0, beforeClose: async () => { ran = true; }, ...FAST });
+  expect(ran).toBe(true);
+});

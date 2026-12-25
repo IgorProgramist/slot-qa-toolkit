@@ -164,3 +164,13 @@ A queue that kills a hung run skips that step: the next phone run closes what it
 queue run the sweep by hand. `phone tabs left open` in a log means the phone is not clean.
 Sweep by hand (phone unlocked, Chrome open): `node TOOLS/ws_capture/lib/phone_tabs.mjs`. Keep the screen on while the cable is in: `adb shell svc power stayon usb`;
 do not switch it off after runs unless he asks.
+
+## Tools (Charles, interruptions, history, checklist)
+```
+py -3.14 -I -X utf8 TOOLS/charles/charles_session.py --page-url <slot page> --out <dir> [--preset 3G|4G]   # charles.har (secrets cut), charles_summary.json
+node TOOLS/ws_capture/interrupt.mjs --page-url <slot page> --out <dir>      # real phone: app switch, double tap, long press; one bet each
+py -3.14 -I -X utf8 TOOLS/qa_tools/history_check.py <walk folder>...        # "My bets" against run/frames.jsonl, one-round histories
+py -3.14 -I -X utf8 TOOLS/qa_tools/checklist12.py                           # reports/release_checklist_12_uk.md
+py -3.14 -I -X utf8 TOOLS/qa_tools/two_readings.py                          # 05_TESTING/bug02_two_readings.md
+```
+Charles traps: headless starts with recording stopped; "433" typed for 443 is fixed only in the copy; the Windows proxy is not touched; a session/HAR holds tokens until redacted. `capture.mjs --proxy` is for computer browsers, not the phone.

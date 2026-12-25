@@ -10,7 +10,11 @@ PIPELINE = f"{REPORTS}/QA_pipeline.html"
 CV = "06_DEPLOYMENT/cv/CV_Ihor_Kolodka_QA_v2.md"
 CV_EN = "06_DEPLOYMENT/cv/CV_Ihor_Kolodka_QA_en.md"
 
+PORTFOLIO = "06_DEPLOYMENT/TECHNICAL_ASSIMENT/portfolio/index.html"
+
 GONE = [
+    (PORTFOLIO, "5 з 9 записаних бонусів"),
+    (PORTFOLIO, "WebbyLab"),
     (CV, "та 257 тест-кейсів, створив"),  # WebbyLab: its package holds 5 test cases, 257 is the ATATA generator
     (CV_EN, "Filed 14 bugs"),
     (CONTENT, "14 багів з кроками"),
@@ -20,10 +24,11 @@ GONE = [
     (PIPELINE, "Читання тексту зі скріншотів (потрібна нова бібліотека)"),  # common/ocr.py does it
 ]
 SAID = [
+    (PORTFOLIO, "6 з 11 записаних бонусів, 12 виграшів із 90, 8.15 USD"),
     (CV, "та 5 тест-кейсів"),
     (CONTENT, "щонайменше в 11 рядках"),
     (CONTENT, "27 розмірів телефонів"),
-    (CONTENT, "Перемикання між застосунками"),  # not tried, so it is said
+    (CONTENT, "Блокування екрана та дзвінок на телефоні"),  # not tried, so it is said
     (CONTENT, "виправлень від розробника ще не було"),
     (CONTENT, "Santa’s (крім Hold&Win)"),
     (PIPELINE, "прогін у приватному репозиторії GitHub зелений"),

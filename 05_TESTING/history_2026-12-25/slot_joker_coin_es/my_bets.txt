@@ -1,0 +1,31 @@
+- button "Bonus Buy"
+- button "Ir a la página de inicio": Lobby
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: SALDO 24,999.5 USD GANANCIA 0 USD
+- button "Apuesta 0.5 USD"
+- button "Sound on"
+- button "Presentador de voz"
+- button "Menú"
+- dialog "Menú":
+  - heading "Menú" [level=2]
+  - heading "SONIDO" [level=3]
+  - text: Música
+  - switch "Música"
+  - text: Sonidos del juego
+  - switch "Sonidos del juego" [checked]
+  - text: Vibración
+  - switch "Vibración"
+  - heading "GENERAL" [level=3]
+  - button "Apuestas gratis"
+  - button "Mis apuestas"
+  - button "Tabla de pagos"
+  - button "¿Cómo jugar?"
+  - button "Ir a la página de inicio"
+  - text: Desarrollado por
+  - img "ATATA Games"
+  - button "Cerrar"
+- button "select to enable accessibility for this content"

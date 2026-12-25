@@ -25,6 +25,7 @@ export const SIZES = [
   ['phone_landscape', 844, 390],
   ['phone_large_portrait', 430, 932],
   ['phone_large_landscape', 932, 430],
+  ['phone_812x375', 812, 375],
   ['tablet_portrait', 768, 1024],
   ['tablet_landscape', 1024, 768],
   ['desktop_short', 1280, 480],
