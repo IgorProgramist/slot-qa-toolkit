@@ -1,0 +1,101 @@
+- button "Buy Bonus"
+- button "ATATA CLUB"
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: יתרה 24,999.5 USD זכייה 0.00 USD
+- button "הימור 0.5 USD"
+- button "Sound off" [pressed]
+- button "מנחה קולי"
+- button "תפריט"
+- dialog "טבלת תשלומים":
+  - heading "טבלת תשלומים" [level=2]
+  - paragraph: "3 Santa's Jugs הוא סלוט 5×3 עם 20 קווי תשלום קבועים ובונוס Hold&Win. שלושה גרביים מעל הגלגלים מתמלאים בזהב כשנוחתים סמלים סגולים, אדומים וכחולים. גרב מלא מפעיל את הבונוס ומביא איתו את התוספת שלו: תאי מכפיל, עוד שורות או חיזוק לכל מטבע. מטבעות שנאספו על הגלגלים עוברים לבונוס. מילוי הלוח כולו מעניק את GRAND. אפשר גם לרכוש כל בונוס ישירות. זכייה מקסימלית 5000× מההימור."
+  - button "כללים כלליים"
+  - heading "20 קווי תשלום קבועים" [level=3]
+  - figure "1"
+  - figure "2"
+  - figure "3"
+  - figure "4"
+  - figure "5"
+  - figure "6"
+  - figure "7"
+  - figure "8"
+  - figure "9"
+  - figure "10"
+  - figure "11"
+  - figure "12"
+  - figure "13"
+  - figure "14"
+  - figure "15"
+  - figure "16"
+  - figure "17"
+  - figure "18"
+  - figure "19"
+  - figure "20"
+  - paragraph: כל הקווים משלמים משמאל לימין.
+  - heading "סמלים גבוהים" [level=3]
+  - term: "5"
+  - definition: 100×
+  - term: "4"
+  - definition: 10×
+  - term: "3"
+  - definition: 2×
+  - term: "5"
+  - definition: 40×
+  - term: "4"
+  - definition: 6×
+  - term: "3"
+  - definition: 1.6×
+  - term: "5"
+  - definition: 24×
+  - term: "4"
+  - definition: 4×
+  - term: "3"
+  - definition: 1.2×
+  - heading "סמלים נמוכים" [level=3]
+  - term: "5"
+  - definition: 12×
+  - term: "4"
+  - definition: 2×
+  - term: "3"
+  - definition: 0.8×
+  - term: "5"
+  - definition: 8×
+  - term: "4"
+  - definition: 1.6×
+  - term: "3"
+  - definition: 0.4×
+  - term: "5"
+  - definition: 6×
+  - term: "4"
+  - definition: 1.2×
+  - term: "3"
+  - definition: 0.4×
+  - term: "5"
+  - definition: 4×
+  - term: "4"
+  - definition: 0.8×
+  - term: "3"
+  - definition: 0.4×
+  - heading "סמלים מיוחדים" [level=3]
+  - paragraph: ל-Wild, לסמלי הגרב ולמטבעות אין תשלומי קו משלהם.
+  - button "Wild"
+  - button "סמלי גרב"
+  - button "סמל זהב"
+  - button "מטבעות"
+  - button "הגרביים"
+  - button "Hold&Win — כללים"
+  - button "Bonus Buy — כללים"
+  - button "זכיות גדולות"
+  - button "מידע על המשחק"
+  - button "זכייה מקסימלית (תקרת זכייה)"
+  - button "מידע סטנדרטי"
+  - button "חזרה"
+  - button "לסגור"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"

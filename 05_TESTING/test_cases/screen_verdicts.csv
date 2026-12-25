@@ -1,4 +1,11 @@
 ﻿slot,check,case_key,bug,status,fact,picture
+slot_glifo_lighthouse,phone_turn,layout|REL-10.4,BUG-22,fail,на Samsung S20 після повороту боком гра зникає: кнопки та баланс не видно; зміна вікна на комп'ютері під час спіну проходить,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_glifo_lighthouse/2026-12-25_android_turn/02_turned_sideways.png
+slot_santas_jugs,lang_text,,BUG-23,fail,іспанською «Una calcetín lleno» замість «Un calcetín lleno»,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_santas_jugs/2026-12-25_es_calcetin/02_paytable_es.png
+slot_santas_jugs,lang_text,,BUG-24,fail,івритом розмір поля видно як «3×5» замість «5×3»,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_santas_jugs/2026-12-25_he_rtl/02_paytable_he.png
+slot_christmas_coin,lang_text,,BUG-24,fail,івритом розмір поля видно як «4×3» замість «3×4»,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_christmas_coin/2026-12-25_he_rtl/02_paytable_he.png
+slot_joker_coin,layout_overlap,,BUG-25,fail,у вікні 800×600 кнопка звуку накриває MAJOR та MINOR,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_joker_coin/2026-12-25_jackpot_covered/01_joker_coin_800x600.png
+slot_joker_coin2,layout_overlap,,BUG-25,fail,у вікні 800×600 кнопка звуку накриває MAJOR та MINOR,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_joker_coin/2026-12-25_jackpot_covered/02_extra_row_800x600.png
+slot_glifo,layout_overlap,,BUG-25,fail,"на телефоні боком кнопки меню накривають MINI, BALANCE лежить поверх «DOUBLE CHANCE»",06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_joker_coin/2026-12-25_jackpot_covered/03_glifo_ways_phone.png
 slot_santas_jugs,missing_keys_on_screen,,,pass,"іспанською пропущені ключі BIG WIN, MEGA WIN, EXTRA WIN показані англійською, порожніх місць нема",05_TESTING/test_cases/pictures/slot_santas_jugs_es_big_wins.png
 slot_christmas_coin,money_format,,BUG-10,fail,"на одному екрані: баланс 24,998.75 USD, виграш 0.25 USD, ставка 0.5 USD",05_TESTING/test_cases/pictures/slot_christmas_coin_money.png
 slot_glifo,money_format,,BUG-10,fail,"на одному екрані: баланс 24,999.1 USD, виграш 0.6 USD, ставка 0.5 USD",05_TESTING/test_cases/pictures/slot_glifo_money.png

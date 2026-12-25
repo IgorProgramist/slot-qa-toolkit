@@ -1,0 +1,1 @@
+Buttons and labels drawn over jackpot sums, 2026-12-25. 01, 02: Chromium, window 800x600 after a resize during a spin. 03: Samsung Galaxy S20, Chrome, phone turned sideways: MINI behind the menu buttons, BALANCE over DOUBLE CHANCE.

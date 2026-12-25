@@ -1,0 +1,72 @@
+- button "Bonus Buy"
+- button "Double Chance — USD0.75": "0.75"
+- button "חזרה לדף הבית": לובי
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: יתרה 24,999.5 USD זכייה 0.00 USD
+- button "הימור 0.5 USD"
+- button "Sound off" [pressed]
+- button "מנחה קולי"
+- button "תפריט"
+- dialog "טבלת תשלומים":
+  - heading "טבלת תשלומים" [level=2]
+  - paragraph: "Christmas Coin הוא סלוט 3×4 עם 14 קווי תשלום קבועים ומכניקות בונוס מודרניות. במשחק הבסיסי, שלושה מטבעות מפעילים את בונוס COIN STOCKING עם סיבובים חוזרים. בין המטבעות המיוחדים: Payer, שמשלם את ערכו לכל המטבעות; Sweeper, שאוסף מטבעות כדי לפנות מקום לחדשים; ו-Collector, שמעתיק את הערך הכולל של הלוח. שלושה סמלי Scatter פותחים את FROSTY SPINS, שבו המכפילים מגיעים עד 50× על Wild יחיד. אפשר לרכוש את שני הבונוסים ב-15× וב-30× מההימור. הזכייה המקסימלית היא 1000× מההימור."
+  - button "כללים כלליים"
+  - heading "14 קווי תשלום קבועים" [level=3]
+  - paragraph: ארבע שורות אופקיות, ארבעה אלכסונים ושישה שברונים. כל הקווים פעילים תמיד.
+  - figure "1"
+  - figure "2"
+  - figure "3"
+  - figure "4"
+  - figure "5"
+  - figure "6"
+  - figure "7"
+  - figure "8"
+  - figure "9"
+  - figure "10"
+  - figure "11"
+  - figure "12"
+  - figure "13"
+  - figure "14"
+  - heading "סמלים גבוהים" [level=3]
+  - term: "3"
+  - definition: 10.0×
+  - term: "3"
+  - definition: 4.0×
+  - term: "3"
+  - definition: 2.0×
+  - heading "סמלים נמוכים" [level=3]
+  - term: "3"
+  - definition: 0.8×
+  - term: "3"
+  - definition: 0.6×
+  - term: "3"
+  - definition: 0.5×
+  - term: "3"
+  - definition: 0.4×
+  - term: "3"
+  - definition: 0.3×
+  - term: "3"
+  - definition: 0.2×
+  - heading "סמלים מיוחדים" [level=3]
+  - paragraph: ל-Wild, ל-Scatter, למטבעות ולמטבעות המיוחדים אין תשלומי קו משלהם.
+  - button "Wild"
+  - button "Scatter"
+  - button "מטבעות"
+  - button "FROSTY SPINS — כללים"
+  - button "COIN STOCKING — כללים"
+  - button "Double Chance — כללים"
+  - button "Bonus Buy — כללים"
+  - button "זכיות גדולות"
+  - button "מידע על המשחק"
+  - button "זכייה מקסימלית (תקרת זכייה)"
+  - button "מידע סטנדרטי"
+  - button "חזרה"
+  - button "לסגור"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"

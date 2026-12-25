@@ -1,0 +1,31 @@
+Samsung Galaxy S20 (SM-G980F), Chrome, 2026-12-25: the phone turned sideways after the game started; game frame size and the Spin button corner.
+
+slot_glifo_lighthouse
+AT 0_portrait {"game":"360x650","spin":[144,494]}
+AT 1_landscape {"game":"774x206","spin":[144,494]}
+AT 1_landscape_16s {"game":"774x206","spin":[144,494]}
+AT 1_portrait_again {"game":"360x650","spin":[144,494]}
+AT 2_landscape {"game":"774x206","spin":[144,494]}
+AT 2_landscape_16s {"game":"774x206","spin":[144,494]}
+AT 2_portrait_again {"game":"360x650","spin":[140,482]}
+AT 3_landscape {"game":"774x206","spin":[144,494]}
+AT 3_landscape_16s {"game":"774x206","spin":[144,494]}
+AT 3_portrait_again {"game":"360x650","spin":[144,494]}
+
+slot_glifo
+AT 0_portrait {"game":"360x646","spin":[144,490]}
+AT 1_landscape {"game":"774x206","spin":[654,35]}
+AT 1_landscape_16s {"game":"774x206","spin":[654,35]}
+AT 1_portrait_again {"game":"360x646","spin":[144,490]}
+AT 2_landscape {"game":"774x206","spin":[654,35]}
+AT 2_landscape_16s {"game":"774x206","spin":[654,35]}
+AT 2_portrait_again {"game":"360x646","spin":[144,490]}
+
+slot_milk
+AT 0_portrait {"game":"360x644","spin":[144,488]}
+AT 1_landscape {"game":"774x206","spin":[654,35]}
+AT 1_landscape_16s {"game":"774x206","spin":[654,35]}
+AT 1_portrait_again {"game":"360x644","spin":[144,488]}
+AT 2_landscape {"game":"774x206","spin":[654,35]}
+AT 2_landscape_16s {"game":"774x206","spin":[654,35]}
+AT 2_portrait_again {"game":"360x644","spin":[144,488]}

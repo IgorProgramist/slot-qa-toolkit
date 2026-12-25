@@ -54,7 +54,7 @@ def test_hand_written_bonus_numbers_match_the_recordings():
 def test_the_bug_count_is_the_same_everywhere():
     count = len(json.loads((REPORTS / "report_content.json").read_text(encoding="utf-8"))["bugs"])
     cv = (BASE / "06_DEPLOYMENT/cv/CV_Ihor_Kolodka_QA_v2.md").read_text(encoding="utf-8")
-    assert f"Оформив {count} багів" in cv
+    assert f"Оформив {count} баг" in cv
     pipeline = (REPORTS / "QA_pipeline.html").read_text(encoding="utf-8")
     ids = [bug["id"] for bug in json.loads((REPORTS / "report_content.json").read_text(encoding="utf-8"))["bugs"]]
     assert not [bug for bug in ids if bug not in pipeline]

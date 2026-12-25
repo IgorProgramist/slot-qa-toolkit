@@ -1,0 +1,101 @@
+- button "Buy Bonus"
+- button "ATATA CLUB"
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: Balance 25,000.9 USD Win 1.40 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- dialog "Paytable":
+  - heading "Paytable" [level=2]
+  - paragraph: "3 Santa's Jugs is a 5×3 slot with 20 fixed paylines and a Hold&Win bonus. Three stockings above the reels fill with gold as purple, red and blue symbols land. A full stocking triggers the bonus and brings its extra with it: multiplier cells, more rows, or a boost to every coin. Coins collected on the reels carry over into the bonus. Fill the whole grid to win the GRAND. Each bonus can also be bought directly. Maximum win 5000× the bet."
+  - button "General Rules"
+  - heading "20 fixed paylines" [level=3]
+  - figure "1"
+  - figure "2"
+  - figure "3"
+  - figure "4"
+  - figure "5"
+  - figure "6"
+  - figure "7"
+  - figure "8"
+  - figure "9"
+  - figure "10"
+  - figure "11"
+  - figure "12"
+  - figure "13"
+  - figure "14"
+  - figure "15"
+  - figure "16"
+  - figure "17"
+  - figure "18"
+  - figure "19"
+  - figure "20"
+  - paragraph: All lines pay from left to right.
+  - heading "High symbols" [level=3]
+  - term: "5"
+  - definition: 100×
+  - term: "4"
+  - definition: 10×
+  - term: "3"
+  - definition: 2×
+  - term: "5"
+  - definition: 40×
+  - term: "4"
+  - definition: 6×
+  - term: "3"
+  - definition: 1.6×
+  - term: "5"
+  - definition: 24×
+  - term: "4"
+  - definition: 4×
+  - term: "3"
+  - definition: 1.2×
+  - heading "Low symbols" [level=3]
+  - term: "5"
+  - definition: 12×
+  - term: "4"
+  - definition: 2×
+  - term: "3"
+  - definition: 0.8×
+  - term: "5"
+  - definition: 8×
+  - term: "4"
+  - definition: 1.6×
+  - term: "3"
+  - definition: 0.4×
+  - term: "5"
+  - definition: 6×
+  - term: "4"
+  - definition: 1.2×
+  - term: "3"
+  - definition: 0.4×
+  - term: "5"
+  - definition: 4×
+  - term: "4"
+  - definition: 0.8×
+  - term: "3"
+  - definition: 0.4×
+  - heading "Special symbols" [level=3]
+  - paragraph: Wild, stocking symbols and coins have no line payouts of their own.
+  - button "Wild"
+  - button "Stocking symbols"
+  - button "Golden symbol"
+  - button "Coins"
+  - button "The Stockings"
+  - button "Hold&Win — Rules"
+  - button "Bonus Buy — Rules"
+  - button "Big Wins"
+  - button "Game info"
+  - button "Maximum Win (Win Cap)"
+  - button "Standard Details"
+  - button "Back"
+  - button "Close"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"
