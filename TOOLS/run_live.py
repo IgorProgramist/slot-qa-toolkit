@@ -119,6 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--browser", help="chromium (default), firefox, webkit or msedge")
     parser.add_argument("--device", help="a Playwright phone profile, e.g. \"iPhone 13\" or \"iPhone 13 landscape\"")
     parser.add_argument("--lang", help="game language code on the start window")
+    parser.add_argument("--android", action="store_true", help="the Chrome of a real phone over adb")
     parser.add_argument("--second-window", action="store_true", help="open the session in a second window after the bets")
     parser.add_argument("--keep-screenshots", action="store_true")
     parser.add_argument("--manual-spins", action="store_true", help="press Spin for free spins that wait for the player")
@@ -140,9 +141,10 @@ def main(argv: list[str] | None = None) -> int:
                ("--browser", args.browser), ("--device", args.device), ("--lang", args.lang), ("--viewport", args.viewport))
     extra = tuple(part for flag, value in options if value for part in (flag, value))
     extra += tuple(flag for flag, on in (("--second-window", args.second_window), ("--keep-screenshots", args.keep_screenshots),
-                                     ("--manual-spins", args.manual_spins), ("--exact-press", args.exact_press)) if on)
+                                     ("--manual-spins", args.manual_spins), ("--exact-press", args.exact_press),
+                                     ("--android", args.android)) if on)
     # The evidence folder says what the run checked: <day>_webkit, <day>_iphone_13_lang_es, ...
-    parts = [args.double and "double", args.browser, args.device, args.lang and f"lang {args.lang}", args.second_window and "second window"]
+    parts = [args.double and "double", args.android and "android", args.browser, args.device, args.lang and f"lang {args.lang}", args.second_window and "second window"]
     label = args.label or "_".join(re.sub(r"\W+", "_", part).strip("_").lower() for part in parts if part)
     options = {"extra": extra} if extra else {}
     if args.exact_press:  # --exact-press is how a purchase is run (run_bonuses has its own check)

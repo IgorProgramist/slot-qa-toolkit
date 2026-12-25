@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { chromium } from 'playwright';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { capture } from '../capture.mjs';
+import { capture, clickInPlace } from '../capture.mjs';
 
 const BASE = 'http://127.0.0.1:5399/';
 const CLI = fileURLToPath(new URL('../capture.mjs', import.meta.url));
@@ -48,6 +49,14 @@ test('files of an earlier run in the output folder (diagnostics, http errors, ar
   writeFileSync(out + '/screenshots/old.png', 'stale');
   await capture({ url: BASE, outDir: out, spins: 0, ...FAST });
   for (const stale of ['diagnostics.txt', 'diagnostics.png', 'http_errors.txt', 'aria_snapshot.txt', 'screenshots']) expect(existsSync(out + '/' + stale)).toBe(false);
+});
+
+// The screen walk needs the game as the run leaves it: open, loaded and in the asked language.
+test('a step given by the caller gets the open page after the round, before it is closed', async ({}, testInfo) => {
+  const seen = [];
+  const beforeClose = async (page) => seen.push([page.url(), page.isClosed(), await page.locator('body').count()]);
+  await capture({ url: BASE, outDir: testInfo.outputPath('run'), spins: 1, beforeClose, ...FAST });
+  expect(seen).toEqual([[BASE, false, 1]]);
 });
 
 test('--spins 0 captures only the handshake and initial_state', async ({}, testInfo) => {
@@ -1035,3 +1044,126 @@ test('--double with spins is refused', async ({}, testInfo) => {
   await expect(capture({ url: BASE, outDir: testInfo.outputPath('run'), spins: 1, doubleClick: 'Spin', ...FAST }))
     .rejects.toMatchObject({ code: 'BAD_ARG', exitCode: 2 });
 });
+
+// A real phone is not part of the tests: the fake hands out an ordinary Chromium the way adb hands out the phone's Chrome.
+const fakePhone = (closed) => ({
+  devices: async () => [{
+    model: () => 'Fake Phone',
+    launchBrowser: async () => {
+      const browser = await chromium.launch();
+      const context = await browser.newContext({ viewport: { width: 390, height: 700 } });
+      const close = context.close.bind(context);
+      context.close = async () => { await close(); await browser.close(); closed.push('browser'); };
+      return context;
+    },
+    close: async () => closed.push('phone'),
+  }],
+});
+
+test('--android records a spin in the Chrome of the phone and lets the phone go', async ({}, testInfo) => {
+  const closed = [];
+  const result = await capture({ url: BASE, outDir: testInfo.outputPath('run'), spins: 1, android: true, androidApi: fakePhone(closed), ...FAST });
+  expect(readFrames(result.framesPath).some((f) => isAck(f, 'spin'))).toBe(true);
+  expect(result.browser).toBe('android Fake Phone');
+  expect(closed).toEqual(['browser', 'phone']);
+});
+
+test('--android without a connected phone says so', async ({}, testInfo) => {
+  const none = { devices: async () => [] };
+  await expect(capture({ url: BASE, outDir: testInfo.outputPath('run'), android: true, androidApi: none, ...FAST })).rejects.toMatchObject({ code: 'NO_PHONE' });
+});
+
+test('--android takes the phone as it is: no emulation, window size or video', async ({}, testInfo) => {
+  for (const extra of [{ device: 'iPhone 13' }, { viewport: '800x600' }, { headed: true }, { video: testInfo.outputPath('v') }, { browserName: 'firefox' }]) {
+    await expect(capture({ url: BASE, outDir: testInfo.outputPath('run'), android: true, androidApi: fakePhone([]), ...extra, ...FAST })).rejects.toMatchObject({ code: 'BAD_ARG' });
+  }
+});
+
+
+test('--android: a close that fails neither leaves the phone held nor replaces the result of the run', async ({}, testInfo) => {
+  const closed = [];
+  const phone = fakePhone(closed);
+  const api = { devices: async () => {
+    const [device] = await phone.devices();
+    const launch = device.launchBrowser;
+    device.launchBrowser = async () => {
+      const context = await launch();
+      const close = context.close;
+      context.close = async () => { await close(); throw new Error('the phone browser is gone'); };
+      return context;
+    };
+    return [device];
+  } };
+  const result = await capture({ url: BASE, outDir: testInfo.outputPath('run'), spins: 1, android: true, androidApi: api, ...FAST });
+  expect(result.browser).toBe('android Fake Phone');
+  expect(closed).toContain('phone');
+});
+
+test('--android: a phone that cannot be let go does not replace the result of the run', async ({}, testInfo) => {
+  const phone = fakePhone([]);
+  const api = { devices: async () => {
+    const [device] = await phone.devices();
+    device.close = async () => { throw new Error('the cable is out'); };
+    return [device];
+  } };
+  const result = await capture({ url: BASE, outDir: testInfo.outputPath('run'), spins: 1, android: true, androidApi: api, ...FAST });
+  expect(result.browser).toBe('android Fake Phone');
+});
+
+// The game of the demo: a screen wide box with hidden overflow and content wider than it (live, Temple of Minotaur on
+// an S20: 413 px in 360). A finger cannot scroll it; focus() of the game and the click of the test driver do.
+const NUDGE = `<style>body{margin:0}</style><div id="app" style="width:300px;height:600px;overflow:hidden"><div style="width:353px;height:560px">
+  <button style="margin-left:280px;width:70px" onclick="document.title = 'pressed'">No</button>
+  </div></div>
+  <div id="ticker" style="width:100px;height:20px;overflow:hidden"><div style="width:400px">text</div></div>`;
+// A game that turns a page by scrolling a whole screen width: wide enough content that the turn is not clamped to a nudge.
+const PAGES = `<style>body{margin:0}</style><div id="app" style="width:300px;height:600px;overflow:hidden"><div style="width:900px;height:560px">
+  <button onclick="document.getElementById('app').scrollLeft = 300">next</button></div></div>
+  <div id="ticker" style="width:100px;height:20px;overflow:hidden"><div style="width:400px">text</div></div>`;
+const scrolled = (page, id) => page.evaluate((name) => document.getElementById(name).scrollLeft, id);
+
+test.describe('a screen sized box with hidden overflow', () => {
+  test.use({ viewport: { width: 300, height: 600 } });
+
+  test('stays at home around a click, whoever moved it: the driver, the game or a second click in flight', async ({ page }) => {
+    await page.setContent(NUDGE);
+    await page.getByRole('button', { name: 'No' }).click();
+    expect(await scrolled(page, 'app')).toBeGreaterThan(0); // the driver alone moves it
+    const said = [];
+    await Promise.all([clickInPlace(page.getByRole('button', { name: 'No' }), undefined, (line) => said.push(line)),
+      clickInPlace(page.getByRole('button', { name: 'No' }))]);
+    expect([await page.title(), await scrolled(page, 'app')]).toEqual(['pressed', 0]);
+    expect(said.join()).toContain('put back');
+  });
+
+  test('keeps a page the game turns on a click, and a small box the game scrolls itself', async ({ page }) => {
+    await page.setContent(PAGES);
+    await page.evaluate(() => { document.getElementById('ticker').scrollLeft = 30; });
+    await clickInPlace(page.getByRole('button', { name: 'next' }));
+    expect([await scrolled(page, 'app'), await scrolled(page, 'ticker')]).toEqual([300, 30]);
+  });
+});
+
+// The phone's Chrome keeps the tabs a run leaves: twelve slots must not mean twelve tabs more (live, S20: 13 of 18).
+test('--android uses the tab the browser opened with and leaves no tab behind', async ({}, testInfo) => {
+  const phone = fakePhone([]);
+  let left = -1;
+  let opened = 0;
+  const api = { devices: async () => {
+    const [device] = await phone.devices();
+    const launch = device.launchBrowser;
+    device.launchBrowser = async () => {
+      const context = await launch();
+      await context.newPage(); // as the real browser starts: one empty tab
+      const newPage = context.newPage.bind(context);
+      context.newPage = async () => { opened += 1; return newPage(); };
+      const close = context.close;
+      context.close = async () => { left = context.pages().length; await close(); };
+      return context;
+    };
+    return [device];
+  } };
+  await capture({ url: BASE, outDir: testInfo.outputPath('run'), spins: 0, android: true, androidApi: api, ...FAST });
+  expect([opened, left]).toEqual([0, 0]);
+});
+

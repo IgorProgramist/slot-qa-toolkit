@@ -1,0 +1,4 @@
+Joker Coin Extra Row, 2026-12-25, Chromium, window 1024x768 (4:3), demo, play money.
+Start windows answered, sound off, Play. No spin was made in this run (0 spin requests).
+01: before the tap; the red circle is the tapped point, inside the Spin circle, under the Double Chance plate.
+02: after that one tap: the Double Chance switch is on (aria-pressed false to true), no spin.

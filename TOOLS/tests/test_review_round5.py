@@ -64,9 +64,9 @@ def test_a_cashout_that_names_the_next_hash_does_not_fail_a_true_seed() -> None:
 
 def test_the_report_counts_its_bugs_the_same_everywhere() -> None:
     content = json.loads((REPORTS / "report_content.json").read_text(encoding="utf-8"))
-    assert len(content["bugs"]) == 14
+    assert len(content["bugs"]) == 19
     words = re.findall(r"([а-яіїє']+надцять|[а-яіїє']+дцять) баг", json.dumps(content, ensure_ascii=False))
-    assert set(words) <= {"чотирнадцять"}  # the count of bugs, the same as the list above
+    assert set(words) <= {"дев'ятнадцять"}  # the count of bugs, the same as the list above
 
 
 def test_bug_03_shows_the_other_wrong_words_too() -> None:

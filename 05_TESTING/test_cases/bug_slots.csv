@@ -13,4 +13,9 @@ BUG-12,slot_minotaur_temple,1
 BUG-13,slot_christmas_coin slot_halloween_coin slot_joker_256_ways,3
 BUG-14,slot_milk,1
 BUG-15,slot_milk,1
+BUG-16,slot_joker_256_ways slot_joker_coin slot_milk,3
+BUG-17,slot_milk,1
+BUG-18,slot_joker_coin slot_joker_coin2,2
+BUG-19,slot_christmas_coin slot_glifo slot_glifo_lighthouse slot_halloween_coin slot_joker_256_ways slot_joker_777 slot_joker_coin slot_joker_coin2 slot_milk slot_minotaur_temple slot_santas_jugs slot_sekhmets_jugs,12
+BUG-20,slot_joker_coin2,1
 NEW:check_lang_keys,slot_joker_coin slot_santas_jugs slot_sekhmets_jugs,3

@@ -1,0 +1,4 @@
+[
+  {"button": "Decrease bet", "taken_by": "Spin", "max_share": 35, "why": "the - and + of the bet lie under the round Spin by design"},
+  {"button": "Increase bet", "taken_by": "Spin", "max_share": 35, "why": "the - and + of the bet lie under the round Spin by design"}
+]

@@ -1,9 +1,10 @@
 """Fail-closed secret check of an evidence folder, before it is committed or sent (EVS1).
 
-    py -3.14 -I TOOLS/common/evidence_scan.py <folder>      # 0 clean, 1 hit, 2 nothing to scan / usage
+    py -3.14 -I TOOLS/common/evidence_scan.py <folder> [--ocr]   # 0 clean, 1 hit, 2 nothing to scan / usage
 
 A line is a hit when `redact()` would still change it, or when a long opaque value follows a session key in any
-spelling (`redact` knows the JSON and URL forms only). The value is never printed. Images are not read: look at them.
+spelling (`redact` knows the JSON and URL forms only). The value is never printed. Images are read only with --ocr
+(their text goes through the same patterns); without it, look at them.
 Every other file is read, whatever its suffix.
 """
 
@@ -14,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from common.ocr import Reader, picture_reader  # noqa: E402
 from common.redact import redact  # noqa: E402
 
 # Every other file is read as text; one that cannot be read is a hit, so a video or an archive never passes unseen.
@@ -63,47 +65,69 @@ def _pdf_text(path: Path) -> str:
     return "\n".join(page.extract_text() for page in PdfReader(path).pages)
 
 
-def scan_file(path: Path, name: str | None = None) -> list[Hit]:
-    """Hits of one file (text or PDF)."""
+def _secret_kind(line: str) -> str | None:
+    if redact(line) != line:
+        return "unredacted"
+    if SESSION_VALUE.search(line) or HEADER_VALUE.search(line) or OTHER_SECRET.search(line) or NUMBER_SECRET.search(line):
+        return "session-value"
+    return None
+
+
+def scan_file(path: Path, name: str | None = None, reader: Reader | None = None) -> list[Hit]:
+    """Hits of one file (text, PDF, or a picture when a `reader` of pictures is given)."""
     path, name = Path(path), name or Path(path).name
+    if reader and path.suffix.lower() in IMAGE_SUFFIXES:
+        try:
+            shown = "\n".join(reader(path))
+        except Exception:  # a picture nobody could read is never a pass
+            return [Hit(name, 0, "unreadable")]
+        found = any(_secret_kind(line) for line in shown.splitlines()) or redact(shown) != shown
+        return [Hit(name, 0, "in-picture")] if found else []
     try:
         text = _pdf_text(path) if path.suffix.lower() == ".pdf" else path.read_text(encoding="utf-8")
     except Exception:  # not UTF-8, or a PDF that cannot be parsed: never a pass
         return [Hit(name, 0, "unreadable")]
     hits: list[Hit] = []
     for number, line in enumerate(text.splitlines(), start=1):
-        if redact(line) != line:
-            hits.append(Hit(name, number, "unredacted"))
-        elif SESSION_VALUE.search(line) or HEADER_VALUE.search(line) or OTHER_SECRET.search(line) or NUMBER_SECRET.search(line):
-            hits.append(Hit(name, number, "session-value"))
+        if kind := _secret_kind(line):
+            hits.append(Hit(name, number, kind))
     if not hits and redact(text) != text:  # a key and its value on separate lines
         hits.append(Hit(name, 0, "unredacted"))
     return hits
 
 
-def scan_folder(folder: Path) -> list[Hit]:
+def scan_folder(folder: Path, reader: Reader | None = None) -> list[Hit]:
     folder = Path(folder)
-    files = sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() not in IMAGE_SUFFIXES)
+    files = sorted(p for p in folder.rglob("*") if p.is_file() and (reader or p.suffix.lower() not in IMAGE_SUFFIXES))
     if not files:
         raise EmptyEvidenceError(f"no file to scan in {folder.name}")
     hits: list[Hit] = []
     for path in files:
-        hits += scan_file(path, path.relative_to(folder).as_posix())
+        hits += scan_file(path, path.relative_to(folder).as_posix(), reader)
     return hits
 
 
 def main(argv: list[str]) -> int:
+    reader = None
+    if "--ocr" in argv:
+        argv = [a for a in argv if a != "--ocr"]
+        reader = picture_reader()
+        if not reader:
+            print("rapidocr is not installed: pictures cannot be read", file=sys.stderr)
+            return 2
     if len(argv) != 1:
-        print("usage: evidence_scan.py <folder>", file=sys.stderr)
+        print("usage: evidence_scan.py <folder> [--ocr]", file=sys.stderr)
         return 2
     try:
-        hits = scan_folder(Path(argv[0]))
+        hits = scan_folder(Path(argv[0]), reader)
     except EmptyEvidenceError as error:
         print(f"EmptyEvidenceError: {error}", file=sys.stderr)
         return 2
     folder = Path(argv[0])
     images = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.suffix.lower() in IMAGE_SUFFIXES)
-    if images:
+    if images and reader:
+        print(f"pictures read: {len(images)}")
+    elif images:
         print(f"images not read, look at them ({len(images)}): {', '.join(images)}")
     for hit in hits:
         print(f"{hit.file}:{hit.line} {hit.kind}")

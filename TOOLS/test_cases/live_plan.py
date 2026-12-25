@@ -6,7 +6,8 @@
 
 Phase 1: the window matrix, three spins, the rules passes and, for a slot with buys in its config, a look into the
 store (no bet). Phase 2: one purchase per job of ws_capture/bonuses.public.json. Phase 3: one spin in Firefox and Edge
-(WebKit on Windows has no Web Audio). Play money only; one run at a time,
+(WebKit on Windows has no Web Audio). Phase 4: three spins per slot
+on a real Android phone over adb. Play money only; one run at a time,
 20 s apart (D-055); a 429 or a non-asset 403 stops the queue (--halt-on).
 """
 
@@ -47,7 +48,8 @@ def _live(name: str, spins: int, label: str, root: Path, day: str, extra: list[s
 
 
 def _job(job_id: str, argv: list[str], timeout_s: int) -> dict:
-    return {"id": job_id, "argv": argv, "retries": 0, "once": True, "timeout_s": timeout_s, "pause_s": PAUSE_S}
+    # A capture writes a "waiting" line every 15 s; the window matrix is silent about 3 min at most. 300 s is a hung run.
+    return {"id": job_id, "argv": argv, "retries": 0, "once": True, "timeout_s": timeout_s, "stall_s": 300, "pause_s": PAUSE_S}
 
 
 def jobs(which: list[Slot], plans: dict, root: Path, phase: int, day: str) -> list[dict]:
@@ -59,6 +61,10 @@ def jobs(which: list[Slot], plans: dict, root: Path, phase: int, day: str) -> li
                         "--day", day, "--viewport", VIEWPORT, "--evidence", str(root), "--pause", str(PAUSE_S)]
                 found.append(_job(f"buy_{slot.name}_{name}", argv, 2100))
         return found
+    if phase == 4:  # a real phone over adb: its own screen, three spins per slot
+        return [_job(f"android_{slot.name}", ["py", "-3.14", "-I", "-X", "utf8", str(TOOLS / "run_live.py"), slot.name,
+                                            "--spins", "3", "--android", "--keep-screenshots", "--day", day, "--evidence",
+                                            str(root), "--pause", str(PAUSE_S)], 1400) for slot in which]
     if phase == 3:
         return [_live(slot.name, 1, browser, root, day, ["--browser", browser]) for slot in which for browser in BROWSERS]
     found = []
@@ -144,7 +150,7 @@ def summary(ledger: Path, root: Path) -> Path:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path)
-    parser.add_argument("--phase", type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument("--phase", type=int, choices=(1, 2, 3, 4), default=1)
     parser.add_argument("--day", default=date.today().isoformat())
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--write", action="store_true")

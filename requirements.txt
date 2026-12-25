@@ -3,3 +3,5 @@ hypothesis
 jsonschema
 pypdf
 pillow
+rapidocr
+onnxruntime

@@ -33,7 +33,7 @@ import check_missed_wins  # noqa: E402
 import check_paytable_text  # noqa: E402
 import check_wild_multiplier  # noqa: E402
 from kit import BASE, Result, Slot, safe, slots, steps_of  # noqa: E402
-from round_checker.tamper import _spin_acks  # noqa: E402
+from round_checker.tamper import _spin_acks, tamper  # noqa: E402
 
 Change = Callable[[Slot], "dict[Path, str | None] | None"]  # {file: new text, None = deleted}, or nothing to plant
 NEEDED = ("frames.jsonl", "aria_snapshot.txt", "http_errors.txt")
@@ -197,7 +197,8 @@ def win_step_gone(slot: Slot):
 def respin_counter_off(slot: Slot):
     def edit(data: dict) -> bool:
         step = next((s for s in steps_of(data) if s.get("type") == "respin"), None)
-        if step is None:
+        # check_holdwin reads only the answer that starts the bonus: a plant elsewhere would be a false blind spot.
+        if step is None or not any(s.get("type") == "holdWinTrigger" for s in steps_of(data)):
             return False
         step["respins"] = step.get("respins", 0) + 1
         return True
@@ -214,7 +215,7 @@ def bet_over_the_limit(slot: Slot):
 def free_spins_never_end(slot: Slot):
     def edit(data: dict) -> bool:
         kinds = [s.get("type") for s in steps_of(data)]
-        if "freeSpinEnd" not in kinds or data.get("maxWinReached"):
+        if "freeSpinEnd" not in kinds or "freeSpinTrigger" not in kinds or data.get("maxWinReached"):
             return False
         data["round"]["state"] = [s for s in steps_of(data) if s.get("type") != "freeSpinEnd"]
         return True
@@ -242,14 +243,14 @@ PLANTS = (
     Plant("фріспіни без кінця", check_bonus_pair.check, free_spins_never_end),
     Plant("лічильник респінів на 1 більший", check_holdwin.check, respin_counter_off),
     Plant("ставка понад ліміт", check_bet_limits.check, bet_over_the_limit),
-    Plant("гра не отримала файл (403)", check_files_missing.check, refused_file),
+    Plant("у записі з’явилась відмова файлу (403)", check_files_missing.check, refused_file),
     Plant("у перекладі інше число (понад 10)", check_lang_numbers.check, other_number),
     Plant("у перекладі зникло мале число (до 10)", check_lang_numbers.check, small_number_lost),
     Plant("у перекладі зникло заперечення заборони", check_gamble_text.check, lose_negation),
     Plant("у перекладі бракує ключа", check_lang_keys.check, drop_key),
     Plant("немає файлу мови", check_lang_files.check, drop_file),
-    Plant("відома граматична помилка", check_grammar_known.check, known_slip),
-    Plant("нова граматична помилка", check_grammar_known.check, new_slip),
+    Plant("відома граматична помилка (зі списку)", check_grammar_known.check, known_slip),
+    Plant("нова граматична помилка (поза списком)", check_grammar_known.check, new_slip),
     Plant("текст: платить з іншої кількості", check_paytable_text.check, pays_from_other),
 )
 
@@ -292,7 +293,10 @@ def run(plants, chosen: list[Slot], limit: int = 3) -> list[dict]:
                             path.unlink()
                         else:
                             path.write_text(text, encoding="utf-8")
-                    caught = safe(plant.check, Slot(slot.name, clean.base)).status == "fail"
+                    result = safe(plant.check, Slot(slot.name, clean.base))
+                    if result.fact.startswith(("the check crashed", "ConfigError:")):  # it judged nothing: not a blind spot
+                        raise RuntimeError(f"{plant.what} on {slot.name}: {result.fact}")
+                    caught = result.status == "fail"
                 finally:
                     for path, data in kept.items():
                         if data is None:
@@ -318,8 +322,20 @@ def table(rows: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+PLANTED = Path(__file__).resolve().parents[1] / "pipeline_build" / "planted.json"
+
+
+def round_rows() -> list[dict]:
+    """The errors planted in rounds, on the recordings and in the words of the full report: one count, two documents."""
+    words = json.loads((BASE / "06_DEPLOYMENT/TECHNICAL_ASSIMENT/reports/report_content.json").read_text(encoding="utf-8"))["tamper"]
+    return [{"what": words["names"][row["what"]], "tried": row["tried"], "caught": row["caught"]}
+            for row in tamper([BASE / path for path in words["captures"]])]
+
+
 def main() -> int:
-    text = table(run(PLANTS, slots()))
+    rows = run(PLANTS, slots())
+    PLANTED.write_text(json.dumps({"rounds": round_rows(), "checks": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    text = table(rows)
     (BASE / "05_TESTING" / "mutation_checks.md").write_text(text, encoding="utf-8")
     print(text)
     return 0

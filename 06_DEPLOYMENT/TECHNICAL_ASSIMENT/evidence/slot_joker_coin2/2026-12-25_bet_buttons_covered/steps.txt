@@ -1,0 +1,7 @@
+Joker Coin Extra Row, demo, window 1024x768, stake 0.5 USD, no spin.
+before: {"doubleChance":"false","toggle":"Double Chance — USD0.75","bet":"BET\n0.5 USD","windows":0}
+tap on the middle of "Decrease bet" at 952,457 (frame offset 0,58)
+after "-": {"doubleChance":"true","toggle":"Double Chance — USD0.75","bet":"BET\n0.5 USD","windows":0}
+tap on the middle of "Increase bet" at 952,329
+after "+": {"doubleChance":"true","toggle":"Double Chance — USD0.75","bet":"BET\n0.5 USD","windows":1}
+spin requests sent: 0

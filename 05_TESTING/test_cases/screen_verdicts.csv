@@ -27,3 +27,22 @@ slot_halloween_coin,sound_window,layout|REL-10.2|812x375,BUG-07,fail,"кнопк
 slot_joker_777,sound_window,layout|REL-10.2|812x375,BUG-07,fail,"кнопки вікна звуку за екраном: desktop_short, phone_landscape, phone_large_landscape, phone_small_landscape; саме 812×375 окремо не міряли",05_TESTING/test_cases/pictures/slot_joker_777_sound_window.png
 slot_joker_coin,sound_window,layout|REL-10.2|812x375,BUG-07,fail,"кнопки вікна звуку за екраном: desktop_short, phone_landscape, phone_large_landscape, phone_small_landscape; саме 812×375 окремо не міряли",05_TESTING/test_cases/pictures/slot_joker_coin_sound_window.png
 slot_milk,untranslated_words,gamble_screen_es,BUG-15,fail,"іспанською екран подвоєння показує «GAMBLE», «CAT OR DOG», «CAT», «DOG», «COLLECT» англійською",05_TESTING/test_cases/pictures/slot_milk_es_gamble.jpg
+slot_joker_coin,tap_zone,,BUG-16,fail,дотик по верху Spin відкрив магазин,05_TESTING/test_cases/pictures/slot_joker_coin_tap_zone.png
+slot_milk,tap_zone,,BUG-16,fail,верхні 4 px кнопки Spin належать Buy bonus,05_TESTING/test_cases/pictures/slot_milk_tap_zone.png
+slot_joker_256_ways,tap_zone,,BUG-16,fail,верх кнопки Spin належить Bonus Chance x2,05_TESTING/test_cases/pictures/slot_joker_256_ways_tap_zone.png
+slot_milk,rules_example,,BUG-17,fail,приклад називає другий ряд лінією 1,05_TESTING/test_cases/pictures/slot_milk_rules_example.png
+slot_joker_coin,rotate_window,,BUG-18,fail,STORE поверх вікна Rotate your device,05_TESTING/test_cases/pictures/slot_joker_coin_rotate_window.png
+slot_joker_coin2,rotate_window,,BUG-18,fail,STORE поверх вікна Rotate your device,05_TESTING/test_cases/pictures/slot_joker_coin2_rotate_window.png
+slot_joker_coin2,tap_zone,,BUG-20,fail,дотик по Spin увімкнув Double Chance,05_TESTING/test_cases/pictures/slot_joker_coin2_tap_zone.png
+slot_christmas_coin,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_christmas_coin_sideways_controls.png
+slot_glifo,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_glifo_sideways_controls.png
+slot_glifo_lighthouse,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_glifo_lighthouse_sideways_controls.png
+slot_halloween_coin,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_halloween_coin_sideways_controls.png
+slot_joker_256_ways,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_joker_256_ways_sideways_controls.png
+slot_joker_777,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_joker_777_sideways_controls.png
+slot_joker_coin,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_joker_coin_sideways_controls.png
+slot_joker_coin2,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_joker_coin2_sideways_controls.png
+slot_milk,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_milk_sideways_controls.png
+slot_minotaur_temple,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_minotaur_temple_sideways_controls.png
+slot_santas_jugs,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_santas_jugs_sideways_controls.png
+slot_sekhmets_jugs,sideways_controls,,BUG-19,fail,боком з панелями браузера «+» обрізана зверху,05_TESTING/test_cases/pictures/slot_sekhmets_jugs_sideways_controls.png

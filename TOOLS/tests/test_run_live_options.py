@@ -134,3 +134,18 @@ def test_double_with_spins_is_refused(tmp_path, monkeypatch, capsys):
 
     assert live.main(["slot_milk", "--double", "Spin", "--spins", "2", "--evidence", str(tmp_path)]) == 2
     assert "--double" in capsys.readouterr().err
+
+
+def test_a_run_on_the_phone_is_marked_in_its_folder(monkeypatch):
+    seen = {}
+    monkeypatch.setattr("run_live.run_live", lambda slot, spins, day, root, **kwargs: seen.update(kwargs) or 0)
+
+    assert live.main(["slot_milk", "--android"]) == 0
+
+    assert seen == {"extra": ("--android",), "label": "android"}
+
+
+def test_the_phone_gets_no_window_flag(tmp_path):
+    command = inventory.capture_command(SLOT, tmp_path, 3, ("--android",))
+
+    assert "--android" in command and "--headed" not in command

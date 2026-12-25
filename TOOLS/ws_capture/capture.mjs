@@ -3,12 +3,13 @@
 // folder that is deleted at the end unless `keepScreenshots` is set.
 // Live pacing (D-021, D-023): at least 2 s between UI actions, at most 1000 requests PER RUN (D-031), stop at HTTP 429 (and at a 403 that is not an asset).
 // Exit codes: 2 no URL or bad argument, 3 gate timeout, 4 kicked (force_disconnect), 5 HTTP stop or budget, 6 no initial_state, 7 no spin ACK, 8 language not on the window.
-import { chromium, devices, firefox, webkit } from 'playwright';
+import { _android, chromium, devices, firefox, webkit } from 'playwright';
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { frameLine } from './lib/frameline.mjs';
+import { closeTestTabs } from './lib/phone_tabs.mjs';
 import { addSeedDigest, redact, redactBytes } from './lib/redact.mjs';
 
 // Nested iframes of the real game (lobby, then the game client): confirmed by the live run of 2026-12-21.
@@ -25,6 +26,36 @@ const KICK = eventPacket('force_disconnect');
 const SPIN_REQUEST = eventPacket('spin');
 // A spin ACK that holds a bonus: its round_finished comes only after the whole bonus animation.
 const BONUS_STEP = /"type":"[^"]*(freeSpin|hold|respin|bonus)/i;
+
+// The game box of the demo hides an overflow (Temple of Minotaur: 413 px in a 360 px phone). No finger can scroll it, but
+// focus() of the game on a button still sliding in does, and so does the scroll into view before a click of the driver:
+// the whole game stood 53 px to the left (live, S20). A screen sized box with hidden overflow belongs at home.
+const settleBoxes = () => {
+  let moved = 0;
+  for (const el of document.querySelectorAll('*')) {
+    // Only the game's own screen: a small box may scroll itself (a ticker), and half a width or more is a page turn.
+    if (el.clientWidth < innerWidth * 0.9 || el.clientHeight < innerHeight * 0.9 || !(el.scrollLeft > 0 && el.scrollLeft < el.clientWidth / 2)) continue;
+    if (!/hidden|clip/.test(getComputedStyle(el).overflowX)) continue;
+    moved = Math.round(el.scrollLeft);
+    el.scrollLeft = 0;
+  }
+  return moved;
+};
+
+/** `locator.click` on a game that stands where the player sees it: its box is put back before and after the click. */
+export async function clickInPlace(locator, options, say = () => {}) {
+  const page = locator.page ? locator.page() : (await locator.ownerFrame()).page(); // a locator or an element handle
+  const settle = async () => {
+    const moved = await Promise.all(page.frames().map((frame) => frame.evaluate(settleBoxes).catch(() => 0)));
+    if (moved.some(Boolean)) say(`the game box was scrolled by ${Math.max(...moved)} px: put back`);
+  };
+  await settle();
+  try {
+    await locator.click(options);
+  } finally {
+    await settle();
+  }
+}
 
 export class CaptureError extends Error {
   constructor(code, message, exitCode) {
@@ -82,8 +113,12 @@ export async function capture({
   reconnectWaitS = 30,
   dropAfterSpinMs,
   browserName = 'chromium',
+  android = false,
+  androidApi = _android,
   secondWindow = false,
   secondWindowWaitS = 20,
+  // A step of the caller on the open game, after the run (screens.mjs walks the menus there).
+  beforeClose = null,
   log = (line) => console.error(line),
 }) {
   if (!url) throw new CaptureError('NO_URL', 'the game URL is empty (set ATATA_GAME_URL or pass --page-url)', 2);
@@ -93,6 +128,8 @@ export async function capture({
   if (device && !devices[device]) throw new CaptureError('BAD_ARG', `unknown device ${device}`, 2);
   const size = viewport === null ? null : /^(\d+)x(\d+)$/.exec(viewport);
   if (viewport !== null && !size) throw new CaptureError('BAD_ARG', `--viewport is <width>x<height>, got ${viewport}`, 2);
+  // A real phone over adb: its own Chrome, its own screen.
+  if (android && (device || size || headed || video || browserName !== 'chromium')) throw new CaptureError('BAD_ARG', '--android takes the phone as it is: no --device, --viewport, --headed, --video or --browser', 2);
   if (device && size) throw new CaptureError('BAD_ARG', '--viewport cannot be used with --device: the phone has its own size', 2);
   // what a person can watch is always full screen. A fixed size is for the invisible test browser only.
   const fromOut = video ? path.relative(path.resolve(outDir), path.resolve(video)) : '';
@@ -194,9 +231,12 @@ export async function capture({
   // Without a window Chromium draws WebGL in software and a canvas game stops answering clicks (live, iPhone profile).
   const gpuArgs = !headed && process.platform === 'win32' ? ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist'] : [];
   const chromiumArgs = ['--disable-features=Translate,TranslateUI', ...(headed ? ['--start-maximized'] : gpuArgs)];
-  const browser = await engine.launch({ headless: !headed, ...(browserName === 'msedge' ? { channel: 'msedge' } : {}), ...(engine === chromium ? { args: chromiumArgs } : {}) });
-  const browserLabel = `${browserName} ${browser.version()}`;
+  const phone = android ? (await androidApi.devices())[0] : null;
+  if (android && !phone) throw new CaptureError('NO_PHONE', 'no Android phone over adb: USB debugging on, the cable in, the question on the screen answered', 2);
+  const browser = phone ? null : await engine.launch({ headless: !headed, ...(browserName === 'msedge' ? { channel: 'msedge' } : {}), ...(engine === chromium ? { args: chromiumArgs } : {}) });
+  const browserLabel = phone ? `android ${phone.model()}` : `${browserName} ${browser.version()}`;
   tempScreenshotsDir = mkdtempSync(path.join(os.tmpdir(), 'ws_capture_'));
+  let phoneContext = null;
   let driver = Promise.resolve();
   let snapshotWriter = Promise.resolve();
   let diagnose = async () => {};
@@ -206,7 +246,9 @@ export async function capture({
     const profile = device && browserName === 'firefox' ? (({ isMobile, ...rest }) => rest)(devices[device]) : devices[device];
     const context = device ? profile : size ? { viewport: { width: Number(size[1]), height: Number(size[2]) } } : headed ? { viewport: null } : {};
     const recording = video ? { recordVideo: { dir: path.resolve(video), size: { width: 1280, height: 800 } } } : {};
-    const page = await (await browser.newContext({ ...context, ...recording })).newPage();
+    phoneContext = phone ? await phone.launchBrowser() : null;
+    // The phone's Chrome opens with one tab of its own: that one is used, and every tab is closed at the end.
+    const page = phoneContext?.pages()[0] ?? await (phoneContext ?? await browser.newContext({ ...context, ...recording })).newPage();
     if (video) videoPath = await page.video().path(); // the file is complete once the browser is closed
     if (headed && !device && engine !== chromium) {
       // No window control outside Chromium: the page is given the whole screen instead.
@@ -370,7 +412,7 @@ export async function capture({
                 if (!(await button.isVisible()) || !(await button.isEnabled())) continue;
                 if (paceMs > 0) await sleep(paceMs);
                 if (!driving || stopError) return; // a stop (429) or the end of the run must not be followed by another click
-                await button.click({ timeout: 1500 }).catch((error) => {
+                await clickInPlace(button, { timeout: 1500 }, step).catch((error) => {
                   // Kept for the diagnostics: a window that never takes its click would otherwise say nothing.
                   const lines = error.message.split('\n').map((line) => line.trim()).filter(Boolean);
                   failedClicks.set(rule.label, lines.find((line) => /intercepts|outside|not stable|not visible|not enabled/.test(line)) ?? lines.slice(-4).join(' | '));
@@ -489,7 +531,7 @@ export async function capture({
       for (;;) {
         const left = limitMs - (Date.now() - began);
         try {
-          await button.click({ timeout: Math.max(1, Math.min(left, stallS * 500)) });
+          await clickInPlace(button, { timeout: Math.max(1, Math.min(left, stallS * 500)) }, step);
           return;
         } catch (error) {
           if (error.name !== 'TimeoutError' || left <= stallS * 500) throw error;
@@ -536,7 +578,7 @@ export async function capture({
           let why = `no ${spinName} button`;
           for (const spin of await root.getByRole('button', { name: spinName, exact: true }).all()) {
             if (over()) break; // a click that waited may have outlived the round: Spin is a bet again
-            why = await spin.click({ timeout: 2000 }).then(() => '', (error) => error.message.match(
+            why = await clickInPlace(spin, { timeout: 2000 }, step).then(() => '', (error) => error.message.match(
               /[^\n]*(?:intercepts pointer events|not stable|not visible|not enabled|outside of the viewport)[^\n]*/)?.[0].trim()
               ?? error.message.split('\n')[0]);
             if (!why) break;
@@ -769,7 +811,7 @@ export async function capture({
         if (wanted !== null) await showText(wanted);
         else if (point) await page.mouse.click(Number(point[1]), Number(point[2]));
         else {
-          await button.click({ timeout: actionTimeoutMs }).catch((error) => {
+          await clickInPlace(button, { timeout: actionTimeoutMs }, step).catch((error) => {
             throw new CaptureError('PRESS_FAILED', `could not press ${name}: ${error.message.split('\n')[0]}`, 7);
           });
         }
@@ -892,6 +934,8 @@ export async function capture({
     if (stopError) throw stopError; // a stop set by an earlier step must never end as a quiet exit 0
     if (secondWindow) await openSecondWindow();
     else await roundOver(); // the second window has taken over the session: the first one no longer shows the round
+    if (beforeClose) await beforeClose(page);
+    if (stopError) throw stopError;
     return result();
   } catch (error) {
     if (error instanceof CaptureError && ['GATE_TIMEOUT', 'NO_INITIAL_STATE', 'NO_SPIN_ACK', 'PRESS_NOT_FOUND', 'PRESS_AMBIGUOUS', 'NOT_RECONNECTED', 'PRESS_FAILED', 'NO_ROUND_FINISHED', 'STALL', 'SECOND_BET', 'DOUBLE_BET', 'NO_BET', 'SECOND_WINDOW_FAILED', 'SECOND_WINDOW_NOT_CONNECTED', 'LANG_NOT_FOUND'].includes(error.code)) await diagnose();
@@ -915,8 +959,16 @@ export async function capture({
       }
     }
     rmSync(tempScreenshotsDir, { recursive: true, force: true });
-    for (const context_ of browser.contexts()) await context_.close(); // writes the video
-    await browser.close();
+    if (phone) {
+      // A dead phone browser may not hold the phone or replace the result of the run.
+      // Its tabs are closed first, also those of earlier runs that Chrome brought back without loading them.
+      await closeTestTabs(phone, phoneContext, { pageUrl: url, say: log });
+      await phoneContext?.close().catch((error) => log(`phone browser not closed: ${error.message.split('\n')[0]}`));
+      await phone.close().catch((error) => log(`phone not let go: ${error.message.split('\n')[0]}`));
+    } else {
+      for (const context_ of browser.contexts()) await context_.close(); // writes the video
+      await browser.close();
+    }
   }
 }
 
@@ -940,6 +992,7 @@ function parseArgs(argv) {
     else if (flag === '--wait-for-gate') args.waitForGate = true;
     else if (flag === '--aria-snapshot') args.ariaSnapshot = true;
     else if (flag === '--second-window') args.secondWindow = true;
+    else if (flag === '--android') args.android = true;
     else if (flag === '--keep-screenshots') args.keepScreenshots = true;
     else if (flag === '--exact-press') args.exactPress = true;
     else if (flag === '--manual-spins') args.manualSpins = true;
@@ -980,7 +1033,7 @@ async function main() {
     const args = parseArgs(process.argv.slice(2));
     const url = args.waitForGate ? args.pageUrl || process.env.ATATA_SLOT_PAGE : args.pageUrl || process.env.ATATA_GAME_URL; // the address on the command line wins
     const options = { url, outDir: args.out, headed: args.headed, waitForGate: args.waitForGate, spins: args.spins };
-    for (const key of ['gateTimeoutS', 'paceMs', 'humanTimeoutS', 'observeS', 'autoDialogs', 'lang', 'maxRequestsPerRun', 'device', 'press', 'exactPress', 'doubleClick', 'manualSpins', 'bonusWaitS', 'stallS', 'heartbeatS', 'reconnectWaitS', 'viewport', 'video', 'dropAfterSpinMs', 'browserName', 'secondWindow']) if (args[key] !== undefined) options[key] = args[key];
+    for (const key of ['gateTimeoutS', 'paceMs', 'humanTimeoutS', 'observeS', 'autoDialogs', 'lang', 'maxRequestsPerRun', 'device', 'press', 'exactPress', 'doubleClick', 'manualSpins', 'bonusWaitS', 'stallS', 'heartbeatS', 'reconnectWaitS', 'viewport', 'video', 'dropAfterSpinMs', 'browserName', 'secondWindow', 'android']) if (args[key] !== undefined) options[key] = args[key];
     if (args.ariaSnapshot) options.ariaSnapshot = true;
     if (args.keepScreenshots) options.keepScreenshots = true;
     if (!args.out) throw new CaptureError('NO_OUT', 'pass --out <dir>', 2);

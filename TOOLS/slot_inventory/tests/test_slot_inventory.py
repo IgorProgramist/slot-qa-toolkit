@@ -400,3 +400,9 @@ def test_a_failed_capture_names_its_error_from_the_result_line():
     run = parse_capture_output(7, '{"error": "STALL: the bonus did not move"}\n', "")
 
     assert run == CaptureRun(7, None, "STALL: the bonus did not move")
+
+
+def test_a_config_with_numbers_where_lists_belong_still_gets_a_row():
+    row = summarise("slot_x", {"game": {"settings": {"paylines": 25, "antes": 3}}})
+
+    assert (row["slot"], row["lines_ways"]) == ("slot_x", "not_observed")

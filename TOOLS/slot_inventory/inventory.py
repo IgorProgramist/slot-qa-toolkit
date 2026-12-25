@@ -78,7 +78,7 @@ def load_slots(path: Path) -> list[Slot]:
 def capture_command(slot: Slot, out_dir: Path, spins: int = 0, extra: tuple[str, ...] = ()) -> list[str]:
     # A phone profile needs no window: a visible one drew the game in a narrow strip (live, 2026-12-22).
     # A given viewport needs none either: a queue of runs must not pop windows over the person at the computer.
-    window = [] if {"--device", "--viewport"} & set(extra) else ["--headed"]
+    window = [] if {"--device", "--viewport", "--android"} & set(extra) else ["--headed"]
     return [
         "node", str(TOOLS / "ws_capture" / "capture.mjs"), "--out", str(out_dir), *window, "--wait-for-gate",
         "--page-url", slot.url, "--spins", str(spins), "--aria-snapshot", "--gate-timeout-s", "90", *extra,
@@ -178,13 +178,14 @@ def summarise(slug: str, data: dict) -> dict[str, str]:
     math, settings = _dict(game.get("math")), _dict(game.get("settings"))
     grid = _dict(settings.get("grid"))
     ways, lines = settings.get("ways"), settings.get("paylines")
+    lines = lines if isinstance(lines, list) else None  # a slot the parser cannot read still gets its row
     try:
         parse_initial_state(data)
         parse = "ok"
     except (ConfigError, ArithmeticError, AttributeError, KeyError, TypeError, ValueError) as error:
         parse = f"{type(error).__name__}: {error}"
     holders = {**settings, "pots": data.get("pots")}
-    antes = {str(a.get("mode")) for a in (settings.get("ante"), *(settings.get("antes") or [])) if isinstance(a, dict)}
+    antes = {str(a.get("mode")) for a in (settings.get("ante"), *_dicts(settings.get("antes"))) if isinstance(a, dict)}
     return {
         "slot": slug,
         "title": str(game.get("title") or ""),

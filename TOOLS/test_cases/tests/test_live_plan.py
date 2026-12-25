@@ -5,6 +5,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import kit  # noqa: E402
@@ -137,3 +139,17 @@ def test_a_written_queue_keeps_its_folder_out_of_git(tmp_path) -> None:
     assert path.name == "jobs_phase1.jsonl" and json.loads(path.read_text(encoding="utf-8"))["id"] == "a"
     assert (tmp_path / "run" / ".gitignore").read_text(encoding="utf-8").split() == [
         "*", "!.gitignore", "!jobs_*.jsonl", "!ledger.jsonl", "!summary.csv"]
+
+
+def test_the_phone_pass_spins_every_slot_without_a_window_size() -> None:
+    jobs = _jobs(phase=4)
+
+    assert sorted(jobs) == sorted(f"android_{slot.name}" for slot in kit.slots())
+    argv = jobs["android_slot_milk"]["argv"]
+    assert "--android" in argv and "--viewport" not in argv and jobs["android_slot_milk"]["pause_s"] == 20
+
+
+# Without it a hung run waits for the whole time limit, half an hour of silence on a phone.
+@pytest.mark.parametrize("phase", [1, 2, 3, 4])
+def test_every_job_is_ended_when_it_falls_silent(phase: int) -> None:
+    assert all(30 <= job["stall_s"] <= job["timeout_s"] for job in _jobs(phase).values())

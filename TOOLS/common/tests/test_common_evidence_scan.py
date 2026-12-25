@@ -161,3 +161,21 @@ def test_the_cli_names_the_images_it_did_not_read(tmp_path, capsys):
 
     assert main([str(tmp_path)]) == 0
     assert "images not read, look at them (1): screenshots/01.png" in capsys.readouterr().out
+
+
+def test_a_secret_shown_in_a_picture_is_a_hit_when_pictures_are_read(tmp_path):
+    (tmp_path / "shot.png").write_bytes(b"\x89PNG")  # never decoded: the reader is faked
+
+    hits = scan_folder(tmp_path, reader=lambda path: ["Balance", "session=" + HEX64])
+
+    assert [(h.file, h.kind) for h in hits] == [("shot.png", "in-picture")]
+    assert HEX64[:40] not in str(hits)
+
+
+def test_a_picture_the_reader_cannot_open_is_never_a_pass(tmp_path):
+    (tmp_path / "shot.png").write_text("x", encoding="utf-8")
+
+    def broken(path):
+        raise OSError("not a picture")
+
+    assert [(h.file, h.kind) for h in scan_folder(tmp_path, reader=broken)] == [("shot.png", "unreadable")]

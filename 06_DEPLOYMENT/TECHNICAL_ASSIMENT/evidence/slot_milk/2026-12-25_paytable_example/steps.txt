@@ -1,0 +1,3 @@
+Milk Runners, 2026-12-25, emulated Pixel 7, English. Menu, Paytable, scrolled to the payline diagram (01) and the
+example below it (02). Payline 1 of the diagram and of the config is the top row; the example says payline 1 is the second
+row and shows the symbols on the second row.

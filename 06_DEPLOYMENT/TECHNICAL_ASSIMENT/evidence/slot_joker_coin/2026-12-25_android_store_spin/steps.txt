@@ -1,0 +1,10 @@
+Joker Coin, 2026-12-25, real phone: Samsung Galaxy S20 (SM-G980F), Android 13, Chrome 159, portrait, address bar visible.
+Demo, play money. Done by hand through adb (one tap at a screen point), not by the automated client.
+
+1. 01_tap_on_top_of_spin.png: the game screen before the tap; the red circle marks the tapped point, inside the Spin circle
+   just under the STORE picture (screen point 540, 1914 of 1080x2400).
+2. 02_store_opened.png: the screen 9 s after that tap: the Store is open, no spin was made.
+
+Control: a tap 21 px lower (540, 1935) made a normal spin. In full screen the two buttons have a gap.
+Measured in the page (TOOLS/ws_capture/window_matrix.mjs --game, hits.csv): lines 0-9 of the 72 px high Spin button go to
+"Bonus Buy" (the Store button). The status bar of the phone is cut off the pictures.

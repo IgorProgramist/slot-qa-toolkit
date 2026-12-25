@@ -14,7 +14,7 @@ Worklog: `code\` (call it BASE; every command runs from BASE).
 
 ## Commands
 ```
-py -3.14 -I TOOLS/run_live.py <slot> --spins 3          # pause, live capture, report.html, secret check (0 clean, 1 capture failed, 3 secret, 4 report failed)
+py -3.14 -I TOOLS/run_live.py <slot> --spins 3          # pause, live capture, report.html, secret check (0 clean, 1 capture failed, 2 bad argument, 3 secret: DO NOT COMMIT, 4 report failed or nothing checked or nothing bought, 5 HTTP stop or budget)
 py -3.14 -I TOOLS/slot_inventory/inventory.py --day <date>   # without --day: 12 new live runs
 py -3.14 -I TOOLS/common/evidence_scan.py <folder>      # before committing new evidence
 py -3.14 -I TOOLS/testcase_gen/generate.py <frames> <slot> <out.csv> [lang_en.json]
@@ -22,7 +22,7 @@ node TOOLS/ws_capture/capture.mjs --out <dir> --headed --wait-for-gate --page-ur
 ```
 Run long commands in the background and wait for the notification; never poll. Close every other tab of the demo first (one live connection per session: a second client sends `force_disconnect`).
 `--device` (never together with `--headed`: the window would not be maximised) takes a Playwright device name ("iPhone 13", "iPhone 13 landscape", "Desktop Chrome"): Chromium emulation, not the phone's own browser. `--spins 0` = only initial_state.
-Exit codes of capture.mjs: 2 no URL or bad argument, 3 gate timeout, 4 kicked at start, 5 HTTP stop or budget, 6 no initial_state, 7 no spin ACK or no round_finished, 8 language not on the window, 9 no reconnect after a cut, 10 network lost, 12 two clicks sent two bets, 13 two clicks sent no bet. A failed gate or spin writes `diagnostics.txt` and `diagnostics.png`.
+Exit codes of capture.mjs: 2 bad argument, no URL, no out folder or no phone; 3 gate timeout; 4 kicked (another client holds the demo); 5 HTTP stop or budget; 6 no initial_state; 7 any press, spin, stall or round failure (the code name is in the message); 8 language not on the window; 9 no reconnect after a cut; 10 the tester's network dropped, not the game; 12 two clicks sent two bets; 13 two clicks sent no bet. A failed gate or spin writes `diagnostics.txt` and `diagnostics.png`.
 
 ## Queue, proofreading, window sizes
 - Many live runs: `py -3.14 -X utf8 shared/night_queue.py <jobs.jsonl> <ledger.jsonl> --logs <dir> --follow --halt-on "HTTP (429|403) |capture failed \(exit 5\)|DO NOT COMMIT|ERR_INTERNET_DISCONNECTED" --stop-file <file>` (job: id, argv, stall_s, timeout_s, pause_s, once). Run it in the background and a Monitor on its output. `--follow` picks up jobs appended while the queue still runs; a drained queue has exited. Exit 1 also when jobs are left (a stop file or a halt): delete an old stop file first.
@@ -70,6 +70,12 @@ Main rules of each slot's paytable: `05_TESTING/rules/main_rules.csv` (words in 
 
 ## Live runs
 No new live run unless the owner asks: it changes the numbers of the sent files.
+
+UI walks are live runs too: `screens.mjs` makes one demo spin per game, `window_matrix.mjs` and `ui_plan.py` open the live demo.
+
+## Never without the owner (a yes in chat for each action)
+Send or upload the zip; write or change a public Trello card; make a repository public; publish a page; delete files or
+evidence (list the exact paths in chat first).
 
 ## Traps already hit
 0. Paytable and rules windows are COLLAPSED blocks ("General rules", "Big wins", "Game info" = RTP, volatility, max win, "Details"). Never write "not shown" before every block is expanded (12-23: RTP was reported missing, it sat in "Game info").
@@ -123,7 +129,7 @@ spin and stall failure (the code name is in the message). Load Monitor with Tool
 Joker Coin free spins wait for a Spin press: its plan has `manualSpins` (run_live.py `--manual-spins`). The game has TWO buttons named Spin then; capture.mjs tries each.
 --device with --headed is not refused by the tool: do not combine them. Browsers: chromium by default; firefox, msedge
 and webkit ran (WebKit on Windows has no Web Audio), D-032 is older.
-F03 tools (numbers of 02_REQUIREMENTS/specs/F03_qa_tools.md): built. WebKit on Windows: 0 of 12 slots started (no AudioContext), so it is out of the live plan. The one bug record
+F03 tools (numbers of 02_REQUIREMENTS/specs/F03_qa_tools.md): built.py`), installed with the owner's yes. WebKit on Windows: 0 of 12 slots started (no AudioContext), so it is out of the live plan. The one bug record
 is reports/report_content.json: report, short report, card texts and the generated blocks of the pipeline page come from
 it; the rest of the pipeline page is typed by hand.
 
@@ -134,3 +140,27 @@ py -3.14 -I -X utf8 TOOLS/qa_tools/card_drift.py            # public board vs ap
 ```
 `window_matrix.mjs` exits 1 when a button is off screen (BUG-07 does): in a queue that job reads as failed, not as a halt.
 
+
+
+## UI checks (screen sizes, every window, languages)
+```
+py -3.14 -I -X utf8 TOOLS/test_cases/ui_plan.py --out <dir> [--what matrix,screens] [--on phone] [--slot slot_milk] [--lang es|all] [--shapes 16x10,360x703] [--config f.json]   # prints the night_queue command
+node TOOLS/ws_capture/window_matrix.mjs --page-url <slot page> --out <dir> --game [--phone] [--shapes 16x10]   # hits.csv, text_issues.csv, no bet
+node TOOLS/ws_capture/screens.mjs --page-url <slot page> --out <dir> [--lang es] [--android portrait]   # one demo spin, walk without bets
+py -3.14 -I -X utf8 TOOLS/qa_tools/ui_gallery.py --runs <dir> --out <dir>   # gallery.html, findings.csv, drafts.json; baseline ui_baseline.json
+py -3.14 -I -X utf8 TOOLS/common/ocr.py <picture|folder> [--find regex]
+```
+All 12 slots x 8 languages is about 4 h (2 min a walk). Game selectors: .sui-menu__row (buttons only), .sui-rules__summary,
+.sui-bonus__info/.sui-bonus__head, .sui-buy or .bonus-buy (slots differ), .sui-field--button, button.sui-icon-btn last = Menu.
+Autoplay bets at once: never press it in a walk. A window in full screen cannot be resized: exit full screen first.
+Proven on fakes only, not yet on the live demo: `--double`, `--exact-press`, the short wait on a stuck dialog (TODO LIVEPROOF).
+
+## Phone: tabs (2026-12-25, the owner asked twice)
+Every Playwright launch on Android force-stops Chrome and opens one more about:blank tab; Chrome brings old tabs back
+without loading them, so Playwright does not see them and `context.close()` closes no tab. capture.mjs and
+window_matrix.mjs end a phone run with `lib/phone_tabs.mjs` (Chrome's own list; only atata.games and empty tabs).
+A new phone tool must call `closeTestTabs(device, context, {pageUrl})` before `context.close()`.
+A queue that kills a hung run skips that step: the next phone run closes what it left; after the last phone job of a
+queue run the sweep by hand. `phone tabs left open` in a log means the phone is not clean.
+Sweep by hand (phone unlocked, Chrome open): `node TOOLS/ws_capture/lib/phone_tabs.mjs`. Keep the screen on while the cable is in: `adb shell svc power stayon usb`;
+do not switch it off after runs unless he asks.

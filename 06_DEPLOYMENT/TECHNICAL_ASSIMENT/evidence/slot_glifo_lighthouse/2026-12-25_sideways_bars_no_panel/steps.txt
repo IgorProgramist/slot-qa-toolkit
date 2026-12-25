@@ -1,0 +1,2 @@
+GLIFO.EXE Lighthouse, Chromium phone emulation, sizes 390x844, 800x360, 800x265, no spin.
+At 800x265 the bottom bar (balance, win, bet, turbo, autoplay) is below the frame. Seen in 2 runs; a third run that opened 800x265 directly gave a blank frame and is not counted.
