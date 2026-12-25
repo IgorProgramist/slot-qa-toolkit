@@ -45,3 +45,11 @@ def test_the_workflow_only_reads_is_pinned_and_holds_no_secret():
     assert "secrets." not in text and "ATATA_GAME_URL" not in text and "${{" not in text
     assert f"0.0.0.0 {NEEDLE}" in text, "the runner must not be able to reach the game at all"
     assert "python TOOLS/run_tests.py" in text
+
+
+def test_the_run_page_shows_the_totals_and_a_green_main_delivers_the_bundle():
+    text = WORKFLOW.read_text(encoding="utf-8")
+
+    assert "$GITHUB_STEP_SUMMARY" in text and "shell: bash" in text  # bash keeps a red suite red through the pipe
+    delivery = text.split("\n  deliver:\n")[1]
+    assert "needs: test" in delivery and "refs/heads/main" in delivery and "upload-artifact@" in delivery

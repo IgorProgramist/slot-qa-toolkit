@@ -36,7 +36,19 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright@1.66.1 @playwright/test@1.66.1 socket.io@4.8.4
       - run: npm install --global --ignore-scripts newman@6.2.3 # without it the Postman collection run is skipped
       - run: npx playwright install --with-deps chromium firefox webkit msedge
-      - run: xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' python TOOLS/run_tests.py # one test opens a visible window
+      - name: Python, Node and browser tests
+        shell: bash # with pipefail: a red suite stays red although the output also goes to a file
+        run: xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' python TOOLS/run_tests.py 2>&1 | tee /tmp/run_tests.log # one test opens a visible window
+      - name: The totals on the run page
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Test totals"
+            echo '```'
+            grep -E "totals:|all suites|FAIL" /tmp/run_tests.log || echo "no totals line"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure() || cancelled()
         with:
@@ -44,3 +56,19 @@ jobs:
           path: |
             TOOLS/ws_capture/test-results
             /tmp/failed_*.log
+
+  # CD: only a green main delivers. The bundle is what a QA team would take.
+  deliver:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qa-toolkit
+          path: .
+          retention-days: 30
