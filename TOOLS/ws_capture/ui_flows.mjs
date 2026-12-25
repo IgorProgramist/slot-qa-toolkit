@@ -45,6 +45,26 @@ export function judgeReplay({ shown, spins, before, after }) {
     `реплей ${shown ? 'показано' : 'не показано'}; запитів спіну під час реплею ${spins}; баланс ${before} → ${after}`, 'replay');
 }
 
+// The cases each step owes: a step that throws or cannot judge still writes them, as not run.
+const STEP_CASES = {
+  turbo: [['turbo|REL-6.1', 'turbo']],
+  resize: [['layout|REL-10.4', 'resize']],
+  autoplay: [['autoplay|lang_en.json PT_INFO_AUTO', 'autoplay'], ['autoplay|lang_en.json PT_BUY_BODY', 'autoplay']],
+  history: [['history|REL-8.1; rules text', 'history'], ['history|REL-8.3', 'replay']],
+  reload: [['reconnect|REL-8.5; rules text', 'reload'], ['sound|REL-6.2', 'reload']],
+};
+
+export function unrun(rows, step, reason) {
+  const have = new Set(rows.map((r) => r.case_key));
+  return (STEP_CASES[step] ?? []).filter(([key]) => !have.has(key))
+    .map(([case_key, picture]) => ({ case_key, status: 'not_run', fact: `крок ${step} не дав вердикту: ${reason}`, picture }));
+}
+
+/** The replay view writes "Replay" as a label; a button of that name is only the way into it. */
+export async function replayShown(frame) {
+  return frame.getByText(/^replay$/i).evaluateAll((all) => all.some((e) => !e.closest('button,[role=button]') && e.checkVisibility()));
+}
+
 /** `normal` and `turbo` are rounds of roundsOf; only two rounds of the same kind (won or not) can be timed against each other. */
 export function judgeTurbo(normal, turbo) {
   if (normal?.final === undefined || turbo?.final === undefined || (normal.win > 0) !== (turbo.win > 0)) return null;
@@ -165,6 +185,7 @@ export async function main(argv, { captureRun = capture } = {}) {
   const file = path.join(out, 'run', 'frames.jsonl');
   const read = () => readFileSync(file, 'utf8');
   const rows = [];
+  const broken = [];
   const relative = (name) => `${pictures.replace(/\\/g, '/').replace(/^.*?(05_TESTING\/)/, '$1')}/${slot}_flow_${name}.jpg`;
   const add = (verdict) => { if (verdict) rows.push({ ...verdict, picture: relative(verdict.picture) }); };
   const save = () => writeFileSync(path.join(out, 'ui_cases.json'), JSON.stringify({ slot, rows }, null, 2));
@@ -172,11 +193,16 @@ export async function main(argv, { captureRun = capture } = {}) {
     await captureRun({ url, outDir: path.join(out, 'run'), spins: 0, waitForGate: true, gateTimeoutS: 120, maxRequestsPerRun: 1000, beforeClose: async (page) => {
       const shoot = (name) => page.screenshot({ quality: 70, type: 'jpeg', path: path.join(pictures, `${slot}_flow_${name}.jpg`) });
       const step = async (name, body) => { // one broken flow must not lose the verdicts of the others
-        try { await body(); save(); console.log(`${name}: done`); } catch (error) {
+        let reason = 'даних для оцінки нема';
+        try { await body(); console.log(`${name}: done`); } catch (error) {
+          reason = error.message.split('\n')[0];
+          broken.push(name);
           console.log(`${name}: not run, ${error.message.split('\n')[0]}`);
           await page.screenshot({ type: 'jpeg', quality: 50, path: path.join(out, `failed_${name}.jpg`) }).catch(() => {});
           writeFileSync(path.join(out, `failed_${name}.txt`), error.message);
         }
+        unrun(rows, name, reason).forEach(add);
+        save();
       };
       let frame = await enter(page);
       // Milk's Spin sways and never counts as stable: the click is forced, what it did is read from the server.
@@ -296,7 +322,7 @@ export async function main(argv, { captureRun = capture } = {}) {
         const spins = roundsOf(read()).length;
         await frame.getByRole('button', { name: 'Replay' }).first().click({ force: true });
         await sleep(2000);
-        const marked = await frame.getByText(/replay/i).first().isVisible();
+        const marked = await replayShown(frame);
         await shoot('replay');
         await sleep(12000);
         add(judgeReplay({ shown: marked, spins: roundsOf(read()).length - spins, before, after: await balance() }));
@@ -329,7 +355,7 @@ export async function main(argv, { captureRun = capture } = {}) {
   }
   save();
   console.log(`${slot}: ${rows.map((r) => `${r.case_key.split('|')[0]}=${r.status}`).join(' ')}`);
-  return rows.length ? 0 : 1;
+  return rows.length && !broken.length ? 0 : 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

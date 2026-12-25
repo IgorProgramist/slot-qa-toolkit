@@ -1,6 +1,6 @@
 ﻿slot,check,case_key,bug,status,fact,picture
 slot_glifo_lighthouse,phone_turn,layout|REL-10.4,BUG-22,fail,на Samsung S20 після повороту боком гра зникає: кнопки та баланс не видно; зміна вікна на комп'ютері під час спіну проходить,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_glifo_lighthouse/2026-12-25_android_turn/02_turned_sideways.png
-slot_santas_jugs,lang_text,,BUG-23,fail,іспанською «Una calcetín lleno» замість «Un calcetín lleno»,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_santas_jugs/2026-12-25_es_calcetin/02_paytable_es.png
+slot_santas_jugs,lang_text,,BUG-03,fail,іспанською «Una calcetín lleno» замість «Un calcetín lleno»,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_santas_jugs/2026-12-25_es_calcetin/02_paytable_es.png
 slot_santas_jugs,lang_text,,BUG-24,fail,івритом розмір поля видно як «3×5» замість «5×3»,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_santas_jugs/2026-12-25_he_rtl/02_paytable_he.png
 slot_christmas_coin,lang_text,,BUG-24,fail,івритом розмір поля видно як «4×3» замість «3×4»,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_christmas_coin/2026-12-25_he_rtl/02_paytable_he.png
 slot_joker_coin,layout_overlap,,BUG-25,fail,у вікні 800×600 кнопка звуку накриває MAJOR та MINOR,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_joker_coin/2026-12-25_jackpot_covered/01_joker_coin_800x600.png
@@ -217,3 +217,4 @@ slot_minotaur_temple,ui_cases,reconnect|REL-8.5; rules text,,not_applicable,"з�
 slot_minotaur_temple,ui_cases,sound|REL-6.2,,not_applicable,"після перезавантаження гра знову питає «Play with sound?», тож звук задає відповідь на це вікно; вибране «Sound on:false» перевірити нема як",05_TESTING/ui_flows_2026-12-25/pictures/slot_minotaur_temple_flow_reload.jpg
 slot_sekhmets_jugs,ui_cases,reconnect|REL-8.5; rules text,,not_applicable,"запитів спіну 1; за відповіддю сервера баланс 24999, після F5 25000: демо відкрилось наново зі стартовим балансом 25000, порівняти раунд нема з чим",05_TESTING/ui_flows_2026-12-25/pictures/slot_sekhmets_jugs_flow_reload.jpg
 slot_sekhmets_jugs,ui_cases,sound|REL-6.2,,not_applicable,"після перезавантаження гра знову питає «Play with sound?», тож звук задає відповідь на це вікно; вибране «Sound on:false» перевірити нема як",05_TESTING/ui_flows_2026-12-25/pictures/slot_sekhmets_jugs_flow_reload.jpg
+slot_christmas_coin,lang_text,,BUG-26,fail,івритом абзац таблиці виплат розкладений зліва направо,06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_christmas_coin/2026-12-25_he_rtl/03_direction_compare.png

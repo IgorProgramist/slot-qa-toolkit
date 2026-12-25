@@ -30,6 +30,8 @@ td.name{min-width:240px;max-width:320px}"""
 
 
 def _picture(path: Path, seen: str) -> str:
+    if not path.is_file():
+        return f"✕<br><small>{html.escape(seen)}</small>"
     image = Image.open(path).convert("RGB")
     image.thumbnail((640, 640))
     data = io.BytesIO()

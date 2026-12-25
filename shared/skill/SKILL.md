@@ -28,7 +28,7 @@ Exit codes of capture.mjs: 2 bad argument, no URL, no out folder or no phone; 3 
 - Many live runs: `py -3.14 -X utf8 shared/night_queue.py <jobs.jsonl> <ledger.jsonl> --logs <dir> --follow --halt-on "HTTP (429|403) |capture failed \(exit 5\)|DO NOT COMMIT|ERR_INTERNET_DISCONNECTED" --stop-file <file>` (job: id, argv, stall_s, timeout_s, pause_s, once). Run it in the background and a Monitor on its output. `--follow` picks up jobs appended while the queue still runs; a drained queue has exited. Exit 1 also when jobs are left (a stop file or a halt): delete an old stop file first.
 - A queued run shows no window: `run_live.py <slot> --viewport 1920x1080 --label rules` (also `--device`); without them a full-screen window opens.
 - Translations of every slot: `py -3.14 -I TOOLS/locale_check/all_slots.py` (addresses come from the `translations.txt` each capture leaves) then read `05_TESTING/locale/all_slots.csv`; "fewer sentences" and "no negation" caught BUG-04.
-- Window sizes: `node TOOLS/ws_capture/window_matrix.mjs --page-url <slot page> --out <dir>` (one load, 11 sizes, stops before the sound window is answered).
+- Window sizes: `node TOOLS/ws_capture/window_matrix.mjs --page-url <slot page> --out <dir>` (one load, 12 sizes, stops before the sound window is answered).
 - Every run now writes `console.txt`, `http_errors.txt` (all 4xx/5xx), `translations.txt`; a cut run writes `reconnect.json`; a run with a bet keeps `round_over.png` and an aria "## round over".
 - Checks added: RJ-3b (stake = bet x cost of the mode), RJ-10 (data.win = sum of winInfo, silent on Hold&Win).
 - Report content: `summary`, `sections` [{title, intro, items}], `checklist` (md table), bug `environment` and `images`, slot `sample_cases`.

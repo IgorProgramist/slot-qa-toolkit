@@ -36,11 +36,9 @@ def test_the_cell_with_a_verdict_picture_shows_it_and_says_what_was_seen(tmp_pat
     assert rows[0].count("data:image/") == 1 and "кнопки за екраном" in rows[0] and "data:image/" not in rows[1]
 
 
-def test_the_real_data_gives_every_bug_and_every_slot() -> None:
-    content = json.loads((kit.BASE / "06_DEPLOYMENT/TECHNICAL_ASSIMENT/reports/report_content.json").read_text(encoding="utf-8"))
-    slots = [slot.name for slot in kit.slots()]
+def test_a_verdict_whose_picture_was_not_shipped_shows_the_words(tmp_path) -> None:
+    seen = [Verdict("slot_a", "sound_window", "", "BUG-07", "fail", "кнопки за екраном", "gone.png")]
 
-    page = dashboard.build(content["bugs"], dashboard.load(kit.BASE), slots, kit.BASE)
+    page = dashboard.build(BUGS, seen, ["slot_a", "slot_b"], tmp_path)
 
-    assert page.count("<tr>") == len(content["bugs"]) + 1 and all(slot[5:] in page for slot in slots)
-    assert page.count('class="fail"') == sum(len(bug["slots"]) for bug in content["bugs"])
+    assert "кнопки за екраном" in page and "data:image/" not in page

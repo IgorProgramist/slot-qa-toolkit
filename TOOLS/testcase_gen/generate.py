@@ -375,6 +375,7 @@ def _rule_cases(slot: str, lang: dict, config: GameConfig, add: Callable[..., No
     cases, words = RULE_SETS.get(slot, ((), ()))
     for feature, keys, title, steps, priority, *tag in cases:
         if not all(key in lang for key in keys.split("+")):
+            print(f"skipped {keys}: the rules hold no key {', '.join(k for k in keys.split('+') if k not in lang)}", file=sys.stderr)
             continue
         texts = title + " ".join(action + " " + result for action, result in steps)
         unknown = sorted({name for name in re.findall(r"\{(\w+)\}", texts) if values.get(name) == "?"})

@@ -20,3 +20,4 @@ BUG-19,slot_christmas_coin slot_glifo slot_glifo_lighthouse slot_halloween_coin 
 BUG-20,slot_joker_coin2,1
 BUG-21,slot_glifo slot_glifo_lighthouse slot_joker_256_ways slot_joker_777 slot_minotaur_temple,5
 NEW:check_lang_keys,slot_joker_coin slot_santas_jugs slot_sekhmets_jugs,3
+BUG-26,slot_christmas_coin,1

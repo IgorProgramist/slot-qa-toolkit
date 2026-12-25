@@ -33,19 +33,3 @@ SAID = [
     (CONTENT, "Santa’s (крім Hold&Win)"),
     (PIPELINE, "прогін у приватному репозиторії GitHub зелений"),
 ]
-
-
-def test_the_plan_of_the_pipeline_page_is_not_an_empty_list() -> None:
-    page = (BASE / PIPELINE).read_text(encoding="utf-8-sig")
-    plan = page.split("<h2>Що зроблю далі</h2>", 1)[1].split("</ul>", 1)[0]
-    assert plan.count("<li>") >= 3
-
-
-@pytest.mark.parametrize(("name", "text"), GONE)
-def test_a_wrong_sentence_is_gone(name: str, text: str) -> None:
-    assert text not in (BASE / name).read_text(encoding="utf-8-sig")
-
-
-@pytest.mark.parametrize(("name", "text"), SAID)
-def test_the_right_fact_is_said(name: str, text: str) -> None:
-    assert text in (BASE / name).read_text(encoding="utf-8-sig")

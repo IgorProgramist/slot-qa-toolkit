@@ -79,7 +79,8 @@ FACTS_UK = [(re.compile(pattern), words) for pattern, words in (
      r"\1 у \2 з \3 місць конфігурації; тексти числа не називають"),
     (r"(\d+) of (\d+) wins of (\d+) bonuses recounted", r"перераховано виграшів: \1 з \2, бонусів: \3"),
     (r"(\d+) of (\d+) bonuses overpaid, (\d+) of (\d+) wins, ([\d.]+) USD",
-     r"виплата вища за прочитанням А: бонусів \1 з \2, виграшів \3 з \4, різниця \5 USD"),
+     r"виплата вища за прочитанням А: бонусів \1 з \2, виграшів \3 з \4, різниця \5 USD"
+     r" (усі записи разом із повторними купівлями, тому числа більші, ніж у звіті)"),
     (r"no free-spin bonus was recorded", "бонус із фріспінами не записаний"),
 )]
 
@@ -205,7 +206,7 @@ def _case_row(case: dict, result: Result, checklist: dict, common: set[str] = fr
                      if checklist.get(found) not in (None, "—")})
     picture = f'<br><small>доказ (запис чи знімок, надішлю на запит): {escape(evidence_name(result.evidence))}</small>' if result.evidence else ""
     # A checklist mark beside a case that was not run reads as two answers: say which of the two it is.
-    label = "пункт чекліста загалом (сам кейс не проходився)" if result.status == "not_run" else "чекліст"
+    label = "цей кейс не проходився; пункт чекліста закрито іншими перевірками" if result.status == "not_run" else "чекліст"
     note = f"<br><small>{label}: {escape('; '.join(beside))}</small>" if beside else ""
     return (f'<tr class="{result.status}" data-status="{result.status}"><td>{escape(case["id"])}<br><small>{escape(case["priority"])}</small></td>'
             f'<td>{_case_text(case, common)}{_combinations(case["rows"]) if "rows" in case else ""}'

@@ -38,6 +38,9 @@ def load(base: Path = BASE) -> list[Verdict]:
         return []
     known = {slot.name for slot in slots(Path(base))}
     found = []
+    # The package holds the recordings without their pictures: there a missing picture is not a lost one.
+    evidence = Path(base) / "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence"
+    unshipped = evidence.is_dir() and next(evidence.rglob("*.png"), None) is None
     with path.open(encoding="utf-8-sig", newline="") as handle:
         for number, row in enumerate(csv.DictReader(handle), start=2):
             verdict = Verdict(**{field: (row.get(field) or "").strip() for field in Verdict.__dataclass_fields__})
@@ -46,7 +49,7 @@ def load(base: Path = BASE) -> list[Verdict]:
                 raise ValueError(f"row {number}: unknown slot {verdict.slot!r}")
             if verdict.status not in STATUSES:
                 raise ValueError(f"row {number}: unknown status {verdict.status!r}")
-            if not verdict.picture or not picture.is_file() or not picture.stat().st_size:
+            if not verdict.picture or not unshipped and (not picture.is_file() or not picture.stat().st_size):
                 raise ValueError(f"row {number}: the picture {verdict.picture!r} is missing or empty")
             found.append(verdict)
     return found

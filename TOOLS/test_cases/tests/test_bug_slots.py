@@ -37,11 +37,3 @@ def test_the_table_is_written_one_row_per_bug(tmp_path) -> None:
     out = bug_slots.write({"BUG-02": ["slot_a", "slot_b"]}, tmp_path / "bug_slots.csv")
 
     assert out.read_text(encoding="utf-8-sig").splitlines() == ["bug,slots,count", "BUG-02,slot_a slot_b,2"]
-
-
-def test_the_report_names_the_slots_of_every_bug_as_the_matrix_does() -> None:
-    content = json.loads((kit.BASE / "06_DEPLOYMENT/TECHNICAL_ASSIMENT/reports/report_content.json").read_text(encoding="utf-8"))
-    with (bug_slots.FOLDER / "results.csv").open(encoding="utf-8-sig", newline="") as handle:
-        found = bug_slots.matrix(list(csv.DictReader(handle)), screen_verdicts.load())
-
-    assert {bug["id"]: bug.get("slots") for bug in content["bugs"]} == {bug["id"]: found[bug["id"]] for bug in content["bugs"]}

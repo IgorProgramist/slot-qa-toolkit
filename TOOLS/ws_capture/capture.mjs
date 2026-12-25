@@ -2,7 +2,8 @@
 // The start dialogs of the demo (cookies, 18+, language, sound, Play) are pressed by the tool (D-022); screenshots go to a temp
 // folder that is deleted at the end unless `keepScreenshots` is set.
 // Live pacing (D-021, D-023): at least 2 s between UI actions, at most 1000 requests PER RUN (D-031), stop at HTTP 429 (and at a 403 that is not an asset).
-// Exit codes: 2 no URL or bad argument, 3 gate timeout, 4 kicked (force_disconnect), 5 HTTP stop or budget, 6 no initial_state, 7 no spin ACK, 8 language not on the window.
+// Exit codes: 2 no URL or bad argument, 3 gate timeout, 4 kicked (force_disconnect), 5 HTTP stop or budget, 6 no initial_state, 7 no spin ACK, stall or a press that failed, 8 language not on the window,
+// 9 no reconnect after a cut, 10 network lost, 12 double bet, 13 no bet.
 import { _android, chromium, devices, firefox, webkit } from 'playwright';
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
@@ -863,6 +864,7 @@ export async function capture({
     if (spins <= 0) {
       if (secondWindow) await openSecondWindow();
       driving = false;
+      await driver; // a dialog click still in flight must not meet the caller's own presses
       await roundOver();
       if (beforeClose) await beforeClose(page);
       if (stopError) throw stopError;

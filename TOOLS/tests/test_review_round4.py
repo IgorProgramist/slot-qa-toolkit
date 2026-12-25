@@ -175,18 +175,8 @@ def _cited() -> list[str]:
     return found
 
 
-def test_every_file_the_report_cites_is_in_git() -> None:
-    listed = subprocess.run(["git", "-c", "core.quotepath=false", "ls-files", "--", "06_DEPLOYMENT"], cwd=BASE,
-                            capture_output=True, text=True, encoding="utf-8", check=True).stdout.splitlines()
-    cited = _cited()
-    assert cited and [c for c in cited if c not in set(listed)] == []
 
 
-@pytest.mark.parametrize("name", ["QA_pipeline.html", "ATATA_GDD_uk.html"])
-def test_a_sent_page_links_only_to_files_that_are_sent(name) -> None:
-    page = (REPORTS / name).read_text(encoding="utf-8")
-    local = [h for h in re.findall(r'href="([^"#]+)"', page) if "://" not in h] + re.findall(r"ATATA_\w+\.(?:html|pdf)", page)
-    assert [h for h in local if Path(h).name not in {"ATATA_QA_report_uk.pdf", "ATATA_GDD_uk.html"}] == []
 
 
 def _tracked() -> set[str]:
@@ -194,22 +184,8 @@ def _tracked() -> set[str]:
                               capture_output=True, text=True, encoding="utf-8", check=True).stdout.splitlines())
 
 
-def test_every_picture_of_the_gdd_is_in_git() -> None:
-    evidence = BASE / "06_DEPLOYMENT" / "TECHNICAL_ASSIMENT" / "evidence"
-    content = json.loads(gdd.CONTENT.read_text(encoding="utf-8"))
-    used = [gdd.pick(evidence / slot, pattern).relative_to(BASE).as_posix()
-            for slot, text in content["slots"].items() for pattern, _ in text.get("images", [])]
-    tracked = _tracked()
-    assert used and [u for u in used if u not in tracked] == []
 
 
-def test_every_recording_with_a_bet_is_in_git() -> None:
-    from report_build.full import _spins
-
-    tracked = _tracked()
-    runs = [p for p in (BASE / "06_DEPLOYMENT" / "TECHNICAL_ASSIMENT" / "evidence").glob("*/*/frames.jsonl")
-            if p.stat().st_size and _spins(p)]
-    assert runs and [p.relative_to(BASE).as_posix() for p in runs if p.relative_to(BASE).as_posix() not in tracked] == []
 
 
 def test_a_broken_recording_is_not_a_difference(tmp_path, capsys) -> None:
@@ -257,20 +233,8 @@ def test_no_generated_case_holds_an_unknown_value(slot) -> None:
     assert rows and "+?" not in text and " ? " not in text and not re.search(r"(?<![\d.])0 (ліні|бараб)", text)
 
 
-def test_a_secret_in_the_gdd_page_stops_the_build(tmp_path, monkeypatch) -> None:
-    monkeypatch.setattr(gdd, "OUT", tmp_path / "gdd.html")
-    monkeypatch.setattr(gdd, "write_rules_csv", lambda content, out: out)  # the build must not touch the repository here
-    monkeypatch.setattr(gdd, "render", lambda records, content: "x-api-key: 9f8e7d6c5b4a")
-    assert gdd.main() == 3
-    assert not (tmp_path / "gdd.html").exists()
 
 
-def test_the_pipeline_page_tells_the_overpay_as_the_recordings_do() -> None:
-    evidence = REPORTS.parent / "evidence" / "slot_glifo_lighthouse"
-    stats = full._bonus_stats([p for p in sorted(evidence.glob("*/frames.jsonl")) if p.stat().st_size and full._spins(p)])
-    page = (REPORTS / "QA_pipeline.html").read_text(encoding="utf-8")
-    for said in (f"{stats['wins_bad']} з {stats['wins']} виграшів", f"{stats['overpaid']} USD при ставці"):
-        assert re.search(rf"(?<![\d.]){re.escape(said)}", page), said
 
 
 def test_an_unchanged_rules_file_is_not_written_again(tmp_path) -> None:

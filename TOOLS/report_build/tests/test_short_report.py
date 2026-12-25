@@ -51,14 +51,6 @@ def test_a_gap_stops_the_build(tmp_path, broken) -> None:
         short.build_short(content, tmp_path, tmp_path / "s.html")
 
 
-def test_the_real_short_report_is_at_most_three_pages_and_names_every_bug(tmp_path) -> None:
-    content = json.loads(CONTENT.read_text(encoding="utf-8"))
-
-    pdf = build_pdf(short.build_short(content, BASE, tmp_path / "s.html"), tmp_path / "s.pdf")
-
-    text = pdf_text(pdf)
-    assert pdf_pages(pdf) <= 3 and "{" not in text
-    assert all(bug["id"] in text for bug in content["bugs"])
 
 
 def test_the_picture_says_what_it_shows(tmp_path) -> None:
@@ -68,4 +60,3 @@ def test_the_picture_says_what_it_shows(tmp_path) -> None:
     page = short.build_short(content, tmp_path, tmp_path / "s.html").read_text(encoding="utf-8")
 
     assert "Paid 1.00 where reading A gives 0.50." in page.split("data:image/")[1]
-

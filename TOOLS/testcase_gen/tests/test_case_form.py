@@ -4,13 +4,25 @@ one action per step, an observable result for every step, one fact per result, p
 from __future__ import annotations
 
 import re
+from decimal import Decimal
+from types import SimpleNamespace
 
 import pytest
 
+from testcase_gen import generate
 from testcase_gen.tests.test_slot_cases import GOLDEN, cases
 
 FILLER = re.compile(r"^(Перевірити|Переконатися|Перевірка|Тест)")
 SECOND_VERB = re.compile(r"(\b(та|і|й)|,|;)\s+(потім\s+)?(натисн|записа|відкри|купи|зроби|перевір|порахува|порівня|дочека|увімкн|вимкн|вибра|повернут|зіграт|отрима)")
+
+
+def test_a_mechanic_case_whose_rules_key_is_missing_is_named(capsys) -> None:
+    rows: list = []
+    config = SimpleNamespace(bet_default=Decimal("0.5"), ante={}, currency="USD", max_multiplier=Decimal(1000), free_spins={}, retrigger={}, buy={})
+
+    generate._rule_cases("slot_milk", {}, config, lambda *a, **k: rows.append(a))
+
+    assert not rows and "the rules hold no key" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("slot", GOLDEN)

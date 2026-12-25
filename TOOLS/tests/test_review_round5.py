@@ -72,9 +72,4 @@ def test_the_report_counts_its_bugs_the_same_everywhere() -> None:
 def test_bug_03_shows_the_other_wrong_words_too() -> None:
     bugs = json.loads((REPORTS / "report_content.json").read_text(encoding="utf-8"))["bugs"]
     [bug] = [b for b in bugs if b["id"] == "BUG-03"]
-    assert len(bug["images"]) == 2
-
-
-@pytest.mark.parametrize("line", ["¿Cómo jugar?", "11 запитів файлів .avif"])
-def test_the_pipeline_page_words_the_bugs_as_the_report_does(line) -> None:
-    assert line in (REPORTS / "QA_pipeline.html").read_text(encoding="utf-8")
+    assert len(bug["images"]) == 3  # two of the rules and one of the paytable

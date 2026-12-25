@@ -89,4 +89,4 @@ shared by the whole repository goes outside it.
 
 ## CI
 
-A CI workflow draft is in `.github/workflows/toolkit.yml`; it has not run on GitHub.
+The CI workflow is in `.github/workflows/toolkit.yml`; it runs green in a private repository.

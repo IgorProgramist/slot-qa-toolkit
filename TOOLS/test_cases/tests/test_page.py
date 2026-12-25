@@ -5,6 +5,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -99,14 +100,6 @@ def test_checks_are_named_in_ukrainian_and_counts_agree() -> None:
     assert not [check.__name__ for check in page.run_all.CHECKS if f">{check.__name__}<" in html]
 
 
-def test_the_page_built_from_the_worklog_says_demo_and_counts(tmp_path) -> None:
-    out = page.build(tmp_path / "QA_TEST_CASES.html")
-
-    html = out.read_text(encoding="utf-8")
-    assert "демо" in html and "не stage" in html and html.count('data-tab="') == 14
-    assert "D-0" not in html and "</html>" in html
-    data = json.loads(html.split('<script type="application/json" id="counts">')[1].split("</script>")[0])
-    assert set(data) == {slot.name for slot in kit.slots()} and all(sum(c.values()) > 0 for c in data.values())
 
 
 def test_slot_columns_are_found_by_name(tmp_path) -> None:
@@ -188,6 +181,20 @@ def test_the_facts_of_the_newer_answers_are_shown_in_ukrainian():
                  "every recording of this slot is empty: the game was never opened",
                  "no translation of the rule was fetched", "no translation holds a text with numbers"):
         assert page.fact_uk(fact) != fact, fact
+
+
+def test_a_checklist_mark_beside_a_case_nobody_ran_says_it_is_about_the_item_not_the_case() -> None:
+    case = _case("balance", "REL-1.2", "k") | {"id": "TC-1", "priority": "High", "steps": "a", "expected_exact": "b"}
+
+    row = page._case_row(case, SimpleNamespace(status="not_run", fact="f", evidence=""), {"REL-1.2": "pass"})
+
+    assert "цей кейс не проходився; пункт чекліста закрито іншими перевірками: REL-1.2: pass" in row
+
+
+def test_the_overpay_of_the_case_page_says_why_it_counts_more_than_the_report() -> None:
+    fact = page.fact_uk("9 of 15 bonuses overpaid, 19 of 136 wins, 12.10 USD")
+
+    assert fact.endswith("різниця 12.10 USD (усі записи разом із повторними купівлями, тому числа більші, ніж у звіті)")
 
 
 def test_an_unknown_fact_is_shown_as_it_is():

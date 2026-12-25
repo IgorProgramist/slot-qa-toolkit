@@ -31,6 +31,23 @@ def test_a_verdict_with_its_picture_is_read(tmp_path) -> None:
     assert verdict.picture.endswith("a.png")
 
 
+def test_where_no_evidence_picture_was_shipped_the_verdicts_are_still_read(tmp_path) -> None:
+    (tmp_path / "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk").mkdir(parents=True)
+
+    [verdict] = screen_verdicts.load(_write(tmp_path, ROW, None))
+
+    assert verdict.bug == "BUG-10"
+
+
+def test_one_missing_picture_among_shipped_ones_is_still_refused(tmp_path) -> None:
+    folder = tmp_path / "06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/run"
+    folder.mkdir(parents=True)
+    (folder / "other.png").write_bytes(b"png")
+
+    with pytest.raises(ValueError, match="row 2.*picture"):
+        screen_verdicts.load(_write(tmp_path, ROW, None))
+
+
 def test_no_file_is_no_verdict(tmp_path) -> None:
     assert screen_verdicts.load(tmp_path) == []
 

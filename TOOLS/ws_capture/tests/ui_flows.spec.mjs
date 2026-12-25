@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { judgeAutoBuy, judgeAutoGamble, judgeHistory, judgeReload, judgeReplay, judgeResize, judgeSound, judgeTurbo, leaveReplay, onTop, openHistory, roundsOf, soundState } from '../ui_flows.mjs';
+import { judgeAutoBuy, judgeAutoGamble, judgeHistory, judgeReload, judgeReplay, judgeResize, judgeSound, judgeTurbo, leaveReplay, onTop, openHistory, replayShown, roundsOf, soundState, unrun } from '../ui_flows.mjs';
 
 const line = (dir, ts, payload) => JSON.stringify({ dir, ts, payload });
 const spinOut = (ts, id) => line('out', ts, `42/slot,${id}["spin",{"bet":0.5,"ulid":"R${id}"}]`);
@@ -24,6 +24,22 @@ test('history passes only when every played round is there with the same stake a
   expect(judgeHistory(played, [{ ulid: 'R1', bet: 0.5, win: 1 }, played[1]], 2).status).toBe('fail');
   expect(judgeHistory(played, [played[0]], 1).status).toBe('fail');
   expect(judgeHistory([], [], 0)).toBeNull(); // nothing was played: no verdict
+});
+
+test('a button named Replay is not a replay on screen: its label stands outside any button', async ({ page }) => {
+  await page.setContent('<button>Replay</button><div role="button">Replay</div>');
+  expect(await replayShown(page.mainFrame())).toBe(false);
+  await page.setContent('<button>Replay</button><span>Replay</span>');
+  expect(await replayShown(page.mainFrame())).toBe(true);
+});
+
+test('a case that gave no verdict is written as not run with its reason, never dropped', () => {
+  const rows = [{ case_key: 'turbo|REL-6.1', status: 'pass' }];
+  expect(unrun(rows, 'turbo', 'timeout')).toEqual([]);
+  expect(unrun(rows, 'reload', 'no Spin button')).toEqual([
+    { case_key: 'reconnect|REL-8.5; rules text', status: 'not_run', fact: 'крок reload не дав вердикту: no Spin button', picture: 'reload' },
+    { case_key: 'sound|REL-6.2', status: 'not_run', fact: 'крок reload не дав вердикту: no Spin button', picture: 'reload' },
+  ]);
 });
 
 test('replay passes when it is shown and takes no money', () => {
