@@ -106,12 +106,17 @@ test('each store card is turned to its details and back, and the price is never 
   expect(seen).toEqual([0, 1]);
 });
 
-// The switches of the menu carry the row class too and are no buttons: counted as rows, "paytable" hit "Vibration".
-test('a menu row is counted among the buttons only', async ({ page }) => {
-  await page.setContent(`<div class="sui-menu__row">Música</div><div class="sui-menu__row">Vibración</div>
-    <button class="sui-menu__row">Apuestas gratis</button><button class="sui-menu__row">Mis apuestas</button>
-    <button class="sui-menu__row">Tabla de pagos</button><button class="sui-menu__row">¿Cómo jugar?</button>`);
-  await expect(menuRow(page.mainFrame(), 2)).toHaveText('Tabla de pagos');
+// Night run 2026-12-25: Minotaur has no free bets and Joker 777 no paytable, so a row is told by its icon, in every language.
+const ICONS = { free_bets: '<rect x="3.5" y="8"></rect>', my_bets: '<path d="M9 6.5h11M9 12h11"></path>',
+  paytable: '<rect x="2.5" y="6"></rect>', how_to_play: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3"></path>' };
+const menuOf = (...names) => `<div class="sui-menu__row">Música</div>${names.map((n) => `<button class="sui-menu__row"><svg>${ICONS[n]}</svg>${n}</button>`).join('')}`;
+
+test('a menu row is found by its icon, wherever it stands and whatever it is called', async ({ page }) => {
+  await page.setContent(menuOf('free_bets', 'my_bets', 'paytable', 'how_to_play'));
+  await expect(menuRow(page.mainFrame(), 'paytable')).toHaveText('paytable');
+  await page.setContent(menuOf('my_bets', 'paytable', 'how_to_play'));
+  await expect(menuRow(page.mainFrame(), 'paytable')).toHaveText('paytable');
+  await expect(menuRow(page.mainFrame(), 'free_bets')).toHaveCount(0);
 });
 
 // Milk Runners draws the store button as a button, Joker Coin as another element with the same class.

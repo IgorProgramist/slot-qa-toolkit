@@ -130,7 +130,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 16px;background:#fff;border-
 .tab.on,.filter.on{background:#16161a;color:#fff}
 section{display:none;padding:12px 16px;max-width:1200px}section.on{display:block}
 table{border-collapse:collapse;width:100%;background:#fff;margin:8px 0}th,td{border:1px solid #ddd;padding:4px 8px;vertical-align:top;text-align:left}
-th{background:#eee}tr.pass td.st{color:#0a7d32;font-weight:600}tr.fail td.st{color:#b3261e;font-weight:600}tr.not_run td.st{color:#666}
+th{background:#eee}td ol{margin:4px 0;padding-left:20px}td li{margin-bottom:4px}tr.pass td.st{color:#0a7d32;font-weight:600}tr.fail td.st{color:#b3261e;font-weight:600}tr.not_run td.st{color:#666}
 .scroll{overflow-x:auto}small{color:#555}
 @media (max-width:600px){section,nav,header{padding-left:8px;padding-right:8px}nav{position:static}}"""
 
@@ -183,7 +183,24 @@ def evidence_name(path: str) -> str:
     return path.rstrip("/").rsplit("/", 1)[-1]
 
 
-def _case_row(case: dict, result: Result, checklist: dict) -> str:
+def _lines(text: str) -> str:
+    return "<br>".join(escape(line) for line in text.split("\n"))
+
+
+def _case_text(case: dict, common: set[str]) -> str:
+    """Title, what this case needs beyond the slot's shared preconditions, and each action with what is seen after it."""
+    own = [line for line in case.get("precondition", "").split("\n") if line and line not in common]
+    actions = case["steps"].split("\n")
+    results = case["step_expected"].split("\n\n") if case.get("step_expected") else [case["expected_exact"]]
+    if len(results) < len(actions):
+        results = [""] * (len(actions) - len(results)) + results
+    items = "".join(f"<li>{escape(action)}" + (f"<br><i>Очікувано:</i> {_lines(result)}" if result else "") + "</li>"
+                    for action, result in zip(actions, results))
+    before = f"<br><small>Передумови: {escape('; '.join(own))}</small>" if own else ""
+    return f"<b>{escape(case.get('title', ''))}</b>{before}<ol>{items}</ol>"
+
+
+def _case_row(case: dict, result: Result, checklist: dict, common: set[str] = frozenset()) -> str:
     beside = sorted({f"{found}: {checklist[found]}" for found in ITEM.findall(case["requirement_source"])
                      if checklist.get(found) not in (None, "—")})
     picture = f'<br><small>доказ (запис чи знімок, надішлю на запит): {escape(evidence_name(result.evidence))}</small>' if result.evidence else ""
@@ -191,8 +208,8 @@ def _case_row(case: dict, result: Result, checklist: dict) -> str:
     label = "пункт чекліста загалом (сам кейс не проходився)" if result.status == "not_run" else "чекліст"
     note = f"<br><small>{label}: {escape('; '.join(beside))}</small>" if beside else ""
     return (f'<tr class="{result.status}" data-status="{result.status}"><td>{escape(case["id"])}<br><small>{escape(case["priority"])}</small></td>'
-            f'<td>{escape(case["steps"])}<br><small>{escape(case["requirement_source"])}</small></td>'
-            f'<td>{escape(case["expected_exact"])}{_combinations(case["rows"]) if "rows" in case else ""}</td>'
+            f'<td>{_case_text(case, common)}{_combinations(case["rows"]) if "rows" in case else ""}'
+            f'<small>{escape(case["requirement_source"])}</small></td>'
             f'<td class="st">{STATUS_WORDS[result.status]}</td><td>{escape(fact_uk(result.fact))}{picture}{note}</td></tr>')
 
 
@@ -217,7 +234,9 @@ def fold(slot: str, cases: list[tuple[dict, Result]]) -> list[tuple[dict, Result
     fact = f"комбінацій: {len(rows)}; перевірено {seen} з {len(rows)}" + (f", не зійшлося {wrong}" if wrong else "")
     whole = {"id": f"TC-{slot.removeprefix('slot_').upper()}-PAYOUTS", "feature": "paytable", "priority": "High", "rows": rows,
              "requirement_source": "initial_state settings.paytable; REL-1.1", "expected_exact": "Кожен виграш дорівнює рядку таблиці нижче",
-             "steps": "Зіграти спіни, доки випаде кожна комбінація таблиці, та звірити кожен виграш"}
+             "title": "Кожна комбінація таблиці виплат платить свою суму",
+             "steps": "Зіграти спіни, доки випаде кожна комбінація таблиці\nЗвірити кожен виграш із таблицею комбінацій",
+             "step_expected": "Комбінація показана на барабанах\n\nКожен виграш дорівнює рядку таблиці нижче"}
     folded = [(case, result) for case, result in cases if case["feature"] != "paytable"]
     at = next(i for i, (case, _) in enumerate(cases) if case["feature"] == "paytable")
     folded.insert(at, (whole, Result(status, fact)))
@@ -250,12 +269,19 @@ def _slot_panel(item: dict, counts: Counter) -> str:
         f'<button class="filter" data-status="{s}">{STATUS_WORDS[s]} ({counts[s]})</button>' for s in STATUS_WORDS if counts[s])
     waits = [case.get("rows") is not None or by_event(case) for case, _ in item["cases"]]
     parts = ""
+    given = [set(case["precondition"].split("\n")) for case, _ in item["cases"] if case.get("precondition")]
+    common = set.intersection(*given) if given else set()
+    if common:
+        first = next(case["precondition"].split("\n") for case, _ in item["cases"] if case.get("precondition"))
+        head_cases = "<p>Передумови для всіх кейсів слота:</p><ul>" + "".join(f"<li>{escape(line)}</li>" for line in first if line in common) + "</ul>"
+    else:
+        head_cases = ""
     for title, note, wanted in (("Основний набір", "", False), ("За подією (потрібен чіт)", CHEATS, True)):
-        rows = "".join(_case_row(case, result, item["checklist"]) for (case, result), event in zip(item["cases"], waits) if event is wanted)
+        rows = "".join(_case_row(case, result, item["checklist"], common) for (case, result), event in zip(item["cases"], waits) if event is wanted)
         if rows:
-            parts += (f'<h4>{title}</h4>{note}<div class="scroll"><table><tr><th>ID</th><th>Крок</th><th>Очікувано</th>'
+            parts += (f'<h4>{title}</h4>{note}<div class="scroll"><table><tr><th>ID</th><th>Кейс</th>'
                       f"<th>Статус</th><th>Факт</th></tr>{rows}</table></div>")
-    return head + table + f"<h3>Тест-кейси</h3><p>{buttons}</p>{parts}"
+    return head + table + f"<h3>Тест-кейси</h3>{head_cases}<p>{buttons}</p>{parts}"
 
 
 def load_extra(path: Path = EXTRA) -> list[dict]:

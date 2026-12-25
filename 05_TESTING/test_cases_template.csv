@@ -1,1 +1,1 @@
-id,feature,requirement_source,precondition,steps,expected_exact,priority,bug_class,status,evidence,human_verified,key
+id,title,feature,requirement_source,precondition,steps,step_expected,expected_exact,priority,bug_class,status,evidence,human_verified,key

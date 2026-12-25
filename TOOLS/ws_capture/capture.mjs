@@ -357,7 +357,9 @@ export async function capture({
     const langCode = String(lang).replace(/[^a-z-]/gi, '').toLowerCase();
     const languageDialog = (s) => s.getByRole('dialog').filter({ has: s.getByRole('heading', { name: /language/i }) });
     // Recorded live: es. The others are the usual words; an unknown one ends in diagnostics, not in a guess.
-    const PLAY_WORDS = { es: 'Jugar', pt: 'Jogar', uk: 'Грати', ru: 'Играть', hy: 'Խաղալ' };
+    const PLAY_WORDS = { es: 'Jugar', pt: 'Jogar', uk: 'Грати', ru: 'Играть', hy: 'Խաղալ', ka: 'ითამაშეთ|თამაში', he: 'לשחק|שחק' };
+    // The intro of the GLIFO slots says "start" in the game's language (seen 2026-12-25).
+    const START_WORDS = /^(START|СТАРТ|ՍԿՍԵԼ|დაწყება|להתחיל)$/i;
     const RULES = [
       { label: 'cookies: Reject', find: (s) => s.getByRole('region', { name: /cookie/i }).getByRole('button', { name: /^reject$/i }) },
       { label: 'age gate: 18+', find: (s) => s.getByRole('dialog').getByRole('button', { name: /\b18\b/ }) },
@@ -369,8 +371,9 @@ export async function capture({
       { label: 'sound: No', find: (s) => s.getByRole('dialog', { name: /sound/i }).getByRole('button', { name: /^no$/i })
         .or(s.getByRole('dialog').filter({ has: s.getByRole('switch') }).getByRole('button', { name: /^(no|não|ні|нет|ոչ|არა|לא)$/i })) },
       { label: 'Play', find: (s) => s.getByRole('button', { name: splashButtonName, exact: true })
-        .or(s.getByRole('button', { name: PLAY_WORDS[langCode] ?? splashButtonName, exact: true })) },
-      { label: 'intro: START', find: (s) => s.getByRole('dialog').getByRole('button', { name: 'START', exact: true }) },
+        // Whole word, any case: GLIFO writes it in capitals.
+        .or(s.getByRole('button', { name: new RegExp(`^(${PLAY_WORDS[langCode] ?? splashButtonName})$`, 'i') })) },
+      { label: 'intro: START', find: (s) => s.getByRole('dialog').getByRole('button', { name: START_WORDS }) },
     ];
     const done = new Set();
     // A bonus opens its own windows, some named like the start screen (Milk Runners: "Play"); they are pressed every time.
@@ -390,6 +393,8 @@ export async function capture({
             try {
               if (await languageDialog(scope).first().isVisible()) {
                 languageDialogSeenAt ||= Date.now();
+                // The full list says "Loading game settings" before it has any language: the wait starts when it is filled.
+                if (await languageDialog(scope).first().getByText(/^loading/i).first().isVisible()) languageDialogSeenAt = Date.now();
                 const chip = languageDialog(scope).getByRole('button', { name: new RegExp(`^${langCode}\\b`, 'i') }).first();
                 if (!done.has(`language: ${langCode}`) && !(await chip.isVisible()) && Date.now() - languageDialogSeenAt > langWaitMs && !stopError) {
                   stopError = new CaptureError('LANG_NOT_FOUND', `the language window has no button for "${langCode}"`, 8);

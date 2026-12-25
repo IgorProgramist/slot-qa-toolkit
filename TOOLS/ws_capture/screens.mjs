@@ -19,7 +19,8 @@ const FOOTER = '.sui-btn-secondary, .sui-btn-primary, button[aria-label="Close"]
 
 /** The menu rows that are buttons, in the game's order: free bets, my bets, paytable, how to play. The switches above
  * them carry the same class and are not counted. */
-export const menuRow = (frame, row) => frame.locator('button.sui-menu__row').nth(row);
+const ICONS = { free_bets: 'rect[x="3.5"][y="8"]', my_bets: 'path[d^="M9 6.5h11"]', paytable: 'rect[x="2.5"][y="6"]', how_to_play: 'path[d^="M5 4.5A1.5"]' };
+export const menuRow = (frame, name) => frame.locator('button.sui-menu__row').filter({ has: frame.locator(ICONS[name]) });
 
 /** The store button of the game screen: its class, whatever element the slot draws it with. */
 export const storeButton = (frame) => frame.locator('.sui-buy, .bonus-buy').first();
@@ -126,13 +127,20 @@ async function walk(page, frame, out, say, phone = null) {
   };
   const footer = () => frame.getByRole('dialog').last().locator(FOOTER);
   const close = () => tap(footer().last()).catch(() => page.keyboard.press('Escape'));
-  const menu = async (row) => {
+  /** False when the game's menu has no such row: that is said, not counted as a place missed. */
+  const menu = async (name) => {
     await tap(frame.locator('button.sui-icon-btn').last());
-    if (row === 2) await shot('menu');
-    await tap(menuRow(frame, row));
+    if (name === 'paytable') await shot('menu');
+    if (!(await menuRow(frame, name).count())) {
+      say(`this game has no ${name} in its menu`);
+      await close();
+      return false;
+    }
+    await tap(menuRow(frame, name));
     // A row that did not open leaves the menu on screen: a picture of it must not pass for the asked place.
-    if (await menuRow(frame, row).isVisible()) throw new Error(`menu row ${row} did not open`);
-    await opened(frame, `menu row ${row}`);
+    if (await menuRow(frame, name).isVisible()) throw new Error(`menu row ${name} did not open`);
+    await opened(frame, `menu row ${name}`);
+    return true;
   };
   // Taps that go to another button: on the game itself only, behind an open window every button is covered.
   const hits = [];
@@ -150,7 +158,7 @@ async function walk(page, frame, out, say, phone = null) {
       await sideways(page, phone, () => zones('sideways'));
     },
     paytable: async () => {
-      await menu(2);
+      if (!(await menu('paytable'))) return;
       await scrolled(frame, shot, 'paytable');
       const sections = await openSections(frame, (name) => scrolled(frame, shot, `paytable_open_${name}`));
       writeFileSync(path.join(out, 'paytable_sections.json'), `${JSON.stringify(sections, null, 2)}\n`);
@@ -158,17 +166,17 @@ async function walk(page, frame, out, say, phone = null) {
       await close();
     },
     how_to_play: async () => {
-      await menu(3);
+      if (!(await menu('how_to_play'))) return;
       await scrolled(frame, shot, 'how_to_play');
       await close();
     },
     my_bets: async () => {
-      await menu(1);
+      if (!(await menu('my_bets'))) return;
       await shot('my_bets');
       await close();
     },
     free_bets: async () => {
-      await menu(0);
+      if (!(await menu('free_bets'))) return;
       await shot('free_bets');
       await close();
     },
@@ -182,7 +190,9 @@ async function walk(page, frame, out, say, phone = null) {
     store: async () => {
       const buy = storeButton(frame);
       if (!(await buy.count())) return say('this game has no store');
-      await tap(buy);
+      // Milk's button sways and never counts as stable: forced.
+      await clickInPlace(buy, { timeout: 6000, force: true });
+      await sleep(1500);
       await opened(frame, 'store');
       await scrolled(frame, shot, 'store');
       await openDetails(frame, (at) => scrolled(frame, shot, `store_info_${at}`));

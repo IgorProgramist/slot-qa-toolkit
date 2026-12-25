@@ -404,3 +404,11 @@ def test_the_table_of_all_slots_is_counted_from_the_recordings_and_names_the_unr
     table = html.split("Усі слоти", 1)[1]
     assert "slot_none" in table and "не записувався" in table
     assert re.search(r"<td>slot_milk</td><td>[^<]*</td><td>1</td><td>1</td><td>\d+</td><td>0</td>", table)
+
+
+def test_the_steps_of_a_listed_case_stay_apart_in_one_table_cell() -> None:
+    import report_build.full as full
+
+    shown = full._cases([{"id": "TC-1", "feature": "balance", "priority": "High", "steps": "Записати баланс\nЗробити спін", "expected_exact": "Раунд\nОдин"}])
+
+    assert "Записати баланс; Зробити спін" in shown and "Раунд; Один" in shown

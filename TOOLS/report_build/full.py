@@ -62,10 +62,15 @@ FILTER = (
 )
 
 
+def _flat(text: str) -> str:
+    """A case keeps one step or fact per line; a table cell of the report says them in one line."""
+    return text.replace("\n", "; ")
+
+
 def _cases(rows: list[dict]) -> str:
     """Every case with a search box; on screen only, the PDF keeps the count."""
     body = "".join(
-        "<tr>" + "".join(f"<td>{_text(row.get(key, ''))}</td>" for key in ("id", "feature", "priority", "steps", "expected_exact")) + "</tr>"
+        "<tr>" + "".join(f"<td>{_text(_flat(row.get(key, '')))}</td>" for key in ("id", "feature", "priority", "steps", "expected_exact")) + "</tr>"
         for row in rows
     )
     return (
@@ -83,7 +88,7 @@ def _samples(ids: list[str], rows: list[dict], source: str) -> str:
     if missing:
         raise ValueError(f"no case {', '.join(missing)} in {source}")
     return "<p><b>Приклади тест-кейсів</b></p>" + _table(
-        ["ID", "Пріоритет", "Кроки", "Очікуємо"], [[case, *(by_id[case].get(key, "") for key in ("priority", "steps", "expected_exact"))] for case in ids])
+        ["ID", "Пріоритет", "Кроки", "Очікуємо"], [[case, *(_flat(by_id[case].get(key, "")) for key in ("priority", "steps", "expected_exact"))] for case in ids])
 
 
 def _short_severity(severity: str) -> str:

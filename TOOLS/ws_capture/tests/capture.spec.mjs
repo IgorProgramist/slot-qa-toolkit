@@ -135,6 +135,11 @@ test('a language outside the favourite chips is taken from the full list, then A
   expect(result.pressed).toEqual(['cookies: Reject', 'age gate: 18+', 'language: list', 'language: uk', 'language: Apply', 'sound: No', 'Play']);
 });
 
+test('a full list still loading its languages is waited for, not reported as missing the language', async ({}, testInfo) => {
+  const result = await capture({ url: BASE + '?gate=1&moreLang=1&slowList=4500', outDir: testInfo.outputPath('run'), spins: 1, lang: 'uk', ...FAST });
+  expect(result.pressed).toEqual(['cookies: Reject', 'age gate: 18+', 'language: list', 'language: uk', 'language: Apply', 'sound: No', 'Play']);
+});
+
 test('a language that is not on the window (xx) stops with a named error, not a hang', async ({}, testInfo) => {
   await expect(capture({ url: BASE + '?gate=1', outDir: testInfo.outputPath('run'), spins: 1, lang: 'xx', gateTimeoutS: 6, humanTimeoutS: 3, ...FAST })).rejects.toMatchObject({ code: 'LANG_NOT_FOUND', exitCode: 8 });
   // without the window on record nobody can say why the chip was not found
@@ -1174,3 +1179,13 @@ test('the step of the caller runs on a run without spins too', async ({}, testIn
   await capture({ url: BASE, outDir: testInfo.outputPath('run'), spins: 0, beforeClose: async () => { ran = true; }, ...FAST });
   expect(ran).toBe(true);
 });
+
+// Night run 2026-12-25: GLIFO writes the word in capitals; Georgian and Hebrew words were not known at all.
+for (const [lang, shown] of [['es', 'JUGAR'], ['ka', 'ითამაშეთ'], ['he', 'לשחק'], ['he', 'שחק'], ['ka', 'თამაში'], ['uk', 'СТАРТ'], ['he', 'להתחיל']]) {
+  test(`the start button is pressed as ${lang} writes it: ${shown}`, async ({}, testInfo) => {
+    test.setTimeout(90000);
+    const result = await capture({ url: BASE + '?gate=1&playWord=' + encodeURIComponent(shown), outDir: testInfo.outputPath('run'), spins: 1, lang, gateTimeoutS: 40, ...FAST });
+    expect(result.pressed.some((p) => p === 'Play' || p === 'intro: START')).toBe(true);
+    expect(spinsSent(result.framesPath)).toHaveLength(1);
+  });
+}

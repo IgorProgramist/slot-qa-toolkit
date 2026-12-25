@@ -239,3 +239,25 @@ def test_the_slot_shows_the_core_set_and_the_cases_that_need_a_cheat_apart() -> 
     assert "чіти" in event and "3 × H1" in event and "4 × H1" in event
     assert "Кейсів: 2" in html and '"not_run": 1' in html and '"pass": 1' in html
     assert "Комбінацій виплат перевірено: 0 з 2" in html  # folding must not hide how many were judged
+
+
+def test_a_case_is_shown_as_a_title_and_numbered_steps_each_with_what_is_seen() -> None:
+    case = _case("balance", "REL-1.4") | {"title": "Гравець платить <раз>", "steps": "Записати баланс\nЗробити спін",
+                                          "step_expected": "Баланс записаний\n\nБаланс менший на ставку\nРаунд один"}
+    row = page._case_row(case, page.Result("not_run", "f"), {})
+
+    assert "<b>Гравець платить &lt;раз&gt;</b>" in row
+    assert "<li>Записати баланс<br><i>Очікувано:</i> Баланс записаний</li>" in row
+    assert "<li>Зробити спін<br><i>Очікувано:</i> Баланс менший на ставку<br>Раунд один</li>" in row
+
+
+def test_the_shared_preconditions_are_said_once_above_the_cases_of_a_slot(tmp_path) -> None:
+    slot = _slot(tmp_path)
+    [item] = page.collect([slot], [], [])
+    item["cases"] = [(_case("balance", "REL-1.4") | {"precondition": "Демо слота відкрите\nБаланс видно", "title": "t"}, page.Result("not_run", "f")),
+                     (_case("sound", "REL-6.2") | {"precondition": "Демо слота відкрите\nБаланс видно\nСтавка 1 USD", "title": "u"}, page.Result("not_run", "f"))]
+    item["note"] = ""
+    html = page._slot_panel(item, page.Counter(not_run=2))
+
+    assert html.count("<li>Баланс видно</li>") == 1 and "<p>Передумови для всіх кейсів слота:</p>" in html
+    assert "Передумови: Ставка 1 USD" in html

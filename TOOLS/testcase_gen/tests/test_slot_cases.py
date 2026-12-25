@@ -113,7 +113,7 @@ def test_keys_and_ids_are_unique(slot) -> None:
 
 def test_a_new_rule_does_not_renumber_old_cases(monkeypatch) -> None:
     before = {row["key"]: row["id"] for row in cases("slot_milk")}
-    new = ("wild", "PT_WILD_LINE", "Нові кроки", "Новий результат", "High")
+    new = ("wild", "PT_WILD_LINE", "Нова назва", (("Новий крок", "Новий результат"),), "High")
     sets = dict(rule_cases.RULE_SETS)
     family, words = sets["slot_milk"]
     sets["slot_milk"] = ((new, *family), words)

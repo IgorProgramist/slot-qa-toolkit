@@ -24,8 +24,8 @@ from slot_inventory.inventory import read_initial_data  # noqa: E402
 from testcase_gen.rule_cases import RULE_SETS  # noqa: E402
 
 COLUMNS = (
-    "id", "feature", "requirement_source", "precondition", "steps", "expected_exact", "priority", "bug_class",
-    "status", "evidence", "human_verified", "key",
+    "id", "title", "feature", "requirement_source", "precondition", "steps", "step_expected", "expected_exact", "priority",
+    "bug_class", "status", "evidence", "human_verified", "key",
 )
 OFFERED = ("en", "es", "pt", "hy", "ka", "he", "ru", "uk")  # the language window of the demo
 # One list of window sizes: the desktop of the recorded runs and a phone both ways.
@@ -38,7 +38,7 @@ _TILE_KEYS = {
     "bonus_luxury": ("BONUS_BUY_LUXURY_TITLE",), "buy_S1": ("PT_BB_1",), "buy_S2": ("PT_BB_2",),
     "buy_S3": ("PT_BB_3",), "buy_S123": ("PT_BB_4",),
 }
-OPEN = "Демо слота відкрите, стартові вікна пройдені, баланс видно"
+OPEN = "Демо слота відкрите\nСтартові вікна пройдені\nБаланс видно"
 
 
 def _tile(mode: str, lang: dict) -> str:
@@ -102,6 +102,11 @@ def reasons_without_case(data: dict) -> dict[str, str]:
     return reasons
 
 
+def _result(text: str) -> str:
+    """One fact per line: a result that names two facts is read as two checks."""
+    return "\n".join(fact[:1].upper() + fact[1:] for fact in text.split("; "))
+
+
 def generate_cases(slot: str, data: dict, lang: dict | None = None, files: list[str] | None = None) -> list[dict]:
     """`lang` is the slot's English texts, `files` the language codes with a translation file."""
     config, kinds, has_fs, has_hw = _features(data)
@@ -111,34 +116,44 @@ def generate_cases(slot: str, data: dict, lang: dict | None = None, files: list[
     rows: list[dict] = []
     keys: set[str] = set()
 
-    def add(feature: str, source: str, steps: str, expected: str, priority: str = "High", precondition: str = OPEN,
-            tag: str = "",
-            also: str = "") -> None:
+    def add(feature: str, source: str, title: str, steps: list[tuple[str, str]], priority: str = "High", precondition: str = "",
+            tag: str = "", also: str = "") -> None:
+        """`steps` are (one action, what is seen after it); the last result is the verdict of the case."""
         key = f"{feature}|{source}" + (f"|{tag}" if tag else "")
         if key in keys:
             raise ValueError(f"two cases with one key: {key}")
         keys.add(key)
         number = hashlib.sha1(key.encode("utf-8")).hexdigest()[:6]
+        results = [_result(result) for _, result in steps]
         rows.append(dict.fromkeys(COLUMNS, "") | {
-            "id": f"TC-{slot.removeprefix('slot_').upper()}-{number}", "key": key, "feature": feature,
-            "requirement_source": source + also, "precondition": precondition, "steps": steps, "expected_exact": expected,
-            "priority": priority, "status": "not_run", "human_verified": "no",
+            "id": f"TC-{slot.removeprefix('slot_').upper()}-{number}", "key": key, "feature": feature, "title": title,
+            "requirement_source": source + also, "precondition": OPEN + (f"\n{precondition}" if precondition else ""),
+            "steps": "\n".join(action for action, _ in steps), "step_expected": "\n\n".join(results),
+            "expected_exact": results[-1], "priority": priority, "status": "not_run", "human_verified": "no",
         })
 
-    add("bet_limits", "initial_state betLimits.minBet; REL-1.3", "Натискати «Decrease bet», доки ставка змінюється",
-        f"Найменша ставка {_n(config.bet_min)} {cur}")
-    add("bet_limits", "initial_state betLimits.maxBet; REL-1.3", "Натискати «Increase bet», доки ставка змінюється",
-        f"Найбільша ставка {_n(config.bet_max)} {cur}")
-    add("bet_limits", "initial_state betLimits.defaultBet, step; REL-1.3a", "Відкрити гру вперше та подивитися на ставку, потім натиснути «Increase bet» один раз",
-        f"Стартова ставка {_n(bet)} {cur}; кожна ставка кратна кроку {_n(config.bet_step)} {cur}", "Medium")
-    add("balance", "REL-1.4", f"Записати баланс, зробити спін зі ставкою {_n(bet)} {cur}, дочекатися кінця раунду",
-        "Після спіну баланс менший на ставку; після раунду більший на виграш: кінцевий = початковий - ставка + виграш")
-    add("balance", "REL-1.6", "Виставити ставку, вищу за баланс, та натиснути Spin",
-        "Ставка не списується; гра пояснює гравцеві чому", "Medium")
-    add("balance", "REL-1.7", "Під час спіну двічі клікнути Spin, натиснути пробіл та Enter",
-        "Друга ставка не створюється: у фреймах один запит spin")
-    add("display", "REL-1.5", "Записати відео спіну й порівняти зупинені барабани з reveal у відповіді сервера",
-        "Символи на екрані ті самі, що у відповіді сервера")
+    add("bet_limits", "initial_state betLimits.minBet; REL-1.3", f"Гравець не може поставити менше за {_n(config.bet_min)} {cur}",
+        [("Натискати «Decrease bet», доки ставка змінюється", f"Найменша ставка {_n(config.bet_min)} {cur}")])
+    add("bet_limits", "initial_state betLimits.maxBet; REL-1.3", f"Гравець не може поставити більше за {_n(config.bet_max)} {cur}",
+        [("Натискати «Increase bet», доки ставка змінюється", f"Найбільша ставка {_n(config.bet_max)} {cur}")])
+    add("bet_limits", "initial_state betLimits.defaultBet, step; REL-1.3a", "Гравець бачить стартову ставку та крок ставки з конфігу",
+        [("Подивитися на ставку після першого відкриття гри", f"Стартова ставка {_n(bet)} {cur}"),
+         ("Натиснути «Increase bet» один раз", f"Нова ставка кратна кроку {_n(config.bet_step)} {cur}")], "Medium")
+    add("balance", "REL-1.4", "Гравець платить ставку один раз та отримує виграш на баланс",
+        [("Записати баланс", "Баланс на екрані записаний"),
+         (f"Зробити спін зі ставкою {_n(bet)} {cur}", "Баланс менший на ставку"),
+         ("Дочекатися кінця раунду", "Кінцевий баланс = початковий - ставка + виграш")])
+    add("balance", "REL-1.6", "Гравець не може крутити зі ставкою, більшою за баланс",
+        [("Виставити ставку, вищу за баланс", "Ставка на екрані більша за баланс"),
+         ("Натиснути Spin", "Ставка не списується; гра пояснює гравцеві чому")], "Medium")
+    add("balance", "REL-1.7", "Гравець не може створити дві ставки швидкими натисканнями",
+        [("Двічі клікнути Spin", "У фреймах один запит spin"),
+         ("Натиснути пробіл під час того самого раунду", "У фреймах один запит spin"),
+         ("Натиснути Enter під час того самого раунду", "Друга ставка не створюється; у фреймах один запит spin")])
+    add("display", "REL-1.5", "Гравець бачить на барабанах той результат, що прислав сервер",
+        [("Увімкнути запис екрана", "Запис іде"),
+         ("Зробити спін", "Барабани зупинилися"),
+         ("Порівняти зупинені барабани з reveal у відповіді сервера", "Символи на екрані ті самі, що у відповіді сервера")])
 
     for symbol, pays in config.paytable.items():
         name = lang.get(f"SYM_{symbol}", "")
@@ -150,118 +165,201 @@ def generate_cases(slot: str, data: dict, lang: dict | None = None, files: list[
             money = f"виграш {_n(pay * bet)} {cur} (пейтейбл {_n(pay)} × ставка {_n(bet)} {cur}, без множників)"
             if config.ways:
                 money = f"за кожен шлях {money}; усього це значення × кількість шляхів із символом"
-            add("paytable", f"initial_state settings.paytable.{symbol}.{count}; REL-1.1",
-                f"Зіграти спіни, доки {'будь-де на полі' if anywhere else on_one} випаде {count} × {title}{stop}; ставка {_n(bet)} {cur}",
-                f"{count} × {symbol}: {money}")
+            add("paytable", f"initial_state settings.paytable.{symbol}.{count}; REL-1.1", f"Гравець отримує виплату за {count} × {title}",
+                [(f"Зіграти спіни, доки {'будь-де на полі' if anywhere else on_one} випаде {count} × {title}{stop}", f"{count} × {symbol}: {money}")],
+                precondition=f"Ставка {_n(bet)} {cur}")
     missing = [symbol for symbol in config.symbols if symbol not in config.paytable]
     if config.paytable and missing:
-        add("symbols", "initial_state settings.symbols; REL-1.2", f"Відкрити таблицю виплат і пограти з символами {', '.join(missing)}",
-            f"Символи без рядка в пейтейблі ({', '.join(missing)}) самі за пейтейблом не платять; їхня дія та сама, що в правилах", "Medium")
+        add("symbols", "initial_state settings.symbols; REL-1.2", f"Символи {', '.join(missing)} не платять самі за пейтейблом",
+            [("Відкрити таблицю виплат", f"Для символів {', '.join(missing)} рядка з виплатою нема"),
+             (f"Зіграти спіни з символами {', '.join(missing)}",
+              f"Символи без рядка в пейтейблі ({', '.join(missing)}) самі за пейтейблом не платять; їхня дія та сама, що в правилах")], "Medium")
     count = _plural(config.ways, "шлях", "шляхи", "шляхів") if config.ways else _plural(len(config.paylines or []), "лінію", "лінії", "ліній")
     if (config.ways or config.paylines) and config.grid_reels:  # a case with "0 lines" tests nothing
-        add("lines", "initial_state settings.ways / paylines; REL-1.2", "Відкрити Menu, екран правил і таблицю виплат",
-            f"Правила називають {count} та сітку з {config.grid_reels} барабанів", "Medium")
+        add("lines", "initial_state settings.ways / paylines; REL-1.2", "Гравець читає в правилах ту саму кількість ліній та барабанів, що в конфігу",
+            [("Відкрити Menu", "Меню відкрите"),
+             ("Відкрити екран правил", "Екран правил відкритий"),
+             ("Відкрити таблицю виплат", f"Правила називають {count} та сітку з {config.grid_reels} барабанів")], "Medium")
 
     for scatters, spins in sorted(config.free_spins.items()):
-        add("free_spins", f"initial_state bonusGames.spins.{scatters}; REL-2.1", f"Отримати {scatters} скатери в одному спіні (або купити бонус)",
-            f"Бонус починається: {_plural(spins, 'фріспін', 'фріспіни', 'фріспінів')}")
+        add("free_spins", f"initial_state bonusGames.spins.{scatters}; REL-2.1", f"Гравець отримує фріспіни за {scatters} скатери",
+            [(f"Отримати {scatters} скатери в одному спіні (або купити бонус)", f"Бонус починається: {_plural(spins, 'фріспін', 'фріспіни', 'фріспінів')}")])
     for scatters, spins in sorted(config.retrigger.items()):
-        add("free_spins", f"initial_state bonusGames.retrigger.{scatters}; REL-2.2", f"Під час фріспінів отримати {scatters} скатери",
-            f"Лічильник фріспінів зростає на {spins}")
+        add("free_spins", f"initial_state bonusGames.retrigger.{scatters}; REL-2.2", f"Гравець отримує додаткові фріспіни за {scatters} скатери в бонусі",
+            [("Запустити фріспіни", "Лічильник фріспінів на екрані"),
+             (f"Під час фріспінів отримати {scatters} скатери", f"Лічильник фріспінів зростає на {spins}")])
     if has_fs:
-        add("free_spins", "REL-2.3", "Під час фріспінів порівняти множники та особливі символи з правилами",
-            "Множники та особливі символи працюють так, як описано в правилах", "Medium")
+        add("free_spins", "REL-2.3", "Множники та особливі символи фріспінів працюють за правилами",
+            [("Відкрити правила фріспінів", "Правила називають множники та особливі символи"),
+             ("Зіграти фріспіни", "Бонус іде"),
+             ("Порівняти множники та особливі символи з правилами", "Множники та особливі символи працюють так, як описано в правилах")], "Medium")
     if has_fs or has_hw:
-        add("bonus", "REL-2.4", "Записати ставку тригерного спіну та всі виплати бонусу",
-            "Виплати бонусу рахуються від ставки раунду, що його запустив")
-        add("bonus", "REL-2.5", "Порівняти лічильник виграшу бонусу з балансом після раунду",
-            "Виграш накопичується без пропусків і зараховується один раз")
-        add("reconnect", "REL-2.6", "Під час бонусу вимкнути мережу на комп'ютері, за 10 секунд увімкнути",
-            "Бонус продовжується з того самого місця")
-        add("reconnect", "REL-2.6a", "Під час бонусу перезавантажити сторінку (F5)",
-            "Бонус продовжується з того самого місця; раунд не списується вдруге")
+        add("bonus", "REL-2.4", "Виплати бонусу рахуються від ставки раунду, що його запустив",
+            [("Записати ставку тригерного спіну", "Ставка записана"),
+             ("Дограти бонус", "Бонус закінчився"),
+             ("Порівняти всі виплати бонусу з цією ставкою", "Виплати бонусу рахуються від ставки раунду, що його запустив")])
+        add("bonus", "REL-2.5", "Гравець отримує виграш бонусу на баланс один раз",
+            [("Дограти бонус", "Лічильник виграшу бонусу показує суму"),
+             ("Порівняти цю суму з балансом після раунду", "Виграш накопичується без пропусків; виграш зараховується один раз")])
+        add("reconnect", "REL-2.6", "Гравець продовжує бонус після обриву мережі",
+            [("Запустити бонус", "Бонус іде"),
+             ("Вимкнути мережу на комп'ютері", "Нових запитів spin у фреймах нема"),
+             ("Увімкнути мережу за 10 секунд", "Бонус продовжується з того самого місця")])
+        add("reconnect", "REL-2.6a", "Гравець продовжує бонус після перезавантаження сторінки",
+            [("Запустити бонус", "Бонус іде"),
+             ("Під час бонусу перезавантажити сторінку (F5)", "Бонус продовжується з того самого місця; раунд не списується вдруге")])
     if has_hw:
         respins = next((int(m[1]) for v in lang.values() if (m := re.search(r"You get (\d+) respins", str(v)))), None)
         begin = _plural(respins, "респін", "респіни", "респінів") if respins else "стільки респінів, скільки показує лічильник RESPINS на старті"
         back = str(respins) if respins else "стартового значення"
         end_key = next((key for key in ("PT_HW_END_2", "rules.hw.end") if key in lang), "правила Hold&Win")
         if "PT_HW_END_2" in lang:
-            paid = "Кожна монета платить (своє значення + boost) × множник клітинки; виграш = усі монети плюс GRAND, якщо заповнене все поле; виплачується один раз наприкінці"
+            paid = "Кожна монета платить (своє значення + boost) × множник клітинки; виграш = усі монети плюс GRAND, якщо заповнене все поле; виплачується один раз"
         elif "rules.hw.end" in lang:
             paid = "Виплачується один раз сума всіх значень на полі; баланс зростає рівно на неї"
         else:
-            paid = "Виграш бонусу виплачений один раз, баланс зростає рівно на нього"
-        for rel, steps, expected in (
-            ("REL-3.1", "Запустити Hold&Win (природно або покупкою)", f"Старт: {begin}; символи тригерного спіну лишаються на місцях"),
-            ("REL-3.2", "Під час Hold&Win дочекатися нового символу", f"Лічильник респінів повертається до {back}"),
-            ("REL-3.6", "Дограти Hold&Win до кінця", paid),
-        ):
-            add("hold_and_win", f"{rel}; lang_en.json {end_key if rel == 'REL-3.6' else 'правила Hold&Win'}", steps, expected)
-        add("hold_and_win", "REL-3.3", "Порівняти значення монет на екрані з таблицею при двох різних ставках",
-            "Значення монет відповідають таблиці та ростуть разом зі ставкою", "Medium")
-        add("hold_and_win", "REL-3.4", "Зібрати повне поле в Hold&Win (рідкісна подія)",
-            "Повне поле платить головний приз із правил", "Medium")
+            paid = "Виграш бонусу виплачений один раз; баланс зростає рівно на нього"
+        launch = ("Запустити Hold&Win (природно або покупкою)", "Бонус Hold&Win почався")
+        add("hold_and_win", "REL-3.1; lang_en.json правила Hold&Win", "Гравець починає Hold&Win з потрібною кількістю респінів",
+            [(launch[0], f"Старт: {begin}; символи тригерного спіну лишаються на місцях")])
+        add("hold_and_win", "REL-3.2; lang_en.json правила Hold&Win", "Новий символ у Hold&Win повертає лічильник респінів",
+            [launch, ("Під час Hold&Win дочекатися нового символу", f"Лічильник респінів повертається до {back}")])
+        add("hold_and_win", f"REL-3.6; lang_en.json {end_key}", "Гравець отримує суму Hold&Win один раз",
+            [launch, ("Дограти Hold&Win до кінця", paid)])
+        add("hold_and_win", "REL-3.3", "Значення монет Hold&Win ростуть разом зі ставкою",
+            [("Відкрити таблицю значень монет при одній ставці", "Значення монет відповідають таблиці"),
+             ("Відкрити таблицю значень монет при іншій ставці", "Значення монет ростуть разом зі ставкою")], "Medium")
+        add("hold_and_win", "REL-3.4", "Гравець отримує головний приз за повне поле",
+            [("Зібрати повне поле в Hold&Win (рідкісна подія)", "Повне поле платить головний приз із правил")], "Medium")
 
     for mode, cost in config.buy.items():
-        add("buy_bonus", f"initial_state modes.{mode}.cost; REL-4.1", f"Відкрити «Buy bonus», вибрати {_tile(mode, lang)} при ставці {_n(bet)} {cur}, записати баланс і купити",
-            f"Ціна {_n(cost * bet)} {cur} ({_n(cost)} × ставка); саме на неї зменшується баланс, запускається бонус цього режиму")
+        tile, price = _tile(mode, lang), f"{_n(cost * bet)} {cur}"
+        add("buy_bonus", f"initial_state modes.{mode}.cost; REL-4.1", f"Гравець купує бонус {tile} за {price}",
+            [("Відкрити «Buy bonus»", "Вікно купівлі відкрите"),
+             (f"Вибрати {tile} при ставці {_n(bet)} {cur}", f"Показана ціна {price}"),
+             ("Записати баланс", "Баланс записаний"),
+             ("Купити бонус", f"Баланс менший на {price} ({_n(cost)} × ставка); запускається бонус цього режиму")])
     if config.buy:
-        add("buy_bonus", "REL-4.1a", "Виставити ставку, при якій ціна бонусу більша за баланс", "Купити бонус не можна")
-        add("buy_bonus", "REL-4.2", "Порівняти куплений бонус із природним за фреймами",
-            "Куплений бонус грає за тими самими правилами", "Medium")
+        add("buy_bonus", "REL-4.1a", "Гравець не може купити бонус, дорожчий за баланс",
+            [("Виставити ставку, при якій ціна бонусу більша за баланс", "Ціна бонусу більша за баланс"),
+             ("Спробувати купити бонус", "Купити бонус не можна")])
+        add("buy_bonus", "REL-4.2", "Куплений бонус грає за правилами природного",
+            [("Купити бонус", "Куплений бонус іде"),
+             ("Порівняти його фрейми з природним бонусом", "Куплений бонус грає за тими самими правилами")], "Medium")
     for mode, top in config.buy_max_bet.items():
         if mode in config.buy and top < config.bet_max:
-            add("bet_limits", f"initial_state modes.{mode}.maxBet; REL-1.3", f"Виставити ставку вище {_n(top)} {cur}, відкрити «Buy bonus» і вибрати {_tile(mode, lang)}",
-                f"Бонус {_tile(mode, lang)} купується лише зі ставкою не більшою за {_n(top)} {cur}: за більшою гра купити не дає")
+            add("bet_limits", f"initial_state modes.{mode}.maxBet; REL-1.3", f"Гравець купує {_tile(mode, lang)} лише зі ставкою до {_n(top)} {cur}",
+                [(f"Виставити ставку вище {_n(top)} {cur}", f"Ставка більша за {_n(top)} {cur}"),
+                 ("Відкрити «Buy bonus»", "Вікно купівлі відкрите"),
+                 (f"Вибрати {_tile(mode, lang)}", f"Бонус {_tile(mode, lang)} купується лише зі ставкою не більшою за {_n(top)} {cur}: за більшою гра купити не дає")])
     for mode, cost in config.ante.items():
-        add("ante", f"initial_state modes.{mode}.cost", f"Увімкнути Double Chance при ставці {_n(bet)} {cur}, записати баланс і зробити спін",
-            f"Списано {_n(cost * bet)} {cur} ({_n(cost)} × ставка)")
-    add("win_cap", "initial_state settings.maxMultiplier" + ("; REL-3.6" if has_hw else ""), "Відкрити правила, розділ максимального виграшу",
-        f"Максимальний виграш раунду {_n(config.max_multiplier)} × ставка (при {_n(bet)} {cur}: {_n(config.max_multiplier * bet)} {cur})", "Medium")
+        add("ante", f"initial_state modes.{mode}.cost", "Гравець платить за спін з Double Chance більше",
+            [(f"Увімкнути Double Chance при ставці {_n(bet)} {cur}", "Перемикач увімкнений"),
+             ("Записати баланс", "Баланс записаний"),
+             ("Зробити спін", f"Списано {_n(cost * bet)} {cur} ({_n(cost)} × ставка)")])
+    add("win_cap", "initial_state settings.maxMultiplier" + ("; REL-3.6" if has_hw else ""), "Гравець читає в правилах максимальний виграш із конфігу",
+        [("Відкрити правила", "Правила відкриті"),
+         ("Відкрити розділ максимального виграшу",
+          f"Максимальний виграш раунду {_n(config.max_multiplier)} × ставка (при {_n(bet)} {cur}: {_n(config.max_multiplier * bet)} {cur})")], "Medium")
     if game.get("gambleEnabled") and config.gamble_attempts:
-        add("gamble", "initial_state gambleEnabled, gambleMaxAttempts", "Після виграшного спіну натиснути «Gamble», вибрати варіант і повторювати",
-            f"Вгаданий крок подвоює суму, невгаданий обнуляє; не більше {config.gamble_attempts} кроків", also="; REL-2.7")
-        add("gamble", "initial_state gambleEnabled" + ("; lang_en.json GR_5, GR_8" if "GR_5" in lang else ""), "Під час кроку Gamble натиснути забрати виграш",
-            "Виграш зараховується на баланс один раз", "Medium")
+        add("gamble", "initial_state gambleEnabled, gambleMaxAttempts", f"Гравець подвоює виграш не більше {config.gamble_attempts} разів",
+            [("Отримати виграшний спін", "Кнопка «Gamble» доступна"),
+             ("Натиснути «Gamble»", "Вікно подвоєння відкрите"),
+             ("Вибирати варіант, доки гра пропонує", f"Вгаданий крок подвоює суму; невгаданий обнуляє; не більше {config.gamble_attempts} кроків")], also="; REL-2.7")
+        add("gamble", "initial_state gambleEnabled" + ("; lang_en.json GR_5, GR_8" if "GR_5" in lang else ""), "Гравець забирає виграш із подвоєння один раз",
+            [("Відкрити крок Gamble після виграшу", "Показана поточна сума"),
+             ("Натиснути кнопку забрати виграш", "Виграш зараховується на баланс один раз")], "Medium")
     if game.get("freeBetsEnabled"):
-        add("freebets", "initial_state freeBetsEnabled; REL-7.1", "Зіграти безкоштовну ставку", "Реальний баланс не списується")
+        add("freebets", "initial_state freeBetsEnabled; REL-7.1", "Гравець грає безкоштовну ставку без списання з балансу",
+            [("Зіграти безкоштовну ставку", "Реальний баланс не списується")])
 
     bet_change = any(re.search(r"Autoplay stops when[^.]*bet changes", str(v)) for v in lang.values())
     stop = "бонусу або зміни ставки" if bet_change else "бонусу"
-    add("autoplay", "REL-5.1", "Увімкнути Autoplay на задану кількість спінів із лімітами",
-        "Зроблено рівно стільки спінів; ліміти зупиняють автогру", "Medium")
+    add("autoplay", "REL-5.1", "Гравець запускає автогру на задану кількість спінів",
+        [("Задати кількість спінів із лімітами в Autoplay", "Вибрана кількість показана"),
+         ("Запустити Autoplay", "Зроблено рівно стільки спінів; ліміти зупиняють автогру")], "Medium")
     if has_fs or has_hw:
-        add("autoplay", "REL-5.2; rules text", f"Увімкнути Autoplay і дочекатися {stop}", "Автогра зупиняється; бонус грається без неї", "Medium")
-    add("autoplay", "REL-5.2", "Увімкнути Autoplay на більше спінів, ніж вистачить балансу",
-        "Автогра зупиняється, коли балансу не вистачає на ставку; ставка не списується", "Medium", tag="balance")
-    add("turbo", "REL-6.1", "Зробити спіни з увімкненим і вимкненим Turbo, порівняти фрейми відповіді", "Результат і виплати рахуються однаково, швидша лише анімація", "Medium")
-    add("sound", "REL-6.2", "Вимкнути звук і перезавантажити сторінку", "Вибір звуку зберігся після перезавантаження", "Medium")
-    add("history", "REL-8.1; rules text", "Зіграти 3 раунди та відкрити історію в Menu", "Кожен раунд є з тим самим id, ставкою й виграшем, що у фреймах")
-    add("history", "REL-8.3", "Відкрити раунд в історії та запустити реплей, якщо він є", "Реплей показує той самий результат, що й раунд", "Medium")
-    add("reconnect", "REL-8.5; rules text", "Під час спіну перезавантажити сторінку (F5)", "Раунд не губиться й не списується двічі; баланс відповідає результату сервера")
-    add("reconnect", "REL-8.5", "Під час спіну вимкнути мережу на комп'ютері, за 10 секунд увімкнути",
-        "Гра повертається до раунду; він не губиться й не списується двічі", tag="network")
-    add("reconnect", "CS-2; force_disconnect", "Відкрити ту саму демо-сесію в другій вкладці", "Перша вкладка отримує повідомлення про відкриття в іншому вікні, ставка не дублюється", "Medium")
+        add("autoplay", "REL-5.2; rules text", f"Автогра зупиняється після {stop}",
+            [("Увімкнути Autoplay", "Автогра крутить"),
+             (f"Дочекатися {stop}", "Автогра зупиняється; бонус грається без неї")], "Medium")
+    add("autoplay", "REL-5.2", "Автогра зупиняється, коли балансу не вистачає",
+        [("Увімкнути Autoplay на більше спінів, ніж вистачить балансу", "Автогра крутить"),
+         ("Дочекатися балансу, меншого за ставку", "Автогра зупиняється, коли балансу не вистачає на ставку; ставка не списується")], "Medium", tag="balance")
+    add("turbo", "REL-6.1", "Turbo пришвидшує анімацію без зміни результату",
+        [("Зробити спін із вимкненим Turbo", "Раунд закінчився"),
+         ("Увімкнути Turbo", "Кнопка Turbo увімкнена"),
+         ("Зробити спін", "Раунд закінчився швидше"),
+         ("Порівняти фрейми обох відповідей", "Результат і виплати рахуються однаково; швидша лише анімація")], "Medium")
+    add("sound", "REL-6.2", "Гра пам'ятає вибір звуку після перезавантаження",
+        [("Вимкнути звук", "Кнопка звуку показує «вимкнено»"),
+         ("Перезавантажити сторінку", "Вибір звуку зберігся після перезавантаження")], "Medium")
+    add("history", "REL-8.1; rules text", "Гравець бачить в історії кожен свій раунд",
+        [("Зіграти 3 раунди", "Три раунди закінчилися"),
+         ("Відкрити історію в Menu", "Кожен раунд є з тим самим id, ставкою й виграшем, що у фреймах")])
+    add("history", "REL-8.3", "Гравець переглядає реплей раунду з історії",
+        [("Відкрити раунд в історії", "Раунд відкритий"),
+         ("Запустити реплей, якщо він є", "Реплей показує той самий результат, що й раунд")], "Medium")
+    add("reconnect", "REL-8.5; rules text", "Раунд переживає перезавантаження сторінки під час спіну",
+        [("Зробити спін", "Запит spin пішов"),
+         ("Під час спіну перезавантажити сторінку (F5)", "Раунд не губиться й не списується двічі; баланс відповідає результату сервера")])
+    add("reconnect", "REL-8.5", "Раунд переживає обрив мережі під час спіну",
+        [("Зробити спін", "Запит spin пішов"),
+         ("Вимкнути мережу на комп'ютері під час спіну", "Другого запиту spin нема"),
+         ("Увімкнути мережу за 10 секунд", "Гра повертається до раунду; він не губиться й не списується двічі")], tag="network")
+    add("reconnect", "CS-2; force_disconnect", "Друга вкладка з тією самою сесією не дублює ставку",
+        [("Відкрити демо в першій вкладці", "Гра готова"),
+         ("Відкрити ту саму демо-сесію в другій вкладці",
+          "Перша вкладка отримує повідомлення про відкриття в іншому вікні; ставка не дублюється")], "Medium")
     for width, height, name, item in VIEWPORTS:
-        add("layout", item, f"Відкрити гру у вікні {width}×{height} ({name}) та зробити спін",
-            "Барабани, ставка, баланс і кнопка Spin видимі повністю, нічого не перекривається", tag=f"{width}x{height}")
-    add("layout", "REL-10.3", "Пройти базовий спін у Firefox та Edge", "Гра працює так само, як у Chrome", "Medium")
-    add("layout", "REL-10.4", "Під час спіну повернути телефон або змінити розмір вікна", "Раунд закінчується, кнопки та баланс видимі", "Medium")
-    add("layout", "REL-10.6", "Під час спіну перемкнути вкладку на 30 секунд і повернутися", "Раунд не губиться; у фоновій вкладці звук мовчить", "Medium")
-    add("layout", "REL-10.7", "Відкрити гру на сторінці оператора в iframe: увімкнути повний екран, повернути телефон, вийти назад на сайт",
-        "Гра займає свій фрейм без обрізання; назад на сайт повертає без втрати балансу", "Medium")
+        add("layout", item, f"Гра вміщується у вікні {width}×{height} ({name})",
+            [(f"Відкрити гру у вікні {width}×{height} ({name})", "Гра відкрита"),
+             ("Зробити спін", "Барабани, ставка, баланс і кнопка Spin видимі повністю; нічого не перекривається")], tag=f"{width}x{height}")
+    add("layout", "REL-10.3", "Гра працює у Firefox та Edge так само, як у Chrome",
+        [("Зробити базовий спін у Firefox", "Гра працює так само, як у Chrome"),
+         ("Зробити базовий спін у Edge", "Гра працює так само, як у Chrome")], "Medium")
+    add("layout", "REL-10.4", "Раунд переживає поворот телефону або зміну вікна під час спіну",
+        [("Зробити спін", "Запит spin пішов"),
+         ("Повернути телефон або змінити розмір вікна під час спіну", "Раунд закінчується; кнопки та баланс видимі")], "Medium")
+    add("layout", "REL-10.6", "Раунд переживає перехід в іншу вкладку",
+        [("Зробити спін", "Запит spin пішов"),
+         ("Перейти в іншу вкладку на 30 секунд", "У фоновій вкладці звук мовчить"),
+         ("Повернутися у вкладку гри", "Раунд не губиться")], "Medium")
+    add("layout", "REL-10.7", "Гра тримає свій фрейм на сторінці оператора",
+        [("Відкрити гру на сторінці оператора в iframe", "Гра займає свій фрейм"),
+         ("Увімкнути повний екран", "Гра займає екран без обрізання"),
+         ("Повернути телефон", "Гра займає свій фрейм без обрізання"),
+         ("Вийти назад на сайт", "Сайт повертається без втрати балансу")], "Medium")
     have = ", ".join(files) if files else "не завантажені"
-    add("localisation", "Launch settings dialog; LOC-1", f"Пройти мови вибору ({', '.join(OFFERED)}); файли перекладу цього слота: {have}; відкрити правила та таблицю виплат",
-        "Усі тексти перекладені, числа такі ж, як в англійській, текст не обрізаний", "Medium")
+    add("localisation", "Launch settings dialog; LOC-1", "Гравець читає гру вибраною мовою",
+        [(f"Пройти мови вибору ({', '.join(OFFERED)}); файли перекладу цього слота: {have}", "Кожна мова відкривається"),
+         ("Відкрити правила", "Усі тексти правил перекладені"),
+         ("Відкрити таблицю виплат", "Усі тексти перекладені; числа такі ж, як в англійській; текст не обрізаний")], "Medium")
     _rule_cases(slot, lang, config, add)
-    add("protocol", "CS-1", "Порівняти у фреймах кожен запит spin та round_finished з відповіддю", "Кожна подія раунду має відповідь (ACK) з тим самим номером")
-    add("protocol", "CS-1a", "У DevTools сповільнити мережу так, щоб відповідь на spin прийшла пізніше за тайм-аут", "Гра повідомляє про затримку; ставка не списується двічі", "Medium")
-    add("protocol", "CS-3", "Залишити сесію, доки вона не закінчиться, потім натиснути Spin", "Зрозуміле повідомлення; ставка не списана", "Medium")
-    add("protocol", "CS-4", "Отримати відповідь сервера з помилкою на spin", "Баланс не змінився; гра не зависла", "Medium")
-    add("rules", "RULE-1", "Порівняти числа, які гра вставляє в правила, з конфігом initial_state", "Кожне число стоїть на своєму місці та збігається з конфігом")
-    add("rules", "RULE-2", "Порівняти числа, вписані в тексти правил вручну, з поведінкою гри", "Кожне таке число відповідає тому, що робить гра", "Medium")
-    add("devtools", "REL-10.5", "DevTools → Application: Local Storage, Cookies; вкладка Console під час гри", "У сховищі нема секретів відкритим текстом, у консолі нема помилок", "Medium")
-    add("fairness", "REL-9.1", "Записати serverSeedHash до ставки, після розкриття порахувати SHA-256 серверного сіду", "Хеш розкритого сіду дорівнює показаному до ставки", "Medium")
+    add("protocol", "CS-1", "Сервер відповідає на кожну подію раунду",
+        [("Зробити спін", "Раунд закінчився"),
+         ("Порівняти у фреймах кожен запит spin та round_finished з відповіддю", "Кожна подія раунду має відповідь (ACK) з тим самим номером")])
+    add("protocol", "CS-1a", "Гра повідомляє про пізню відповідь на спін",
+        [("Сповільнити мережу в DevTools так, щоб відповідь прийшла пізніше за тайм-аут", "Мережа сповільнена"),
+         ("Натиснути Spin", "Гра повідомляє про затримку; ставка не списується двічі")])
+    add("protocol", "CS-3", "Гра не списує ставку після кінця сесії",
+        [("Залишити сесію, доки вона не закінчиться", "Сесія закінчилась"),
+         ("Натиснути Spin", "Зрозуміле повідомлення; ставка не списана")], "Medium")
+    add("protocol", "CS-4", "Помилка сервера на спін не забирає гроші",
+        [("Натиснути Spin при відповіді сервера з помилкою", "Баланс не змінився; гра не зависла")], "Medium")
+    add("rules", "RULE-1", "Числа, які гра вставляє в правила, збігаються з конфігом",
+        [("Відкрити правила", "Правила з числами на екрані"),
+         ("Порівняти кожне вставлене число з конфігом initial_state", "Кожне число стоїть на своєму місці та збігається з конфігом")])
+    add("rules", "RULE-2", "Числа, вписані в правила вручну, відповідають поведінці гри",
+        [("Виписати числа з текстів правил, вписані вручну", "Список чисел готовий"),
+         ("Порівняти кожне з поведінкою гри", "Кожне таке число відповідає тому, що робить гра")], "Medium")
+    add("devtools", "REL-10.5", "Гра не показує секретів у браузері",
+        [("Відкрити DevTools → Application → Local Storage", "У сховищі нема секретів відкритим текстом"),
+         ("Відкрити Cookies", "У cookies нема секретів відкритим текстом"),
+         ("Відкрити Console під час гри", "У консолі нема помилок")], "Medium")
+    add("fairness", "REL-9.1", "Гравець може перевірити чесність раунду за хешем",
+        [("Записати serverSeedHash до ставки", "Хеш записаний"),
+         ("Дочекатися розкриття серверного сіду", "Сід показаний"),
+         ("Порахувати SHA-256 розкритого сіду", "Хеш розкритого сіду дорівнює показаному до ставки")])
     return rows
 
 
@@ -275,17 +373,23 @@ def _rule_cases(slot: str, lang: dict, config: GameConfig, add: Callable[..., No
         "dc_cost": _n(antes[0]) if antes else "?", "dc_price": _n(antes[0] * bet) if antes else "?",
     }
     cases, words = RULE_SETS.get(slot, ((), ()))
-    for feature, keys, steps, expected, priority, *tag in cases:
+    for feature, keys, title, steps, priority, *tag in cases:
         if not all(key in lang for key in keys.split("+")):
             continue
-        unknown = sorted({name for name in re.findall(r"\{(\w+)\}", steps + expected) if values.get(name) == "?"})
+        texts = title + " ".join(action + " " + result for action, result in steps)
+        unknown = sorted({name for name in re.findall(r"\{(\w+)\}", texts) if values.get(name) == "?"})
         if unknown:
             print(f"skipped {keys}: the config gives no {', '.join(unknown)}", file=sys.stderr)
             continue
-        steps, expected = steps.format(**values), expected.format(**values)
-        for old, new in words:
-            steps, expected = steps.replace(old, new), expected.replace(old, new)
-        add(feature, f"lang_en.json {keys.replace('+', ', ')}", steps, expected, priority, tag=tag[0] if tag else "")
+
+        def own(text: str) -> str:
+            text = text.format(**values)
+            for old, new in words:
+                text = text.replace(old, new)
+            return text
+
+        add(feature, f"lang_en.json {keys.replace('+', ', ')}", own(title), [(own(action), own(result)) for action, result in steps], priority,
+            tag=tag[0] if tag else "")
 
 
 def write_cases(rows: list[dict], out: Path) -> Path:

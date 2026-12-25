@@ -1,0 +1,37 @@
+- button "Bonus Buy"
+- button "Bonus Chance x2 — USD0.75": SPIN 0.75
+- button "Back to home": Lobby
+- button "Turbo"
+- button "Decrease bet"
+- button "Spin"
+- button "Increase bet"
+- button "Autoplay"
+- text: Balance 24,999.8 USD Win 0.30 USD
+- button "Bet 0.5 USD"
+- button "Sound off" [pressed]
+- button "Voice host"
+- button "Menu"
+- dialog "Bet":
+  - heading "Bet" [level=2]
+  - listbox "Bet":
+    - option "0.1"
+    - option "0.2"
+    - option "0.3"
+    - option "0.5" [selected]
+    - option "1"
+    - option "1.5"
+    - option "2"
+    - option "3"
+    - option "4"
+    - option "5"
+    - option "6"
+    - option "7"
+    - option "8"
+    - option "9"
+    - option "MAX BET 10"
+  - button "Decrease bet"
+  - status: 0.5 USD
+  - button "Increase bet"
+  - button "Close"
+- button "select to enable accessibility for this content"
+- button "select to enable accessibility for this content"

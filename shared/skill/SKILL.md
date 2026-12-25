@@ -174,3 +174,23 @@ py -3.14 -I -X utf8 TOOLS/qa_tools/checklist12.py                           # re
 py -3.14 -I -X utf8 TOOLS/qa_tools/two_readings.py                          # 05_TESTING/bug02_two_readings.md
 ```
 Charles traps: headless starts with recording stopped; "433" typed for 443 is fixed only in the copy; the Windows proxy is not touched; a session/HAR holds tokens until redacted. `capture.mjs --proxy` is for computer browsers, not the phone.
+
+## Cases run in the game (2026-12-25 night)
+```
+node TOOLS/ws_capture/ui_cases.mjs --page-url <slot> --out <dir> --slot <name> --pictures <abs 05_TESTING/test_cases/pictures> [--spam]
+node TOOLS/ws_capture/gamble.mjs   (same flags)                    # Milk: collect, idle 60 s, doubling; judged by server answers
+py -3.14 -I -X utf8 TOOLS/test_cases/session_cases.py <dir>        # cut during a spin + second window, all slots
+py -3.14 -I -X utf8 TOOLS/test_cases/ui_verdicts.py <dir>          # writes the verdicts into screen_verdicts.csv
+node TOOLS/ws_capture/tap_video.mjs --page-url <slot> --out <dir> --bug 20|16
+```
+Traps: the screen shows a gamble win before the server credits it; a key after round_finished starts a new round (not a double bet); Milk's store button sways (force click) and ignores a click right after its start window; start-button words differ per language and per slot; menu rows are told by icon.
+
+## Cases that need several actions
+```
+node TOOLS/ws_capture/ui_flows.mjs --page-url <slot page> --out <dir> --slot <slot_name> --pictures <dir>
+py -3.14 -I -X utf8 TOOLS/test_cases/ui_verdicts.py <folder of runs>     # merges every ui_cases.json
+```
+Turbo, resize mid-spin, autoplay (Gamble, store), history and replay, F5 and sound. One F5 only: each load is hundreds of
+requests and a run stops at 1000. round_finished carries no balance: a win shows in the next spin. Spin under a start
+window reads as enabled: check it is on top. A case from the rules has the key `autoplay|lang_en.json PT_...`.
+Cases are written with a title, one action per step and an observed result per step (test_case_form.py holds that).

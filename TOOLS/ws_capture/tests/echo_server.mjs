@@ -7,7 +7,7 @@ import { Server } from 'socket.io';
 const PAGE = `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>
 <section role="region" aria-label="Cookie consent" id="cookies" hidden><button id="ck-accept" type="button">Accept</button><button id="ck-reject" type="button">Reject</button></section>
 <div role="dialog" aria-label="Age check" id="age" hidden><button id="age-ok" type="button">I am 18+</button></div>
-<div role="dialog" aria-label="Launch settings" id="lang" hidden><h2>Choose game language</h2><button id="lang-uk" type="button">uk Ukrainian uk</button><button id="lang-en" type="button">en English</button><button id="lang-es" type="button">es Español</button><button id="lang-he" type="button">he עברית</button><button id="lang-hy" type="button">hy Հայերեն</button><button id="lang-apply" type="button" disabled>Apply</button></div>
+<div role="dialog" aria-label="Launch settings" id="lang" hidden><h2>Choose game language</h2><button id="lang-uk" type="button">uk Ukrainian uk</button><button id="lang-en" type="button">en English</button><button id="lang-es" type="button">es Español</button><button id="lang-he" type="button">he עברית</button><button id="lang-hy" type="button">hy Հայերեն</button><button id="lang-ka" type="button">ka ქართული</button><button id="lang-apply" type="button" disabled>Apply</button></div>
 <div role="dialog" aria-label="Play with sound?" id="sound" hidden><button id="snd-no" type="button">No</button><button id="snd-yes" type="button">Yes</button></div>
 <div role="dialog" aria-label="Play" id="splash" hidden><button id="play" type="button" disabled>Loading 0%</button></div>
 <button id="spin" type="button">Spin</button>
@@ -110,7 +110,12 @@ if (q.get('gate')) { // cookies -> 18+ -> language -> sound -> Play, as in the r
     chip.hidden = true;
     const row = document.createElement('button');
     row.textContent = 'en English en';
-    row.onclick = () => { chip.hidden = false; row.remove(); };
+    // Live (GLIFO, 2026-12-25): the full list said "Loading game settings…" for seconds before it had any language.
+    const loading = document.createElement('p');
+    loading.textContent = 'Loading game settings…';
+    const slow = Number(q.get('slowList')) || 0;
+    const filled = () => { loading.remove(); chip.hidden = false; };
+    row.onclick = () => { row.remove(); if (!slow) { filled(); return; } document.getElementById('lang').appendChild(loading); setTimeout(filled, slow); };
     document.getElementById('lang').appendChild(row);
   };
   // Live: the window stood with English chosen and Apply enabled before the other language chips were there.
