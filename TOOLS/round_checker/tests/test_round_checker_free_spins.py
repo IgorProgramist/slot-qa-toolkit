@@ -39,6 +39,15 @@ def _rj6(config, spin) -> dict:
     return {f.id: f for f in check_round(spin, None, config, None) if f.id.startswith("RJ-6")}
 
 
+def test_a_board_that_does_not_fit_the_grid_is_not_counted_as_clean_by_RJ_11(capture):
+    config, spin, data = _bonus(capture)
+    data["round"]["state"][0]["board"] = data["round"]["state"][0]["board"][:1]
+
+    found = {f.id: f for f in check_round(spin, None, config, None)}
+
+    assert found["RJ-11"].verdict is Verdict.NOT_OBSERVED
+
+
 def test_the_real_bonus_passes_the_three_free_spin_rules(capture):
     config, spin, data = _bonus(capture)
 

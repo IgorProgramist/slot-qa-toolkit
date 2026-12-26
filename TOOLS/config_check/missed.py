@@ -173,6 +173,15 @@ def unjudged_boards(spins: list, config: GameConfig) -> list[tuple[int, int]]:
     return [(spin.ack.seq, index) for spin, index, board, _ in _boards(spins) if not _readable(board, config)]
 
 
+def unknown_wins(spins: list, config: GameConfig) -> list[tuple[int, int, str]]:
+    """(answer seq, step, symbol) of server wins whose symbol has no paytable row: nothing can judge them."""
+    if not _judgeable(config) or not config.paytable:
+        return []
+    return [(spin.ack.seq, index, win["symbol"]) for spin, index, _, after in _boards(spins)
+            for step in after if step.get("type") == "winInfo"
+            for win in step.get("wins", []) if win["symbol"] not in config.paytable]
+
+
 def compare_wins(spins: list, config: GameConfig) -> list[Difference]:
     if not _judgeable(config):
         return []
@@ -234,6 +243,9 @@ def main(argv: list[str]) -> int:
         for seq, step in unjudged_boards(spins, config):
             unchecked += 1
             print(f"{folder}: seq {seq} step {step}: the board does not fit the grid, not judged")
+        for seq, step, symbol in unknown_wins(spins, config):
+            unchecked += 1
+            print(f"{folder}: seq {seq} step {step}: a win of {symbol}, which the paytable does not have, not judged")
         for d in found:
             print(f"{folder}: {d.kind} {d.symbol}x{d.length} seq {d.seq} step {d.step}")
     print(f"recordings={len(argv)} boards={reveals} differences={total}")

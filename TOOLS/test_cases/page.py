@@ -151,7 +151,9 @@ def checklist_verdicts(path: Path = REPORTS / "release_checklist_uk.md") -> dict
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
         if cells[0] == "ID":
             header = cells
-        elif ITEM.fullmatch(cells[0]) and len(cells) == len(header):
+        elif ITEM.fullmatch(cells[0]):
+            if len(cells) != len(header):
+                raise ValueError(f"{cells[0]}: the row has {len(cells)} cells, the header {len(header)}")
             for name, column in CHECKLIST_COLUMNS.items():
                 found[name][cells[0]] = cells[header.index(column)]
     return found
@@ -302,12 +304,25 @@ def _extra_panel(rows: list[dict]) -> str:
             f'{body}</table></div>')
 
 
+def _counting_note(items: list[dict]) -> str:
+    """The documents count every payout combination as a case; the page folds them, so it says both numbers."""
+    deep = [item for item in items if item["slot"] in CHECKLIST_COLUMNS and item["cases"]]
+    full = sum(len(item["cases"]) for item in deep)
+    shown = sum(len(fold(item["slot"], item["cases"])) for item in deep)
+    if full == shown:
+        return ""
+    names = ", ".join(escape(item["title"]) for item in deep)
+    return (f"<p>У слотах глибокої перевірки ({names}) кейсів {full}, якщо рахувати кожну комбінацію виплат окремо. "
+            f"На цій сторінці комбінації кожного слота зібрані в один кейс, тому тут їх {shown}.</p>")
+
+
 def render(items: list[dict], extra: list[dict] = (), bugs: list[dict] = ()) -> str:
+    note = _counting_note(items)
     items = [item | {"cases": fold(item["slot"], item["cases"])} for item in items]
     counts = {item["slot"]: Counter(result.status for _, result in item["cases"]) for item in items}
     tabs = '<button class="tab on" data-tab="how">Як ми тестуємо</button>' + "".join(
         f'<button class="tab" data-tab="{escape(item["slot"])}">{escape(item["title"])}</button>' for item in items)
-    panels = f'<section class="on" id="how">{HOW}{gate.render(items, bugs) if bugs else ""}</section>' + "".join(
+    panels = f'<section class="on" id="how">{HOW}{note}{gate.render(items, bugs) if bugs else ""}</section>' + "".join(
         f'<section id="{escape(item["slot"])}">{_slot_panel(item, counts[item["slot"]])}</section>' for item in items)
     if extra:
         tabs += '<button class="tab" data-tab="extra">Поза чеклістом</button>'

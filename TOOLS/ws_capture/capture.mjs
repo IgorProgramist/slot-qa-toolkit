@@ -891,6 +891,7 @@ export async function capture({
       for (let attempt = 1; attempt <= 3 && !acknowledged && !kicked && !stopError; attempt += 1) {
         await withBeat('a clear screen', waitForClearScreen(i === 0 && attempt === 1 ? spinWaitMs : 5000));
         if (paceMs > 0) await sleep(paceMs);
+        if (stopError || kicked) break; // a 429 or a second window came while waiting: no click
         if (spinRequests() > sentBefore) break;
         budget();
         spinAttempts += 1;

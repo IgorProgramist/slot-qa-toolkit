@@ -29,7 +29,7 @@ QA-інструменти для слотів з тестами: запис ра
     python -I TOOLS/run_live.py slot_milk --spins 3
 
 Він відкриває демо на atata.games, робить 3 спіни на віртуальні гроші та пише `report.html` у папку
-`06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/`. Без вікна (сервер, Linux) додайте `--viewport 1920x1080`.
+`06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/<дата>_live/`. Без вікна (сервер, Linux) додайте `--viewport 1920x1080`.
 
 Окремих файлів знімків та відео в пакеті нема (знімки багів вбудовані у звіти), відео багів на картках Trello.
 Локальні шляхи в текстах замінені на `<repo>` та `<home>`.

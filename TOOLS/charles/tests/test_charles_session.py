@@ -59,6 +59,22 @@ def test_charles_is_stopped_also_when_the_game_fails_and_the_failure_stays(tmp_p
     assert asked[-1] == "stop"
 
 
+def test_a_request_the_network_cut_counts_as_failed() -> None:
+    cut = {"request": {"url": "https://cdn.example/b.avif"}, "response": {"status": 0, "content": {"size": 0}}, "time": 5}
+
+    assert charles_session.summarize({"log": {"entries": [cut]}}, "3G")["failed"] == ["0 https://cdn.example/b.avif"]
+
+
+def test_a_game_run_that_times_out_still_leaves_the_record(tmp_path) -> None:
+    def play(argv: list[str]) -> int:
+        raise charles_session.subprocess.TimeoutExpired(argv, 900)
+
+    out = tmp_path / "out"
+    code = charles_session.run("https://game.example/play", out, **{**fake(tmp_path, []), "play": play})
+
+    assert code != 0 and (out / "charles.har").is_file() and (out / "charles_summary.json").is_file()
+
+
 def test_charles_is_ready_only_when_its_menu_is_there() -> None:
     # Seen live: the control page answers before the settings are read, and then says it is disabled.
     pages = iter(["<p>The Web Interface is disabled.</p>", '<a href="throttling/">Throttling</a>'])

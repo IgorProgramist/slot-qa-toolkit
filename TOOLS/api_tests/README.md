@@ -10,7 +10,7 @@ py -3.14 -I TOOLS/api_tests/make_collection.py
 newman run 06_DEPLOYMENT/TECHNICAL_ASSIMENT/reports/atata_static.postman_collection.json --delay-request 2000 -r cli,junit --reporter-junit-export 05_TESTING/api_tests_<day>/newman.xml
 ```
 
-The collection is a sent file (seventh in `06_DEPLOYMENT/SEND.md`). It is generated: change `make_collection.py`, never
+The collection is generated: change `make_collection.py`, never
 the JSON. In Postman: Import, choose the file, run the collection. Running it inside the Postman app has not been tried.
 
 ## Variables

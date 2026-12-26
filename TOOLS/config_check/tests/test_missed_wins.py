@@ -5,7 +5,7 @@ from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
 
-from config_check.missed import checked_boards, compare_wins, main
+from config_check.missed import checked_boards, compare_wins, main, unknown_wins
 from round_checker.tests.mutants import real_round
 
 
@@ -107,6 +107,13 @@ def test_a_folder_that_was_not_checked_keeps_the_run_from_being_clean(tmp_path) 
 
     assert main([str(tmp_path / "good")]) == 0
     assert main([str(tmp_path / "good"), str(tmp_path / "empty")]) == 2
+
+
+def test_a_win_of_a_symbol_the_paytable_does_not_have_is_named_not_dropped() -> None:
+    spins = [_spin(_board(["A"], ["A"], ["A"]), [{"symbol": "ZZ", "kind": 3, "positions": []}])]
+
+    assert unknown_wins(spins, _config()) == [(7, 0, "ZZ")]
+    assert unknown_wins([_spin(_board(["A"], ["A"], ["A"]), [_line_win("A", 0, 0, 0)])], _config()) == []
 
 
 def test_a_board_without_geometry_is_skipped() -> None:

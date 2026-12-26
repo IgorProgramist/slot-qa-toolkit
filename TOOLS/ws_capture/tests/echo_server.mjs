@@ -141,6 +141,7 @@ if (!q.get('nosocket') && !window.quiet) {
         facts.renderer = gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
       }
       socket.emit('initial_state', facts, () => {});
+      if (q.get('limitedInPause')) setTimeout(() => fetch('/limited'), Number(q.get('limitedInPause'))); // a 429 while the tool waits
       if (q.get('resend') && window.lastSpin) socket.emit('spin', window.lastSpin, () => {});
       if (window.pending && q.get('restoreMs')) { // restoreMs=<ms>: after a reconnect the game plays the lost round out and finishes it
         const ulid = window.pending;

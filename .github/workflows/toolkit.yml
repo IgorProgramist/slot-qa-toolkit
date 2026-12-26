@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-      - name: The tests cannot reach the live games even by mistake
+      - name: The two live game hosts are blocked for the tests
         run: echo "0.0.0.0 atata.games api.spingogames.com" | sudo tee -a /etc/hosts # guard-allow
       - run: pip install pytest==9.1.1 hypothesis==6.177.1 jsonschema==4.26.0 pypdf==7.4.2 pillow==13.0.0 rapidocr==3.10.1 onnxruntime==1.30.0
       - run: npm install --no-save --ignore-scripts playwright@1.66.1 @playwright/test@1.66.1 socket.io@4.8.4
@@ -38,7 +38,7 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit msedge
       - name: Python, Node and browser tests
         shell: bash # with pipefail: a red suite stays red although the output also goes to a file
-        run: xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' python TOOLS/run_tests.py 2>&1 | tee /tmp/run_tests.log # one test opens a visible window
+        run: xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' python TOOLS/run_tests.py 2>&1 | tee /tmp/run_tests.log # for headed runs; the headed test itself is skipped on CI
       - name: The totals on the run page
         if: always()
         shell: bash

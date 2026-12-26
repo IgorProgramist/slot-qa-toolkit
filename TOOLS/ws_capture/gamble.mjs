@@ -63,6 +63,27 @@ export function stepsOf(answers) {
   return doubled && lost ? { status: 'pass', fact } : null;
 }
 
+/** One Spin, then wait. A Spin that got no answer is never followed by another: that could be a second bet. */
+export async function spinOnce(click, answers, wait) {
+  const before = answers();
+  await click();
+  await wait();
+  if (answers() <= before) throw new Error('the last Spin got no answer: not pressing again');
+}
+
+/** A row for every case: one that saw nothing is written as not run with the reason, never left out. */
+export function rowsOf(answers, played, relative) {
+  const row = (key, verdict, name) => (verdict
+    ? { case_key: key, ...verdict, picture: relative(name) }
+    : { case_key: key, status: 'not_run', fact: 'у записі не видно потрібних відповідей сервера', picture: relative(name) });
+  const auto = creditOf(answers, played.idle);
+  return [
+    row(KEYS.collect, creditOf(answers, played.collect), 'collect'),
+    row(KEYS.idle, auto && { status: auto.status === 'pass' && played.closed ? 'pass' : 'fail', fact: `68 с без натискань, вікно ${played.closed ? 'закрилось само' : 'лишилось'}; ${auto.fact}` }, 'idle'),
+    row(KEYS.steps, stepsOf(answers), 'steps'),
+  ];
+}
+
 async function play(page, frame, frames, shoot, log) {
   const spinButton = frame.getByRole('button', { name: 'Spin', exact: true }).first();
   const gamble = frame.getByRole('button', { name: 'Gamble', exact: true }).first();
@@ -71,8 +92,7 @@ async function play(page, frame, frames, shoot, log) {
   /** Spin until a win offers the gamble, open its panel: the id the server gave that win. */
   const open = async () => {
     for (let spins = 0; spins < 60; spins += 1) {
-      await spinButton.click();
-      await sleep(8000);
+      await spinOnce(() => spinButton.click(), () => read().filter((a) => a.event === 'spin').length, () => sleep(8000));
       if (await gamble.isEnabled()) break;
     }
     if (!(await gamble.isEnabled())) throw new Error('no win in 60 spins offered the gamble');
@@ -145,15 +165,10 @@ export async function main(argv, { captureRun = capture } = {}) {
     return error.exitCode ?? 1;
   }
   const answers = answersOf(readFileSync(frames, 'utf8'));
-  const rows = [];
-  const add = (key, verdict, name) => { if (verdict) rows.push({ case_key: key, ...verdict, picture: relative(name) }); };
-  add(KEYS.collect, creditOf(answers, played.collect), 'collect');
-  const auto = creditOf(answers, played.idle);
-  add(KEYS.idle, auto && { status: auto.status === 'pass' && played.closed ? 'pass' : 'fail', fact: `68 с без натискань, вікно ${played.closed ? 'закрилось само' : 'лишилось'}; ${auto.fact}` }, 'idle');
-  add(KEYS.steps, stepsOf(answers), 'steps');
+  const rows = rowsOf(answers, played, relative);
   writeFileSync(path.join(out, 'ui_cases.json'), JSON.stringify({ slot, played, rows }, null, 2));
   console.log(`${slot}: ${rows.map((r) => `${r.case_key.split('|')[1].slice(-12)}=${r.status}`).join(' ')}`);
-  return rows.length ? 0 : 1;
+  return rows.some((r) => r.status === 'not_run') ? 1 : 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

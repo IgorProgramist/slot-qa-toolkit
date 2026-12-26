@@ -1,6 +1,6 @@
 ---
 name: ihor-qa-atata
-description: Runbook for the ATATA QA toolkit (code): how to run the live capture on atata.games demo slots, every flag, the real button names, error codes, safety rules and the traps already hit. Use when running or editing TOOLS/ws_capture, run_live, run_slice, testing a slot live. Also for a new slot, the bug x slot dashboard, the screen verdict page, proofreading language files, watching game changes and Trello card texts (TOOLS/qa_tools).
+description: "Runbook for the ATATA QA toolkit (code): how to run the live capture on atata.games demo slots, every flag, the real button names, error codes, safety rules and the traps already hit. Use when running or editing TOOLS/ws_capture, run_live, run_slice, testing a slot live. Also for a new slot, the bug x slot dashboard, the screen verdict page, proofreading language files, watching game changes and Trello card texts (TOOLS/qa_tools)."
 ---
 
 > **Що це.** Інструкція для Claude Code, з якою я працював над цим тестовим: команди інструментів, правила безпеки демо та пастки, на які вже натрапляли. Англійською, бо її читає модель.
@@ -14,7 +14,7 @@ Worklog: `code\` (call it BASE; every command runs from BASE).
 
 ## Commands
 ```
-py -3.14 -I TOOLS/run_live.py <slot> --spins 3          # pause, live capture, report.html, secret check (0 clean, 1 capture failed, 2 bad argument, 3 secret: DO NOT COMMIT, 4 report failed or nothing checked or nothing bought, 5 HTTP stop or budget)
+py -3.14 -I TOOLS/run_live.py <slot> --spins 3          # pause, live capture, report.html, secret check (0 clean, 1 capture failed, 2 bad argument, 3 secret: DO NOT COMMIT, 4 report failed, or a spin was refused and no spin got a round, or an --exact-press run bought nothing, 5 HTTP stop or budget)
 py -3.14 -I TOOLS/slot_inventory/inventory.py --day <date>   # without --day: 12 new live runs
 py -3.14 -I TOOLS/common/evidence_scan.py <folder>      # before committing new evidence
 py -3.14 -I TOOLS/testcase_gen/generate.py <frames> <slot> <out.csv> [lang_en.json]
@@ -25,7 +25,7 @@ Run long commands in the background and wait for the notification; never poll. C
 Exit codes of capture.mjs: 2 bad argument, no URL, no out folder or no phone; 3 gate timeout; 4 kicked (another client holds the demo); 5 HTTP stop or budget; 6 no initial_state; 7 any press, spin, stall or round failure (the code name is in the message); 8 language not on the window; 9 no reconnect after a cut; 10 the tester's network dropped, not the game; 12 two clicks sent two bets; 13 two clicks sent no bet. A failed gate or spin writes `diagnostics.txt` and `diagnostics.png`.
 
 ## Queue, proofreading, window sizes
-- Many live runs: `py -3.14 -X utf8 shared/night_queue.py <jobs.jsonl> <ledger.jsonl> --logs <dir> --follow --halt-on "HTTP (429|403) |capture failed \(exit 5\)|DO NOT COMMIT|ERR_INTERNET_DISCONNECTED" --stop-file <file>` (job: id, argv, stall_s, timeout_s, pause_s, once). Run it in the background and a Monitor on its output. `--follow` picks up jobs appended while the queue still runs; a drained queue has exited. Exit 1 also when jobs are left (a stop file or a halt): delete an old stop file first.
+- Many live runs: `py -3.14 -X utf8 ../shared/night_queue.py <jobs.jsonl> <ledger.jsonl> --logs <dir> --follow --halt-on "HTTP (429|403) |capture failed \(exit 5\)|DO NOT COMMIT|ERR_INTERNET_DISCONNECTED" --stop-file <file>` (job: id, argv, stall_s, timeout_s, pause_s, once). Run it in the background and a Monitor on its output. `--follow` picks up jobs appended while the queue still runs; a drained queue has exited. Exit 1 also when jobs are left (a stop file or a halt): delete an old stop file first.
 - A queued run shows no window: `run_live.py <slot> --viewport 1920x1080 --label rules` (also `--device`); without them a full-screen window opens.
 - Translations of every slot: `py -3.14 -I TOOLS/locale_check/all_slots.py` (addresses come from the `translations.txt` each capture leaves) then read `05_TESTING/locale/all_slots.csv`; "fewer sentences" and "no negation" caught BUG-04.
 - Window sizes: `node TOOLS/ws_capture/window_matrix.mjs --page-url <slot page> --out <dir>` (one load, 12 sizes, stops before the sound window is answered).
@@ -46,7 +46,7 @@ Exit codes of capture.mjs: 2 bad argument, no URL, no out folder or no phone; 3 
 - `--press` runs make no other bet (spins default 0, refused with --spins).
 - Every run takes a new `--out`: a folder that already holds a capture is refused.
 - In report_content.json give captures as `evidence/<slot>/*/frames.jsonl` (no run can be left out); a bug with `slot` gets {bonuses} {bonus_bad} {wins} {wins_bad} {overpaid}; `boards: [{capture, seq, step}]` draws a wrong win.
-- `run_tests.py` ends with `totals:`; copy that line into the STATE ledger. Do not read the PDF in the same turn as the build.
+- `run_tests.py` ends with `totals:`. Do not read the PDF in the same turn as the build.
 - evidence_scan lists the images it did not read: look at them (a contact sheet with PIL) before the commit.
 - Glifo: STORE is a canvas button, `--press "@109,553|7.5 USD"` with `--viewport 1920x1080`.
 
@@ -128,8 +128,8 @@ A second spin request after a reconnect is SECOND_BET (7); a purchase with two s
 spin and stall failure (the code name is in the message). Load Monitor with ToolSearch before using it.
 Joker Coin free spins wait for a Spin press: its plan has `manualSpins` (run_live.py `--manual-spins`). The game has TWO buttons named Spin then; capture.mjs tries each.
 --device with --headed is not refused by the tool: do not combine them. Browsers: chromium by default; firefox, msedge
-and webkit ran (WebKit on Windows has no Web Audio), D-032 is older.
-F03 tools (numbers of 02_REQUIREMENTS/specs/F03_qa_tools.md): built.py`), installed with the owner's yes. WebKit on Windows: 0 of 12 slots started (no AudioContext), so it is out of the live plan. The one bug record
+and webkit are accepted too, but WebKit on Windows starts no slot (no Web Audio).
+F03 tools: built; tool 10 (OCR) is built: RapidOCR (`common/ocr.py`), installed with the owner's yes. WebKit on Windows: 0 of 12 slots started (no AudioContext), so it is out of the live plan. The one bug record
 is reports/report_content.json: report, short report, card texts and the generated blocks of the pipeline page come from
 it; the rest of the pipeline page is typed by hand.
 
@@ -163,7 +163,7 @@ A new phone tool must call `closeTestTabs(device, context, {pageUrl})` before `c
 A queue that kills a hung run skips that step: the next phone run closes what it left; after the last phone job of a
 queue run the sweep by hand. `phone tabs left open` in a log means the phone is not clean.
 Sweep by hand (phone unlocked, Chrome open): `node TOOLS/ws_capture/lib/phone_tabs.mjs`. Keep the screen on while the cable is in: `adb shell svc power stayon usb`;
-do not switch it off after runs unless he asks.
+do not switch it off after runs unless the owner asks.
 
 ## Tools (Charles, interruptions, history, checklist)
 ```

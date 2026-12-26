@@ -301,6 +301,12 @@ test('an HTTP 429 that arrives after initial_state also stops the run with an er
   ).rejects.toMatchObject({ code: 'HTTP_STOP', exitCode: 5 });
 });
 
+test('an HTTP 429 during the pause before Spin means Spin is not pressed', async ({}, testInfo) => {
+  const outDir = testInfo.outputPath('run');
+  await expect(capture({ url: BASE + '?limitedInPause=1500', outDir, spins: 1, paceMs: 4000 })).rejects.toMatchObject({ code: 'HTTP_STOP' });
+  expect(readFrames(testInfo.outputPath('run', 'frames.jsonl')).filter((f) => f.dir === 'out' && f.payload.includes('["spin"'))).toEqual([]);
+});
+
 test('stops when the request budget of one run is used up', async ({}, testInfo) => {
   await expect(capture({ url: BASE, outDir: testInfo.outputPath('run'), spins: 5, maxRequestsPerRun: 6, ...FAST })).rejects.toMatchObject({
     code: 'BUDGET',

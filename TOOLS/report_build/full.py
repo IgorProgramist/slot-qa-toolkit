@@ -181,6 +181,11 @@ def _newest(captures: list[Path]) -> Path:
     return max(captures, key=lambda path: read_frames(path)[0].ts or "")
 
 
+def expected_header(stats: dict) -> str:
+    """Where a bonus was overpaid the column holds one reading of the rule, and says which."""
+    return "За правилом (прочитання А)" if stats.get("bonus_bad") else "За правилами"
+
+
 def _bonus_stats(captures: list[Path]) -> dict[str, object]:
     """Over the spins that hold a free-spin bonus: how many of them, and of their wins, paid above the rules."""
     bonuses = bonus_bad = wins = wins_bad = under = unjudged = 0
@@ -330,7 +335,7 @@ def _slot(slot: dict, base: Path) -> tuple[str, dict[str, object]]:
         parts.append(f"<p>Бонусів записано: {stats['bonuses']}, з вищою виплатою: {stats['bonus_bad']}. Виграшів у бонусах: "
                      f"{stats['wins']}, з них вище за правила: {stats['wins_bad']}. Різниця разом: {stats['overpaid']} USD.</p>")
     if wrong:
-        parts.append("<p>Розбіжності:</p>" + _table(["Запис", "Перевірка", "За правилами", "Заплачено", "Як рахували"], wrong))
+        parts.append("<p>Розбіжності:</p>" + _table(["Запис", "Перевірка", expected_header(stats), "Заплачено", "Як рахували"], wrong))
     if slot.get("rules"):
         parts.append(_rules(slot["rules"], base, data))
     if slot.get("cases"):

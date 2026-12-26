@@ -135,16 +135,18 @@ def watched(job, logs, halt_on):
     reader = threading.Thread(target=read, daemon=True)
     reader.start()
     deadline, code = time.monotonic() + job.get("timeout_s", 3600), None
-    while code is None:
-        code = proc.poll()
-        if code is None and job.get("stall_s") and time.monotonic() - last[0] > job["stall_s"]:
-            code = "stall"
-        if code is None and time.monotonic() > deadline:
-            code = "timeout"
-        if code is None:
-            time.sleep(0.2)
-    # After every attempt, not only a stall: a crashed run can leave a browser behind, and it holds the pipe open.
-    kill_tree(proc)
+    try:
+        while code is None:
+            code = proc.poll()
+            if code is None and job.get("stall_s") and time.monotonic() - last[0] > job["stall_s"]:
+                code = "stall"
+            if code is None and time.monotonic() > deadline:
+                code = "timeout"
+            if code is None:
+                time.sleep(0.2)
+    finally:
+        # After every attempt, not only a stall, and on Ctrl+C: a browser left behind holds the pipe open.
+        kill_tree(proc)
     proc.wait()
     reader.join(timeout=10)
     if log:
@@ -186,6 +188,8 @@ def run_jobs(jobs, ledger, stop_file, reload=None, logs=None, halt_on=None, retr
             return
         if job.get("pause_s"):
             pause(job["pause_s"])
+            if stop_file and os.path.exists(stop_file):  # asked while the queue was waiting
+                return
         if job.get("once"):
             append_row(ledger, {"id": job["id"], "status": "started", "at": utc_now()})
         began = time.time()

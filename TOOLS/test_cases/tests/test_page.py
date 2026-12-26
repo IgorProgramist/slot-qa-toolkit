@@ -88,6 +88,27 @@ def test_recorded_text_is_escaped() -> None:
     assert "<script>alert" not in html and "<img src=x" not in html and "&lt;script&gt;" in html
 
 
+def test_a_checklist_row_of_the_wrong_width_stops_the_build(tmp_path) -> None:
+    table = tmp_path / "checklist.md"
+    table.write_text("| ID | Milk |\n|---|---|\n| REL-1.1 | pass | a stray cell |\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="REL-1.1"):
+        page.checklist_verdicts(table)
+
+
+def test_the_page_says_why_it_shows_fewer_cases_than_the_slots_hold() -> None:
+    cases = [(_case("paytable", "REL-1.1", key=f"k{n}") | {"expected_exact": "x"}, kit.Result("not_run", "x")) for n in range(3)]
+    cases.append((_case("sound", "REL-6.2"), kit.Result("not_run", "x")))
+    item = {"slot": "slot_milk", "title": "Milk Runners", "build": "x", "shared": [], "note": "", "cases": cases,
+            "checks": [], "checklist": {}}
+
+    html = page.render([item])
+
+    assert "кейсів 4, якщо рахувати кожну комбінацію виплат окремо" in html
+    assert "в один кейс, тому тут їх 2." in html
+    assert "якщо рахувати кожну комбінацію" not in page.render([item | {"cases": cases[3:]}])
+
+
 def test_checks_are_named_in_ukrainian_and_counts_agree() -> None:
     cases = [(_case("sound", "REL-6.2", key=f"k{n}"), kit.Result("not_run", "x")) for n in range(62)]
     rows = [{"check": check.__name__, "status": "pass", "fact": "1 of 1"} for check in page.run_all.CHECKS]

@@ -91,7 +91,8 @@ def summarize(har: dict, preset: str | None) -> dict:
         "preset": preset,
         "requests": len(entries),
         "bytes": sum(max(e["response"].get("content", {}).get("size", 0), 0) for e in entries),
-        "failed": [f"{e['response']['status']} {e['request']['url']}" for e in entries if e["response"]["status"] >= 400],
+        "failed": [f"{e['response']['status']} {e['request']['url']}" for e in entries
+                   if e["response"]["status"] >= 400 or e["response"]["status"] == 0],  # 0: the network cut it
         # A WebSocket (101) lasts as long as the game is open: its time is not a slow answer.
         "slowest_ms": [[round(e.get("time", 0)), e["request"]["url"]]
                        for e in sorted(entries, key=lambda e: -e.get("time", 0)) if e["response"]["status"] != 101][:5],
@@ -116,8 +117,12 @@ def run(url: str, out: Path, *, preset: str | None = None, spins: int = 1, confi
             get(f"throttling/activate?preset={quote(preset)}")
         get("recording/start")  # without a window Charles starts with recording stopped
         get("session/clear")
-        code = play(["--page-url", url, "--out", str(out / "run"), "--proxy", PROXY, "--spins", str(spins),
-                     "--wait-for-gate", "--gate-timeout-s", "240"])
+        try:
+            code = play(["--page-url", url, "--out", str(out / "run"), "--proxy", PROXY, "--spins", str(spins),
+                         "--wait-for-gate", "--gate-timeout-s", "240"])
+        except subprocess.TimeoutExpired:
+            print("the game run did not finish in time; what Charles saw is kept", file=sys.stderr)
+            code = 7
         har = json.loads(get("session/export-har"))
         # Charles records the requests that control it too: they are not the game's.
         har["log"]["entries"] = [e for e in har["log"]["entries"] if "//control.charles/" not in e["request"]["url"]]

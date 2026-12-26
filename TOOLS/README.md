@@ -23,6 +23,7 @@ py -3.14 -I TOOLS/run_live.py slot_milk --spins 3  # one live run: pause, captur
 | Rules and translations | `rules_check/`, `quote_verify/`, `compare/`, `locale_check/` |
 | All 12 slots | `test_cases/` (run_all, case_checks, live_plan, screen_verdicts, matrix_verdicts, bug_slots, page), `testcase_gen/`, `log_triage/` |
 | HTTP | `api_tests/` (Postman collection, see its README) |
+| Slow network | `charles/` (throttling presets and a HAR without session values; tried with one spin at 3G and 4G) |
 | Reports | `report_build/` (full.py, short.py), `gdd_build/` |
 | Checks by hand (history, replay, autoplay, turbo, storage) | no tool; notes in `05_TESTING/*_2026-12-23.md` |
 | Safety | `common/redact.py`, `common/evidence_scan.py`, `common/pacing.py` |

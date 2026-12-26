@@ -67,6 +67,14 @@ def test_stop_file_halts_before_next_job(tmp_path):
     assert not (tmp_path / "ledger.jsonl").exists()
 
 
+def test_a_stop_asked_during_the_pause_keeps_the_job_from_starting(tmp_path, monkeypatch):
+    stop = tmp_path / "stop"
+    monkeypatch.setattr(q, "pause", lambda seconds: stop.write_text(""))
+    j, l = write_jobs(tmp_path, [{"id": "a", "argv": OK, "pause_s": 1}])
+    q.run(j, l, stop_file=str(stop))
+    assert not (tmp_path / "ledger.jsonl").exists()
+
+
 def test_bad_job_line_stops_before_running_anything(tmp_path):
     p = tmp_path / "jobs.jsonl"
     p.write_text('{"id": "a", "argv": []}\n', encoding="utf-8")

@@ -394,9 +394,12 @@ def _rj11(r: _Round) -> list[Finding]:
     state = ((r.ack or {}).get("round") or {}).get("state") or []
     if not (r.config.free_spins and r.config.grid_rows and state and state[0].get("type") == "reveal"):
         return []
+    board = state[0].get("board") or []
+    if len(board) != len(r.config.grid_rows):
+        return [_not_observed("RJ-11", r, "the board does not fit the grid")]
     scatters = sum(
         bool(cell.get("scatter"))
-        for reel, rows in zip(state[0].get("board") or [], r.config.grid_rows)
+        for reel, rows in zip(board, r.config.grid_rows)
         for cell in reel[(len(reel) - rows) // 2 :][:rows]  # the reel strip is padded above and below the window
     )
     needed = min(r.config.free_spins)

@@ -1,4 +1,4 @@
-"""A test that forgets its fake must not open the demo: one once did and bought two bonuses."""
+"""A test that forgets its fake must not open the demo or buy a bonus."""
 
 import subprocess
 import sys
