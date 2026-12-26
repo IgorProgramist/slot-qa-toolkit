@@ -19,7 +19,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit import BASE, slots  # noqa: E402
-from screen_verdicts import Verdict, load  # noqa: E402
+from screen_verdicts import FILE as SCREEN_FILE, Verdict, load  # noqa: E402
 
 REPORTS = Path("06_DEPLOYMENT") / "TECHNICAL_ASSIMENT" / "reports"
 ORDER = {"High": 0, "Medium": 1, "Low": 2}
@@ -62,6 +62,9 @@ def build(bugs: list[dict], verdicts: list[Verdict], names: list[str], base: Pat
 
 
 def main() -> int:
+    if not (BASE / SCREEN_FILE).is_file():  # without it every cell would be a bare cross
+        print(f"no {SCREEN_FILE.as_posix()}: the dashboard is not built", file=sys.stderr)
+        return 1
     content = json.loads((BASE / REPORTS / "report_content.json").read_text(encoding="utf-8"))
     out = BASE / REPORTS / "QA_DASHBOARD.html"
     fresh = out.with_name(out.name + ".new")

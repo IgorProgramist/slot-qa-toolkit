@@ -22,6 +22,13 @@ def _page(tmp_path: Path) -> str:
     return dashboard.build(BUGS, seen, ["slot_a", "slot_b"], tmp_path)
 
 
+def test_a_lost_verdict_file_is_said_and_fails_the_build(tmp_path, monkeypatch, capsys) -> None:
+    monkeypatch.setattr(dashboard, "BASE", tmp_path)
+
+    assert dashboard.main() == 1
+    assert "screen_verdicts.csv" in capsys.readouterr().err
+
+
 def test_a_row_per_bug_high_first_and_a_mark_only_on_its_slots(tmp_path) -> None:
     rows = _page(tmp_path).split("<tr>")[2:]
 

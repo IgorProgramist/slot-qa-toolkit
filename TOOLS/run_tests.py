@@ -23,7 +23,15 @@ SUITES = (
 COUNTS = {"pytest": r"(\d+) passed", "node": r"pass (\d+)", "playwright": r"(\d+) passed"}
 
 
-def main(run: Callable[..., subprocess.CompletedProcess] = subprocess.run, record: Path | None = None,
+def run_to_file(command: list[str], cwd: Path, timeout: float, **_) -> subprocess.CompletedProcess:
+    """Like subprocess.run, but the output goes to a file: with a pipe, a child of a hung suite keeps the wait going."""
+    with tempfile.TemporaryFile() as out:
+        done = subprocess.run(command, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, timeout=timeout)
+        out.seek(0)
+        return subprocess.CompletedProcess(command, done.returncode, out.read().decode("utf-8", "replace"), "")
+
+
+def main(run: Callable[..., subprocess.CompletedProcess] = run_to_file, record: Path | None = None,
          logs: Path = Path(tempfile.gettempdir())) -> int:
     failed, totals, passed = [], [], {}
     for name, command in SUITES:

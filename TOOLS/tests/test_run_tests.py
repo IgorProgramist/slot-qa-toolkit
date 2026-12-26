@@ -1,8 +1,12 @@
 """One command for all three suites: every suite runs, and one failure fails the run."""
 
 import subprocess
+import sys
+import time
 
-from run_tests import SUITES, main
+import pytest
+
+from run_tests import SUITES, main, run_to_file
 
 
 def _runner(failing: str = ""):
@@ -13,6 +17,23 @@ def _runner(failing: str = ""):
         return subprocess.CompletedProcess(command, 1 if failing and failing in calls[-1] else 0, "ok line\n3 passed\npass 3\n", "")
 
     return calls, run
+
+
+def test_a_hung_suite_ends_at_its_limit_even_with_a_child_of_its_own(tmp_path):
+    child = "import time; time.sleep(15)"
+    parent = f"import subprocess, sys, time; subprocess.Popen([sys.executable, '-c', {child!r}]); time.sleep(15)"
+    began = time.monotonic()
+
+    with pytest.raises(subprocess.TimeoutExpired):
+        run_to_file([sys.executable, "-c", parent], cwd=tmp_path, timeout=2)
+
+    assert time.monotonic() - began < 10
+
+
+def test_the_output_of_a_suite_is_read_back(tmp_path):
+    done = run_to_file([sys.executable, "-c", "print('3 passed'); raise SystemExit(1)"], cwd=tmp_path, timeout=30)
+
+    assert done.returncode == 1 and "3 passed" in done.stdout
 
 
 def test_all_three_suites_run_and_a_clean_run_exits_0(capsys):
