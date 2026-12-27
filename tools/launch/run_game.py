@@ -1,6 +1,6 @@
 """One click: a game (or all of them) is played for three spins and a folder with everything about it is left.
 
-    py -3.14 -I -X utf8 TOOLS/launch/run_game.py <slot|all> --out <folder>
+    py -3.14 -I -X utf8 tools/launch/run_game.py <slot|all> --out <folder>
 
 <folder>/<slot>/<date>_<time>/ holds screenshots/, summary.html, report.html, frames.jsonl and run.log.
 Exit 0 all matched, 1 a round did not match, 2 the run could not start, 3 a secret is in the folder, 5 the server

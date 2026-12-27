@@ -77,3 +77,15 @@ def test_the_live_workflow_never_uploads_a_folder_that_holds_a_secret() -> None:
     text = LIVE.read_text(encoding="utf-8")
     assert "id: play" in text and 'echo "code=$code" >> "$GITHUB_OUTPUT"' in text
     assert "if: always() && steps.play.outputs.code != '' && steps.play.outputs.code != '3'" in text
+
+
+def test_every_script_a_workflow_runs_exists_with_the_same_letter_case() -> None:
+    # live-demo #2: "TOOLS/launch/run_game.py" in the repository whose folder is "tools": Linux found nothing
+    import os
+
+    for workflow in (LIVE, LIVE.with_name("toolkit.yml")):
+        for path in re.findall(r"python[0-9.]*(?: -[A-Za-z]+(?: utf8)?)* ([\w./-]+\.py)", workflow.read_text(encoding="utf-8")):
+            here = LIVE.parents[3]
+            for part in path.split("/"):
+                assert part in os.listdir(here), f"{workflow.name}: {path}"
+                here = here / part
