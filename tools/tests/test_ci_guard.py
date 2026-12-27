@@ -73,6 +73,14 @@ def test_the_live_workflow_runs_only_by_hand_one_at_a_time_on_a_listed_game() ->
     assert 'run_game.py "$GAME"' in text  # the input reaches the shell as data, never pasted into the command
 
 
+def test_the_live_workflow_has_time_for_every_game_in_one_run() -> None:
+    # live-demo #3: one game took five and a half minutes on the runner; a job cut by its limit uploads nothing
+    text = LIVE.read_text(encoding="utf-8")
+    games = len(re.findall(r"^          - slot_\S+$", text, re.M))
+
+    assert int(re.search(r"^    timeout-minutes: (\d+)", text, re.M).group(1)) >= games * 10
+
+
 def test_the_live_workflow_never_uploads_a_folder_that_holds_a_secret() -> None:
     text = LIVE.read_text(encoding="utf-8")
     assert "id: play" in text and 'echo "code=$code" >> "$GITHUB_OUTPUT"' in text
