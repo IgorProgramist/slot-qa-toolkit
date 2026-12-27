@@ -1,0 +1,187 @@
+{
+  "header": {
+    "model": "haiku",
+    "via": "Claude Code subagent that read the prompt and the rules text, not the config",
+    "date": "2026-12-27",
+    "prompt": "F01_rules_extract_prompt_B.md",
+    "prompt_sha256": "0e09804648e56301ede4fdc34ecb3d56f975acaba6a5d41a2fa06451cb067691",
+    "text_sha256": "1dca9d6decf96ef9428e7a723dbe6f8d0cdaed686270abcc7910dd6b40039fd6"
+  },
+  "facts": [
+    {
+      "field": "ante.ante",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.default",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.max",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.min",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.step",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "buy.bonus",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "buy.holdwin",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "free_spins.3",
+      "value": 8,
+      "quote": "Trigger: 3 Scatters in the base game award 8 free spins, 4 Scatters award 12."
+    },
+    {
+      "field": "free_spins.4",
+      "value": 12,
+      "quote": "Trigger: 3 Scatters in the base game award 8 free spins, 4 Scatters award 12."
+    },
+    {
+      "field": "grid",
+      "value": "4×4",
+      "quote": "Game grid: 4×4, four reels with four symbols each."
+    },
+    {
+      "field": "max_multiplier",
+      "value": 1000,
+      "quote": "The maximum win is 1000× the bet."
+    },
+    {
+      "field": "max_win",
+      "value": 1000,
+      "quote": "The maximum win of a single round is 1000× the bet."
+    },
+    {
+      "field": "paytable.H1.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H1.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H2.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H2.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H3.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H3.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L1.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L1.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L2.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L2.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L3.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L3.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L4.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L4.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L5.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L5.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L6.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L6.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "retrigger.2",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "retrigger.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "retrigger.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "rtp",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "ways",
+      "value": 256,
+      "quote": "Every set of matching positions is a separate way (up to 256)."
+    }
+  ]
+}

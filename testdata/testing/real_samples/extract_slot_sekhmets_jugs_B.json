@@ -1,0 +1,182 @@
+{
+  "header": {
+    "model": "haiku",
+    "via": "Claude Code subagent that read the prompt and the rules text, not the config",
+    "date": "2026-12-27",
+    "prompt": "F01_rules_extract_prompt_B.md",
+    "prompt_sha256": "0e09804648e56301ede4fdc34ecb3d56f975acaba6a5d41a2fa06451cb067691",
+    "text_sha256": "799b0f5e2af167d74665b2be11789d851563de6a58d8ab894bcaa42f15e70a56"
+  },
+  "facts": [
+    {
+      "field": "bet_limits.default",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.max",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.min",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.step",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "buy.buy_S1",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "buy.buy_S123",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "buy.buy_S2",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "buy.buy_S3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "grid",
+      "value": "5×3",
+      "quote": "Game grid: 5×3, five reels with three symbols each."
+    },
+    {
+      "field": "lines",
+      "value": 20,
+      "quote": "5×3 slot with 20 fixed paylines and a Hold&Win bonus."
+    },
+    {
+      "field": "max_multiplier",
+      "value": 5000,
+      "quote": "The maximum win of a single round is 5000× the bet."
+    },
+    {
+      "field": "max_win",
+      "value": 5000,
+      "quote": "The maximum win of a single round is 5000× the bet."
+    },
+    {
+      "field": "paytable.H1.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H1.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H1.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H2.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H2.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H2.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H3.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H3.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H3.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L1.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L1.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L1.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L2.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L2.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L2.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L3.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L3.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L3.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L4.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L4.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L4.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "rtp",
+      "value": "UNKNOWN",
+      "quote": ""
+    }
+  ]
+}

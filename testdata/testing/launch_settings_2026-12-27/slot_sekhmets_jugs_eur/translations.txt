@@ -1,0 +1,2 @@
+200 d16qsznd256mqu.cloudfront.net/translations/lang_en.json
+200 d16qsznd256mqu.cloudfront.net/translations/lang_en.json

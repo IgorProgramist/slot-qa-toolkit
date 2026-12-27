@@ -1,0 +1,27 @@
+{
+  "header": {
+    "model": "haiku",
+    "via": "Claude Code subagent that read the prompt and the rules text, not the config",
+    "date": "2026-12-27",
+    "prompt": "F01_rules_extract_prompt_A.md",
+    "prompt_sha256": "9dd36a99f205cf696abb97176f9a73694707020a67d53f547ab262a2ffd9d855",
+    "text_sha256": "0b798b5cb9923fd818e398bfd59e6d5cb42119e80d66c3b27aed098321a3408f"
+  },
+  "facts": [
+    {
+      "field": "lines",
+      "value": 5,
+      "quote": "5 vertical lines"
+    },
+    {
+      "field": "max_multiplier",
+      "value": 1040,
+      "quote": "A round pays at most 1040× the bet."
+    },
+    {
+      "field": "max_win",
+      "value": 1040,
+      "quote": "A round pays at most 1040× the bet."
+    }
+  ]
+}

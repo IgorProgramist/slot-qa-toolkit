@@ -1,0 +1,2 @@
+console: Permissions policy violation: focus-without-user-activation is not allowed in this document.
+console: Permissions policy violation: focus-without-user-activation is not allowed in this document.

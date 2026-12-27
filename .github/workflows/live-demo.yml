@@ -1,0 +1,68 @@
+# One click in GitHub: a game (or all of them) is played for three spins on the public demo, play money only.
+# By hand only: no push, no schedule, no second attempt. The result folder is kept as an artifact.
+name: live-demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: the game to test
+        type: choice
+        required: true
+        options:
+          - slot_milk
+          - slot_glifo_lighthouse
+          - slot_santas_jugs
+          - slot_christmas_coin
+          - slot_minotaur_temple
+          - slot_sekhmets_jugs
+          - slot_joker_256_ways
+          - slot_glifo
+          - slot_joker_coin2
+          - slot_halloween_coin
+          - slot_joker_777
+          - slot_joker_coin
+          - all
+
+# One run at a time: the demo server is not ours.
+concurrency:
+  group: live-demo
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: pip install jsonschema==4.26.0 pypdf==7.4.2 pillow==13.0.0
+      - run: npm install --no-save --ignore-scripts playwright@1.66.1 socket.io@4.8.4
+      - run: npx playwright install --with-deps chromium
+      - name: Play the chosen game
+        id: play
+        shell: bash
+        env:
+          GAME: ${{ inputs.game }}
+        run: |
+          code=0
+          xvfb-run --auto-servernum python -X utf8 tools/launch/run_game.py "$GAME" --out results || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit "$code"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        # 3 is the secret check: that folder goes nowhere.
+        if: always() && steps.play.outputs.code != '' && steps.play.outputs.code != '3'
+        with:
+          name: live-demo-results
+          path: results
+          retention-days: 14

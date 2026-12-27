@@ -1,0 +1,76 @@
+{
+  "time": "2026-12-27T14:26:46+00:00",
+  "commit": "421427010c",
+  "recordings": 291,
+  "checks": {
+    "check_balance_chain": {
+      "pass": 12
+    },
+    "check_balance_display": {
+      "pass": 12
+    },
+    "check_bet_limits": {
+      "pass": 12
+    },
+    "check_bonus_pair": {
+      "pass": 8,
+      "not_applicable": 4
+    },
+    "check_chance_numbers": {
+      "not_applicable": 8,
+      "fail": 2,
+      "not_run": 2
+    },
+    "check_files_missing": {
+      "fail": 2,
+      "pass": 10
+    },
+    "check_gamble_offer": {
+      "fail": 1,
+      "not_applicable": 11
+    },
+    "check_gamble_text": {
+      "fail": 1,
+      "not_applicable": 11
+    },
+    "check_grammar_known": {
+      "pass": 11,
+      "fail": 1
+    },
+    "check_holdwin": {
+      "not_applicable": 3,
+      "pass": 9
+    },
+    "check_lang_files": {
+      "fail": 1,
+      "pass": 11
+    },
+    "check_lang_keys": {
+      "pass": 9,
+      "fail": 3
+    },
+    "check_lang_numbers": {
+      "pass": 12
+    },
+    "check_missed_wins": {
+      "pass": 12
+    },
+    "check_paytable_text": {
+      "pass": 1,
+      "not_run": 2,
+      "not_applicable": 8,
+      "fail": 1
+    },
+    "check_round_rules": {
+      "pass": 12
+    },
+    "check_rtp": {
+      "pass": 12
+    },
+    "check_wild_multiplier": {
+      "pass": 6,
+      "fail": 2,
+      "not_run": 4
+    }
+  }
+}

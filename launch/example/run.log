@@ -1,0 +1,6 @@
+captured slot_santas_jugs: requests=380 folder=results\slot_santas_jugs\2026-12-27_1302
+report: results\slot_santas_jugs\2026-12-27_1302\report.html
+verdicts: match=42 mismatch=0 not_observed=7
+secret scan: clean
+pictures are not scanned, look at them: 00_opened.png, 01_cookies_Reject.png, 02_age_gate_18_.png, 03_language_en.png, 04_language_Apply.png, 05_initial_state.png, 06_sound_No.png, 07_Play.png, 08_spin_1.png, 09_spin_2.png, 10_spin_3.png, 11_round_over.png
+slot_santas_jugs: exit 0

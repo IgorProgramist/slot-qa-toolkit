@@ -1,0 +1,182 @@
+{
+  "header": {
+    "model": "haiku",
+    "via": "Claude Code subagent that read the prompt and the rules text, not the config",
+    "date": "2026-12-27",
+    "prompt": "F01_rules_extract_prompt_B.md",
+    "prompt_sha256": "0e09804648e56301ede4fdc34ecb3d56f975acaba6a5d41a2fa06451cb067691",
+    "text_sha256": "0b798b5cb9923fd818e398bfd59e6d5cb42119e80d66c3b27aed098321a3408f"
+  },
+  "facts": [
+    {
+      "field": "bet_limits.default",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.max",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.min",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "bet_limits.step",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "grid",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "lines",
+      "value": 5,
+      "quote": "Wins are read down the 5 vertical lines from the top row."
+    },
+    {
+      "field": "max_multiplier",
+      "value": 1040,
+      "quote": "A round pays at most 1040× the bet."
+    },
+    {
+      "field": "max_win",
+      "value": 1040,
+      "quote": "A round pays at most 1040× the bet."
+    },
+    {
+      "field": "paytable.B.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.B.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.B.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H1.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H1.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H1.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H2.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H2.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H2.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H3.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H3.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.H3.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L1.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L1.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L1.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L2.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L2.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L2.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L3.2",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L3.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L3.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.L3.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.M1.3",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.M1.4",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "paytable.M1.5",
+      "value": "UNKNOWN",
+      "quote": ""
+    },
+    {
+      "field": "rtp",
+      "value": "UNKNOWN",
+      "quote": ""
+    }
+  ]
+}

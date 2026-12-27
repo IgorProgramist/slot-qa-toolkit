@@ -10,26 +10,20 @@ QA-інструменти для слотів з тестами: запис ра
     pip install -r requirements.txt
     npm install
     npx playwright install chromium firefox webkit msedge
-    python -I -m pytest TOOLS -q -p no:cacheprovider
+    python -I -m pytest tools -q -p no:cacheprovider
 
-Усі три набори тестів (pytest, node, Playwright) однією командою: `python -I TOOLS/run_tests.py`. Тести спільних скриптів:
-`python -I -m pytest shared -q -p no:cacheprovider`. Newman не обов'язковий: без нього його тест пропускається.
+Усі три набори тестів (pytest, node, Playwright) однією командою: `python -I tools/run_tests.py`. Newman не
+обов'язковий: без нього його тест пропускається. Службові скрипти здачі (пакування, коміт, звірки документів) сюди не входять.
 
-Числа тестів у документах рахують повний робочий репозиторій. У пакеті тестів менше, бо тести самої здачі та моїх
-внутрішніх скриптів сюди не входять.
-
-На Linux та macOS замість перших двох рядків `python3.14 -m venv .venv` та `. .venv/bin/activate`.
-
-Тести, які перевіряють саму подачу (потребують знімків, чернеток чи git-історії), у пакет не входять.
+Числа тестів у документах рахують повний робочий репозиторій: у пакеті тестів менше.
 
 ## Живий прогін
 
 Щоб побачити результати, запускати нічого не треба: досить `documents/`. Живий прогін (потрібна мережа):
 
-    python -I TOOLS/run_live.py slot_milk --spins 3
+    python -I tools/run_live.py slot_milk --spins 3
 
 Він відкриває демо на atata.games, робить 3 спіни на віртуальні гроші та пише `report.html` у папку
-`06_DEPLOYMENT/TECHNICAL_ASSIMENT/evidence/slot_milk/<дата>_live/`. Без вікна (сервер, Linux) додайте `--viewport 1920x1080`.
+`testdata/deployment/report/evidence/slot_milk/<дата>_live/`. Без вікна (сервер, Linux) додайте `--viewport 1920x1080`.
 
-Окремих файлів знімків та відео в пакеті нема (знімки багів вбудовані у звіти), відео багів на картках Trello.
-Локальні шляхи в текстах замінені на `<repo>` та `<home>`.
+Окремих файлів відео в пакеті нема: відео багів на картках Trello. Локальні шляхи в текстах замінені на `<repo>` та `<home>`.

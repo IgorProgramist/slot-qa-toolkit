@@ -1,0 +1,67 @@
+{
+  "header": {
+    "model": "haiku",
+    "via": "Claude Code subagent that read the prompt and the rules text, not the config",
+    "date": "2026-12-27",
+    "prompt": "F01_rules_extract_prompt_A.md",
+    "prompt_sha256": "9dd36a99f205cf696abb97176f9a73694707020a67d53f547ab262a2ffd9d855",
+    "text_sha256": "189f429c6227fcff5cf699d1f13bd11a6fd0f6a837e32018f93a702872d56264"
+  },
+  "facts": [
+    {
+      "field": "grid",
+      "value": "4×4",
+      "quote": "GLIFO.EXE Ways is a 4×4 video slot with 256 ways."
+    },
+    {
+      "field": "ways",
+      "value": 256,
+      "quote": "Pay 256 ways from left to right."
+    },
+    {
+      "field": "free_spins.3",
+      "value": 8,
+      "quote": "3 >_ give 8 free spins"
+    },
+    {
+      "field": "free_spins.4",
+      "value": 12,
+      "quote": "4 >_ give 12 free spins"
+    },
+    {
+      "field": "retrigger.2",
+      "value": 3,
+      "quote": "During ROOT SPINS 2 / 3 / 4 >_ add +3 / +5 / +8 spins."
+    },
+    {
+      "field": "retrigger.3",
+      "value": 5,
+      "quote": "During ROOT SPINS 2 / 3 / 4 >_ add +3 / +5 / +8 spins."
+    },
+    {
+      "field": "retrigger.4",
+      "value": 8,
+      "quote": "During ROOT SPINS 2 / 3 / 4 >_ add +3 / +5 / +8 spins."
+    },
+    {
+      "field": "max_win",
+      "value": 1000,
+      "quote": "The maximum win is 1000× bet per round."
+    },
+    {
+      "field": "max_multiplier",
+      "value": 1000,
+      "quote": "The maximum win is 1000× bet per round."
+    },
+    {
+      "field": "buy.bonus",
+      "value": 15,
+      "quote": "ROOT SPINS costs 15 × bet"
+    },
+    {
+      "field": "buy.holdwin",
+      "value": 30,
+      "quote": "GLYPH COINS costs 30 × bet"
+    }
+  ]
+}

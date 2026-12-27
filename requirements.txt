@@ -1,7 +1,7 @@
-pytest
-hypothesis
-jsonschema
-pypdf
-pillow
-rapidocr
-onnxruntime
+pytest==9.1.1
+hypothesis==6.177.1
+jsonschema==4.26.0
+pypdf==7.4.2
+pillow==13.0.0
+rapidocr==3.10.1
+onnxruntime==1.30.0

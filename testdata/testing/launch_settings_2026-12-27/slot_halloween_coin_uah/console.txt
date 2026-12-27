@@ -1,0 +1,16 @@
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Failed to load resource: the server responded with a status of 403 ()
+console: Permissions policy violation: focus-without-user-activation is not allowed in this document.
+console: Permissions policy violation: focus-without-user-activation is not allowed in this document.

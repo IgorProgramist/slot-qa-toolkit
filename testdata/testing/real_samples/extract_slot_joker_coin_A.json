@@ -1,0 +1,37 @@
+{
+  "header": {
+    "model": "haiku",
+    "via": "Claude Code subagent that read the prompt and the rules text, not the config",
+    "date": "2026-12-27",
+    "prompt": "F01_rules_extract_prompt_A.md",
+    "prompt_sha256": "9dd36a99f205cf696abb97176f9a73694707020a67d53f547ab262a2ffd9d855",
+    "text_sha256": "cb0e617227ce326ffa29321230ea140f325d2c951ce3a8636ce0fcbc8302c569"
+  },
+  "facts": [
+    {
+      "field": "grid",
+      "value": "3×3",
+      "quote": "Game grid: 3×3, three reels with three symbols each."
+    },
+    {
+      "field": "lines",
+      "value": 5,
+      "quote": "5 fixed paylines"
+    },
+    {
+      "field": "max_multiplier",
+      "value": 1000,
+      "quote": "The maximum win is 1000× the bet."
+    },
+    {
+      "field": "max_win",
+      "value": 1000,
+      "quote": "The maximum win is 1000× the bet."
+    },
+    {
+      "field": "free_spins.3",
+      "value": 8,
+      "quote": "Trigger: 3 Scatters in the base game. Award: 8 free spins."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+﻿slot,currency,code,detail,times
+slot_christmas_coin,EUR,CFG-max-not-in-list,maxBet 9.35 is not in quickBets,1
+slot_christmas_coin,EUR,CFG-max-win,maxWin 9350.4 is above maxBet x maxMultiplier = 9350.000,1
+slot_christmas_coin,EUR,CFG-step,maxBet 9.35 is not a multiple of step 0.1,1
+slot_christmas_coin,EUR,CFG-step,modes.ante.maxBet 9.35 is not a multiple of step 0.1,1
+slot_christmas_coin,EUR,CFG-step,modes.base.maxBet 9.35 is not a multiple of step 0.1,1
+slot_christmas_coin,EUR,CFG-step,modes.bonus.maxBet 9.35 is not a multiple of step 0.1,1
+slot_christmas_coin,EUR,CFG-step,modes.holdwin.maxBet 9.35 is not a multiple of step 0.1,1
+slot_christmas_coin,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_christmas_coin,UAH,CFG-max-not-in-list,maxBet 449.5 is not in quickBets,1
+slot_christmas_coin,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_christmas_coin,UAH,CFG-step,modes.bonus.maxBet 46.66 is not a multiple of step 0.5,1
+slot_christmas_coin,UAH,CFG-step,modes.holdwin.maxBet 23.33 is not a multiple of step 0.5,1
+slot_glifo,EUR,CFG-max-not-in-list,maxBet 28.05 is not in quickBets,1
+slot_glifo,EUR,CFG-max-win,maxWin 28051.2 is above maxBet x maxMultiplier = 28050.000,1
+slot_glifo,EUR,CFG-step,maxBet 28.05 is not a multiple of step 0.1,1
+slot_glifo,EUR,CFG-step,modes.ante.maxBet 28.05 is not a multiple of step 0.1,1
+slot_glifo,EUR,CFG-step,modes.base.maxBet 28.05 is not a multiple of step 0.1,1
+slot_glifo,EUR,CFG-step,modes.bonus.maxBet 28.05 is not a multiple of step 0.1,1
+slot_glifo,EUR,CFG-step,modes.holdwin.maxBet 16.66 is not a multiple of step 0.1,1
+slot_glifo,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_glifo,UAH,CFG-max-win,maxWin 1348500.0 is above maxBet x maxMultiplier = 700000.00,1
+slot_glifo,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_glifo,UAH,CFG-step,modes.ante.maxBet 466.66 is not a multiple of step 0.5,1
+slot_glifo,UAH,CFG-step,modes.bonus.maxBet 46.66 is not a multiple of step 0.5,1
+slot_glifo,UAH,CFG-step,modes.holdwin.maxBet 23.33 is not a multiple of step 0.5,1
+slot_glifo,USD,CFG-max-not-in-list,maxBet 30.0 is not in quickBets,1
+slot_glifo,USD,CFG-step,modes.holdwin.maxBet 16.66 is not a multiple of step 0.1,1
+slot_glifo_lighthouse,EUR,CFG-max-not-in-list,maxBet 28.05 is not in quickBets,1
+slot_glifo_lighthouse,EUR,CFG-max-win,maxWin 28051.2 is above maxBet x maxMultiplier = 28050.000,1
+slot_glifo_lighthouse,EUR,CFG-step,maxBet 28.05 is not a multiple of step 0.1,1
+slot_glifo_lighthouse,EUR,CFG-step,modes.ante.maxBet 28.05 is not a multiple of step 0.1,1
+slot_glifo_lighthouse,EUR,CFG-step,modes.base.maxBet 28.05 is not a multiple of step 0.1,1
+slot_glifo_lighthouse,EUR,CFG-step,modes.bonus.maxBet 28.05 is not a multiple of step 0.1,1
+slot_glifo_lighthouse,EUR,CFG-step,modes.holdwin.maxBet 16.66 is not a multiple of step 0.1,1
+slot_glifo_lighthouse,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_glifo_lighthouse,UAH,CFG-max-win,maxWin 1348500.0 is above maxBet x maxMultiplier = 700000.00,1
+slot_glifo_lighthouse,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_glifo_lighthouse,UAH,CFG-step,modes.ante.maxBet 466.66 is not a multiple of step 0.5,1
+slot_glifo_lighthouse,UAH,CFG-step,modes.bonus.maxBet 46.66 is not a multiple of step 0.5,1
+slot_glifo_lighthouse,UAH,CFG-step,modes.holdwin.maxBet 23.33 is not a multiple of step 0.5,1
+slot_glifo_lighthouse,USD,CFG-max-not-in-list,maxBet 30.0 is not in quickBets,1
+slot_glifo_lighthouse,USD,CFG-step,modes.holdwin.maxBet 16.66 is not a multiple of step 0.1,1
+slot_halloween_coin,EUR,CFG-max-not-in-list,maxBet 9.35 is not in quickBets,1
+slot_halloween_coin,EUR,CFG-max-win,maxWin 9350.4 is above maxBet x maxMultiplier = 9350.000,1
+slot_halloween_coin,EUR,CFG-step,maxBet 9.35 is not a multiple of step 0.1,1
+slot_halloween_coin,EUR,CFG-step,modes.ante.maxBet 9.35 is not a multiple of step 0.1,1
+slot_halloween_coin,EUR,CFG-step,modes.base.maxBet 9.35 is not a multiple of step 0.1,1
+slot_halloween_coin,EUR,CFG-step,modes.bonus.maxBet 9.35 is not a multiple of step 0.1,1
+slot_halloween_coin,EUR,CFG-step,modes.holdwin.maxBet 9.35 is not a multiple of step 0.1,1
+slot_halloween_coin,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_halloween_coin,UAH,CFG-max-not-in-list,maxBet 449.5 is not in quickBets,1
+slot_halloween_coin,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_halloween_coin,UAH,CFG-step,modes.bonus.maxBet 46.66 is not a multiple of step 0.5,1
+slot_halloween_coin,UAH,CFG-step,modes.holdwin.maxBet 23.33 is not a multiple of step 0.5,1
+slot_joker_256_ways,EUR,CFG-max-not-in-list,maxBet 28.05 is not in quickBets,1
+slot_joker_256_ways,EUR,CFG-max-win,maxWin 28051.2 is above maxBet x maxMultiplier = 28050.000,1
+slot_joker_256_ways,EUR,CFG-step,maxBet 28.05 is not a multiple of step 0.1,1
+slot_joker_256_ways,EUR,CFG-step,modes.ante.maxBet 28.05 is not a multiple of step 0.1,1
+slot_joker_256_ways,EUR,CFG-step,modes.base.maxBet 28.05 is not a multiple of step 0.1,1
+slot_joker_256_ways,EUR,CFG-step,modes.bonus.maxBet 28.05 is not a multiple of step 0.1,1
+slot_joker_256_ways,EUR,CFG-step,modes.holdwin.maxBet 16.66 is not a multiple of step 0.1,1
+slot_joker_256_ways,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_joker_256_ways,UAH,CFG-max-win,maxWin 1348500.0 is above maxBet x maxMultiplier = 700000.00,1
+slot_joker_256_ways,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_joker_256_ways,UAH,CFG-step,modes.ante.maxBet 466.66 is not a multiple of step 0.5,1
+slot_joker_256_ways,UAH,CFG-step,modes.bonus.maxBet 46.66 is not a multiple of step 0.5,1
+slot_joker_256_ways,UAH,CFG-step,modes.holdwin.maxBet 23.33 is not a multiple of step 0.5,1
+slot_joker_256_ways,USD,CFG-max-not-in-list,maxBet 30.0 is not in quickBets,1
+slot_joker_256_ways,USD,CFG-step,modes.holdwin.maxBet 16.66 is not a multiple of step 0.1,1
+slot_joker_777,EUR,CFG-max-not-in-list,maxBet 93.5 is not in quickBets,1
+slot_joker_777,EUR,CFG-max-win,maxWin 9350.4 is above maxBet x maxMultiplier = 9350.00,1
+slot_joker_777,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_joker_777,UAH,CFG-max-win,maxWin 449500.0 is above maxBet x maxMultiplier = 70000.00,1
+slot_joker_777,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_joker_777,USD,CFG-max-not-in-list,maxBet 100.0 is not in quickBets,1
+slot_joker_coin,EUR,CFG-max-not-in-list,maxBet 9.35 is not in quickBets,1
+slot_joker_coin,EUR,CFG-max-win,maxWin 9350.4 is above maxBet x maxMultiplier = 9350.000,1
+slot_joker_coin,EUR,CFG-step,maxBet 9.35 is not a multiple of step 0.1,1
+slot_joker_coin,EUR,CFG-step,modes.base.maxBet 9.35 is not a multiple of step 0.1,1
+slot_joker_coin,EUR,CFG-step,modes.bonus.maxBet 9.35 is not a multiple of step 0.1,1
+slot_joker_coin,EUR,CFG-step,modes.holdwin.maxBet 9.35 is not a multiple of step 0.1,1
+slot_joker_coin,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_joker_coin,UAH,CFG-max-not-in-list,maxBet 449.5 is not in quickBets,1
+slot_joker_coin,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_joker_coin2,EUR,CFG-max-not-in-list,maxBet 9.35 is not in quickBets,1
+slot_joker_coin2,EUR,CFG-max-win,maxWin 9350.4 is above maxBet x maxMultiplier = 9350.000,1
+slot_joker_coin2,EUR,CFG-step,maxBet 9.35 is not a multiple of step 0.1,1
+slot_joker_coin2,EUR,CFG-step,modes.ante.maxBet 9.35 is not a multiple of step 0.1,1
+slot_joker_coin2,EUR,CFG-step,modes.base.maxBet 9.35 is not a multiple of step 0.1,1
+slot_joker_coin2,EUR,CFG-step,modes.bonus.maxBet 9.35 is not a multiple of step 0.1,1
+slot_joker_coin2,EUR,CFG-step,modes.holdwin.maxBet 9.35 is not a multiple of step 0.1,1
+slot_joker_coin2,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_joker_coin2,UAH,CFG-max-not-in-list,maxBet 449.5 is not in quickBets,1
+slot_joker_coin2,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_joker_coin2,UAH,CFG-step,modes.bonus.maxBet 46.66 is not a multiple of step 0.5,1
+slot_joker_coin2,UAH,CFG-step,modes.holdwin.maxBet 23.33 is not a multiple of step 0.5,1
+slot_milk,EUR,CFG-max-not-in-list,maxBet 9.35 is not in quickBets,1
+slot_milk,EUR,CFG-max-win,maxWin 9350.4 is above maxBet x maxMultiplier = 9350.000,1
+slot_milk,EUR,CFG-step,maxBet 9.35 is not a multiple of step 0.1,1
+slot_milk,EUR,CFG-step,modes.base.maxBet 9.35 is not a multiple of step 0.1,1
+slot_milk,EUR,CFG-step,modes.bonus_luxury.maxBet 8.33 is not a multiple of step 0.1,1
+slot_milk,EUR,CFG-step,modes.bonus_premium.maxBet 9.35 is not a multiple of step 0.1,1
+slot_milk,EUR,CFG-step,modes.bonus_standard.maxBet 9.35 is not a multiple of step 0.1,1
+slot_milk,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_milk,UAH,CFG-max-not-in-list,maxBet 449.5 is not in quickBets,1
+slot_milk,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_milk,UAH,CFG-step,modes.bonus_luxury.maxBet 11.66 is not a multiple of step 0.5,1
+slot_milk,UAH,CFG-step,modes.bonus_premium.maxBet 23.33 is not a multiple of step 0.5,1
+slot_milk,USD,CFG-step,modes.bonus_luxury.maxBet 8.33 is not a multiple of step 0.1,1
+slot_minotaur_temple,EUR,CFG-max-not-in-list,maxBet 26.97 is not in quickBets,1
+slot_minotaur_temple,EUR,CFG-max-win,maxWin 28051.2 is above maxBet x maxMultiplier = 28048.800,1
+slot_minotaur_temple,EUR,CFG-missing,math.build is empty,1
+slot_minotaur_temple,EUR,CFG-missing,math.volatility is empty,1
+slot_minotaur_temple,EUR,CFG-step,maxBet 26.97 is not a multiple of step 0.1,1
+slot_minotaur_temple,EUR,CFG-step,modes.base.maxBet 26.97 is not a multiple of step 0.1,1
+slot_minotaur_temple,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_minotaur_temple,UAH,CFG-max-win,maxWin 1348500.0 is above maxBet x maxMultiplier = 728000.00,1
+slot_minotaur_temple,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_minotaur_temple,UAH,CFG-missing,math.build is empty,1
+slot_minotaur_temple,UAH,CFG-missing,math.volatility is empty,1
+slot_minotaur_temple,USD,CFG-max-not-in-list,maxBet 28.84 is not in quickBets,1
+slot_minotaur_temple,USD,CFG-max-win,maxWin 30000.0 is above maxBet x maxMultiplier = 29993.600,1
+slot_minotaur_temple,USD,CFG-missing,math.build is empty,1
+slot_minotaur_temple,USD,CFG-missing,math.volatility is empty,1
+slot_minotaur_temple,USD,CFG-step,maxBet 28.84 is not a multiple of step 0.1,1
+slot_minotaur_temple,USD,CFG-step,modes.base.maxBet 28.84 is not a multiple of step 0.1,1
+slot_santas_jugs,EUR,CFG-max-not-in-list,maxBet 9.35 is not in quickBets,1
+slot_santas_jugs,EUR,CFG-max-win,maxWin 46752.0 is above maxBet x maxMultiplier = 46750.000,1
+slot_santas_jugs,EUR,CFG-step,maxBet 9.35 is not a multiple of step 0.1,1
+slot_santas_jugs,EUR,CFG-step,modes.base.maxBet 9.35 is not a multiple of step 0.1,1
+slot_santas_jugs,EUR,CFG-step,modes.buy_S1.maxBet 9.35 is not a multiple of step 0.1,1
+slot_santas_jugs,EUR,CFG-step,modes.buy_S2.maxBet 7.14 is not a multiple of step 0.1,1
+slot_santas_jugs,EUR,CFG-step,modes.buy_S3.maxBet 9.35 is not a multiple of step 0.1,1
+slot_santas_jugs,EUR,CFG-symbol-no-role,symbol S4 has no pay and no role,1
+slot_santas_jugs,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_santas_jugs,UAH,CFG-max-not-in-list,maxBet 449.5 is not in quickBets,1
+slot_santas_jugs,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_santas_jugs,UAH,CFG-step,modes.buy_S123.maxBet 5.6 is not a multiple of step 0.5,1
+slot_santas_jugs,UAH,CFG-step,modes.buy_S3.maxBet 23.33 is not a multiple of step 0.5,1
+slot_santas_jugs,UAH,CFG-symbol-no-role,symbol S4 has no pay and no role,1
+slot_santas_jugs,USD,CFG-step,modes.buy_S2.maxBet 7.14 is not a multiple of step 0.1,1
+slot_santas_jugs,USD,CFG-symbol-no-role,symbol S4 has no pay and no role,1
+slot_sekhmets_jugs,EUR,CFG-max-not-in-list,maxBet 9.35 is not in quickBets,1
+slot_sekhmets_jugs,EUR,CFG-max-win,maxWin 46752.0 is above maxBet x maxMultiplier = 46750.000,1
+slot_sekhmets_jugs,EUR,CFG-step,maxBet 9.35 is not a multiple of step 0.1,1
+slot_sekhmets_jugs,EUR,CFG-step,modes.base.maxBet 9.35 is not a multiple of step 0.1,1
+slot_sekhmets_jugs,EUR,CFG-step,modes.buy_S1.maxBet 9.35 is not a multiple of step 0.1,1
+slot_sekhmets_jugs,EUR,CFG-step,modes.buy_S2.maxBet 7.14 is not a multiple of step 0.1,1
+slot_sekhmets_jugs,EUR,CFG-step,modes.buy_S3.maxBet 9.35 is not a multiple of step 0.1,1
+slot_sekhmets_jugs,EUR,CFG-symbol-no-role,symbol S4 has no pay and no role,1
+slot_sekhmets_jugs,UAH,CFG-default-not-in-list,defaultBet 3.0 is not in quickBets,1
+slot_sekhmets_jugs,UAH,CFG-max-not-in-list,maxBet 449.5 is not in quickBets,1
+slot_sekhmets_jugs,UAH,CFG-min-not-in-list,minBet 0.5 is not in quickBets,1
+slot_sekhmets_jugs,UAH,CFG-step,modes.buy_S123.maxBet 5.6 is not a multiple of step 0.5,1
+slot_sekhmets_jugs,UAH,CFG-step,modes.buy_S3.maxBet 23.33 is not a multiple of step 0.5,1
+slot_sekhmets_jugs,UAH,CFG-symbol-no-role,symbol S4 has no pay and no role,1
+slot_sekhmets_jugs,USD,CFG-step,modes.buy_S2.maxBet 7.14 is not a multiple of step 0.1,1
+slot_sekhmets_jugs,USD,CFG-symbol-no-role,symbol S4 has no pay and no role,1

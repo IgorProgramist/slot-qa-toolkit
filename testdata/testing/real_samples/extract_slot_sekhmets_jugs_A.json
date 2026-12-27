@@ -1,0 +1,37 @@
+{
+  "header": {
+    "model": "haiku",
+    "via": "Claude Code subagent that read the prompt and the rules text, not the config",
+    "date": "2026-12-27",
+    "prompt": "F01_rules_extract_prompt_A.md",
+    "prompt_sha256": "9dd36a99f205cf696abb97176f9a73694707020a67d53f547ab262a2ffd9d855",
+    "text_sha256": "799b0f5e2af167d74665b2be11789d851563de6a58d8ab894bcaa42f15e70a56"
+  },
+  "facts": [
+    {
+      "field": "grid",
+      "value": "5×3",
+      "quote": "Game grid: 5×3, five reels with three symbols each."
+    },
+    {
+      "field": "lines",
+      "value": 20,
+      "quote": "20 fixed paylines"
+    },
+    {
+      "field": "max_multiplier",
+      "value": 5000,
+      "quote": "The maximum win of a single round is 5000× the bet."
+    },
+    {
+      "field": "max_win",
+      "value": 5000,
+      "quote": "The maximum win of a single round is 5000× the bet."
+    },
+    {
+      "field": "buy.buy_S123",
+      "value": 125,
+      "quote": "Sekhmet's Wrath — 125× the bet."
+    }
+  ]
+}

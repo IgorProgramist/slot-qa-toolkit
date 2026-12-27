@@ -1,5 +1,5 @@
 # CI for the ATATA QA toolkit (T19 / S11). Runs green in the private repository slot-qa-toolkit.
-# It assumes a repository whose root holds what the zip holds under code/: TOOLS/, 05_TESTING/ and 06_DEPLOYMENT/.
+# It assumes a repository whose root holds what the package holds: tools/, testdata/testing/ and testdata/deployment/.
 # (GitHub runs only a root .github folder: copy this file there).
 # It never opens a live game: the tests use recorded frames and a local Socket.IO server.
 name: toolkit
@@ -38,7 +38,7 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit msedge
       - name: Python, Node and browser tests
         shell: bash # with pipefail: a red suite stays red although the output also goes to a file
-        run: xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' python TOOLS/run_tests.py 2>&1 | tee /tmp/run_tests.log # for headed runs; the headed test itself is skipped on CI
+        run: xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' python tools/run_tests.py 2>&1 | tee /tmp/run_tests.log # for headed runs; the headed test itself is skipped on CI
       - name: The totals on the run page
         if: always()
         shell: bash
@@ -54,7 +54,7 @@ jobs:
         with:
           name: playwright-results
           path: |
-            TOOLS/ws_capture/test-results
+            tools/ws_capture/test-results
             /tmp/failed_*.log
 
   # CD: only a green main delivers. The bundle is what a QA team would take.
