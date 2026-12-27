@@ -44,8 +44,11 @@ def _findings(folder: Path) -> tuple[Counter, list[str]]:
 
 def _summary(folder: Path, slot: Slot, code: int) -> None:
     counts, bad = _findings(folder)
+    unread = code == 0 and any(line.startswith("запис не прочитано") for line in bad)
     verdict = {0: "усе зійшлося", 1: "є розбіжності", 2: "прогін не відбувся", 3: "у теці секрет: не надсилати",
                5: "сервер відмовив (429 або 403)"}[code]
+    if unread:
+        verdict = "запис не прочитано, перевірки не було"
     shots = sorted((folder / "screenshots").glob("*.*"))
     rows = "".join(f"<li>{html.escape(line)}</li>" for line in bad) or "<li>нема</li>"
     pictures = "".join(f'<figure><img src="screenshots/{html.escape(p.name)}" alt="{html.escape(p.stem)}" style="max-width:100%">'

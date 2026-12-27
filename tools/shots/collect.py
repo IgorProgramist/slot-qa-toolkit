@@ -61,6 +61,8 @@ def collect(walk: Path, ratios: Path, out: Path) -> int:
             if (folder, digest) in seen:
                 continue
             seen.add((folder, digest))
+            while f"{folder}/{name}" in saved:  # another picture already has this name
+                name = f"{name[:-4]}_2.jpg"
             _save(image.convert("RGB"), out / folder / name)
         saved.append(f"{folder}/{name}")
         if not on:

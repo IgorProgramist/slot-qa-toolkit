@@ -22,7 +22,8 @@ BASE = Path(__file__).resolve().parents[1]
 WORDS = BASE / "tools" / "manual_content_uk.json"
 CONTENT = BASE / "testdata/deployment/report/reports/report_content.json"
 OUT = BASE / "testdata/deployment/report/reports/MANUAL_TESTING.html"
-MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+SHORT = OUT.with_name("MANUAL_TESTING_short.html")
+MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif"}
 
 
 def _table(head: list[str], rows: list[list[str]]) -> str:
@@ -85,11 +86,40 @@ def build(words: dict, bugs: dict[str, dict], base: Path) -> str:
             f"{body}</main></body></html>\n")
 
 
+def short(words: dict, bugs: dict[str, dict]) -> str:
+    """The same testing in words only, for a reader who has five minutes; each bug leads to its block of the full page."""
+    slots = {slot["id"] for slot in words["slots"]}
+    mine = sorted((bug for bug in bugs.values() if slots & set(bug.get("slots") or [])),
+                  key=lambda bug: (("High", "Medium", "Low").index(bug["severity"].split(" ")[0]), bug["id"]))
+    found = "".join(f'<li><a href="{OUT.name}#{bug["id"]}">{bug["id"]}</a> [{bug["severity"].split(" ")[0]}] {escape(bug["title"])}</li>'
+                    for bug in mine)
+    checked = "".join(
+        f"<h3>{escape(slot['title'])}</h3><ul>"
+        + "".join(f"<li>{escape(r['what'])}: {escape(r['result'])}</li>" for r in slot["results"]) + "</ul>"
+        for slot in words["slots"])
+    body = (
+        f"<p>{escape(words['asked'])}</p>"
+        "<h2>Підходи</h2><ul>" + "".join(f"<li><b>{escape(name)}.</b> {escape(how)}</li>" for name, how, _ in words["approaches"]) + "</ul>"
+        "<h2>Середовище</h2><ul>" + "".join(f"<li>{escape(line)}</li>" for line in words["environment"]) + "</ul>"
+        f"<h2>Що перевірив</h2>{checked}"
+        f"<h2>Баги цих двох слотів</h2><ul>{found}</ul>"
+        "<h2>Що не встиг</h2><ul>" + "".join(f"<li>{escape(line)}</li>" for line in words["not_done"]) + "</ul>"
+        f"<h2>Висновок</h2><p>{escape(words['verdict'])}</p>"
+        f'<p><a href="{OUT.name}">Повний звіт зі знімками та кроками</a></p>'
+    )
+    title = words["title"] + ": коротко"
+    return ('<!DOCTYPE html>\n<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f"<title>{escape(title)}</title><style>{STYLE}\nul{{padding-left:18px;list-style:disc}}</style></head><body><main>"
+            f"<header><div><h1>{escape(title)}</h1></div></header>{body}</main></body></html>\n")
+
+
 def main(argv: list[str]) -> int:
     words = json.loads(WORDS.read_text(encoding="utf-8"))
     bugs = {bug["id"]: bug for bug in json.loads(CONTENT.read_text(encoding="utf-8"))["bugs"]}
     OUT.write_text(build(words, bugs, BASE), encoding="utf-8")
     print(OUT)
+    SHORT.write_text(short(words, bugs), encoding="utf-8")
+    print(SHORT)
     if "--no-pdf" not in argv:
         from report_build.pdf import build_pdf
 

@@ -80,7 +80,7 @@ def test_the_live_workflow_never_uploads_a_folder_that_holds_a_secret() -> None:
 
 
 def test_every_script_a_workflow_runs_exists_with_the_same_letter_case() -> None:
-    # live-demo #2: "TOOLS/launch/run_game.py" in the repository whose folder is "tools": Linux found nothing
+    # live-demo #2: "tools/launch/run_game.py" in the repository whose folder is "tools": Linux found nothing
     import os
 
     for workflow in (LIVE, LIVE.with_name("toolkit.yml")):

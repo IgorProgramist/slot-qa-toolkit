@@ -3,7 +3,7 @@ name: ihor-qa-atata
 description: "Runbook for the ATATA QA toolkit (code): how to run the live capture on atata.games demo slots, every flag, the real button names, error codes, safety rules and the traps already hit. Use when running or editing tools/ws_capture, run_live, run_slice, testing a slot live. Also for a new slot, the bug x slot dashboard, the screen verdict page, proofreading language files, watching game changes and Trello card texts (tools/qa_tools)."
 ---
 
-> **Що це.** Інструкція для Claude Code, з якою я працював над цим тестовим: команди інструментів, правила безпеки демо та пастки, на які вже натрапляли. Англійською, бо її читає модель.
+> **Що це.** Інструкція для Claude Code, з якою я працював над цим проєктом: команди інструментів, правила безпеки демо та пастки, на які вже натрапляли. Англійською, бо її читає модель.
 > **Що робить AI:** пише та ганяє інструменти, записує раунди з демо, читає тексти правил. **Що лишається мені:** що вважати багом, які задачі брати та що відправляти.
 > **Від помилок моделі:** гроші та виграші перераховує звичайний код, цитата з правил має бути в тексті дослівно, баг записується лише з записаного чи побаченого.
 > Шляхи з робочого репозиторію (тут це `tools/`, `testdata/` та `agents/`), нотатки стану проєкту в пакет не входять.
@@ -56,9 +56,9 @@ Frame chain: page, `iframe[src*='spingogames.com']`, `iframe[src*='cloudfront.ne
 Missed wins: `py -3.14 -I -X utf8 tools/config_check/missed.py <evidence folder>...` (exit 1 difference, 2 something was not checked).
 GDD page of the 12 slots: `py -3.14 -I tools/gdd_build/build.py` (words in gdd_build/content_uk.json, numbers from the recordings).
 
-## Safety rules (D-018, D-022, D-031, D-032)
-Play-money demo only; no real accounts, no secrets in any file. Passive capture and normal UI only. 2 s between UI actions, 1000 requests per run, 5 s between runs, in a queue or by hand (D-084; the tools' default); 429 or a non-asset 403 stops; an asset 403 goes to `http_errors.txt`. Browsers: chromium (default), firefox, msedge (`--browser`); WebKit on Windows has no Web Audio, the game cannot start there. Phone profiles run without a window, with GPU flags (software WebGL stalls the canvas).
-Redaction (`common/redact.py`, `ws_capture/lib/redact.mjs`, vectors `common/redact_vectors.json`): session*, sessionId, authorization, cookie, api_key, apikey, serverSeed, uuid, keys ending in token, secret or signature, password, jwt, auth, private_key; the same names after `?` or `&` in URLs; binary frames are redacted byte by byte (packed formats are not read). NOT redacted: guest nickname (D-027), serverSeedHash, clientSeed, Socket.IO sid.
+## Safety rules
+Play-money demo only; no real accounts, no secrets in any file. Passive capture and normal UI only. 2 s between UI actions, 1000 requests per run, 5 s between runs, in a queue or by hand; 429 or a non-asset 403 stops; an asset 403 goes to `http_errors.txt`. Browsers: chromium (default), firefox, msedge (`--browser`); WebKit on Windows has no Web Audio, the game cannot start there. Phone profiles run without a window, with GPU flags (software WebGL stalls the canvas).
+Redaction (`common/redact.py`, `ws_capture/lib/redact.mjs`, vectors `common/redact_vectors.json`): session*, sessionId, authorization, cookie, api_key, apikey, serverSeed, uuid, keys ending in token, secret or signature, password, jwt, auth, private_key; the same names after `?` or `&` in URLs; binary frames are redacted byte by byte (packed formats are not read). NOT redacted: guest nickname, serverSeedHash, clientSeed, Socket.IO sid.
 
 ## Data facts
 - Balance is two-step: spin ACK = before - stake; the win is credited at `round_finished`. A bonus keeps `round_finished` back until its animation ends (longer than 15 s: BON1).
@@ -114,7 +114,7 @@ py -3.14 -I tools/run_live.py <slot> --double Spin --viewport 1920x1080     # on
 py -3.14 -I tools/run_live.py <slot> --press "<point>" --double "<price>" --exact-press --viewport 1920x1080   # the same for a bonus Buy
 py -3.14 -I tools/qa_tools/watch.py save | compare          # build, config, language files against the saved prints
 py -3.14 -I tools/qa_tools/proofread.py prompt|check ...    # model reads one language file; a quote must exist
-py -3.14 -I tools/qa_tools/cards.py                         # DRAFT card texts in testdata/testing/cards_uk.md; never paste over a public card, compare (D-072)
+py -3.14 -I tools/qa_tools/cards.py                         # DRAFT card texts in testdata/testing/cards_uk.md; never paste over a public card, compare
 py -3.14 -I tools/test_cases/verdict_page.py page <suffix> <check> <bug> | take <csv>
 py -3.14 -I tools/test_cases/dashboard.py                   # reports/QA_DASHBOARD.html
 py -3.14 -I tools/report_build/short.py <content> <html> <pdf>

@@ -1,4 +1,4 @@
-> У пакеті: встановлення за кореневим README.md, спільні скрипти в `tools/run_queue` та `tools/media`. Нотатки стану проєкту та мої скрипти пакування сюди не входять.
+> У пакеті: встановлення за кореневим README.md, спільні скрипти в `tools/run_queue` та `tools/media`. Нотатки стану проєкту та скрипти пакування сюди не входять.
 
 # TOOLS: every script, tool and automation of this worklog lives HERE
 
@@ -90,4 +90,4 @@ shared by the whole repository goes outside it.
 
 ## CI
 
-The CI workflow is in `.github/workflows/toolkit.yml`; it runs green in a private repository.
+The CI workflow is in `.github/workflows/toolkit.yml`; it runs green in the public repository slot-qa-toolkit.

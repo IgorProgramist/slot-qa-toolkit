@@ -252,3 +252,40 @@ slot_joker_coin,layout,,BUG-18,fail,обхід 2026-12-27: боком кнопк
 slot_milk,lang_text,,BUG-04,pass,"обхід 2026-12-27: правила en, es, pt дозволяють подвоєння після купленого бонусу",testdata/testing/f07_checks/pictures/milk_es_howto_today.png
 slot_milk,lang_text,,BUG-05,pass,обхід 2026-12-27: правила та «Як грати» вірменською перекладені,testdata/testing/f07_checks/pictures/milk_hy_howto_today.png
 slot_milk,lang_text,,BUG-14,pass,обхід 2026-12-27: у «¿Cómo jugar?» слова «Step» нема,testdata/testing/f07_checks/pictures/milk_es_howto_today.png
+slot_christmas_coin,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_glifo,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_glifo_lighthouse,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_halloween_coin,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_joker_256_ways,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_joker_777,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_joker_coin,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_joker_coin2,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_milk,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_minotaur_temple,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_santas_jugs,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_sekhmets_jugs,lang_text,,BUG-29,fail,російською значок «MAX BET» англійський,testdata/testing/f07_checks/pictures/max_bet_all_languages.png
+slot_milk,lang_text,,BUG-30,fail,описи бонусів у магазині англійською (he hy ka),testdata/testing/f07_checks/pictures/milk_ka_store_english.png
+slot_milk,ui_cases,,BUG-31,fail,у EUR «MAX BET 9» при 9.35 у конфігу,testdata/testing/launch_settings_2026-12-27/slot_milk_eur/bet_list.png
+slot_joker_coin2,lang_text,,BUG-24,fail,івритом розмір поля видно як «4×3» замість «3×4»,testdata/testing/f07_checks/pictures/joker_coin2_he_grid_reversed.png
+slot_santas_jugs,lang_text,,BUG-26,fail,івритом абзац таблиці виплат розкладений зліва направо,testdata/testing/f07_checks/pictures/santas_he_paytable_ltr.png
+slot_christmas_coin,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_glifo,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_glifo_lighthouse,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_halloween_coin,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_joker_256_ways,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_joker_777,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_joker_coin,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_joker_coin2,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_milk,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_minotaur_temple,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_santas_jugs,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_sekhmets_jugs,lang_text,,BUG-32,fail,російською підпис «POWERED BY» англійський,testdata/testing/f07_checks/pictures/joker_coin_ru_menu.png
+slot_glifo,lang_text,,BUG-26,fail,івритом абзац таблиці виплат розкладений зліва направо,testdata/testing/f07_checks/pictures/he_paytable_intro_ltr.png
+slot_glifo_lighthouse,lang_text,,BUG-26,fail,івритом абзац таблиці виплат розкладений зліва направо,testdata/testing/f07_checks/pictures/he_paytable_intro_ltr.png
+slot_halloween_coin,lang_text,,BUG-26,fail,івритом абзац таблиці виплат розкладений зліва направо,testdata/testing/f07_checks/pictures/he_paytable_intro_ltr.png
+slot_joker_256_ways,lang_text,,BUG-26,fail,івритом абзац таблиці виплат розкладений зліва направо,testdata/testing/f07_checks/pictures/he_paytable_intro_ltr.png
+slot_joker_coin,lang_text,,BUG-26,fail,івритом абзац таблиці виплат розкладений зліва направо,testdata/testing/f07_checks/pictures/he_paytable_intro_ltr.png
+slot_joker_coin2,lang_text,,BUG-26,fail,івритом абзац таблиці виплат розкладений зліва направо,testdata/testing/f07_checks/pictures/he_paytable_intro_ltr.png
+slot_milk,lang_text,,BUG-26,fail,івритом абзац таблиці виплат розкладений зліва направо,testdata/testing/f07_checks/pictures/he_paytable_intro_ltr.png
+slot_sekhmets_jugs,lang_text,,BUG-26,fail,івритом абзац таблиці виплат розкладений зліва направо,testdata/testing/f07_checks/pictures/he_paytable_intro_ltr.png
+slot_glifo_lighthouse,layout,,BUG-25,fail,у вікні 800×600 кнопки накривають MAJOR та GRAND,testdata/testing/f07_checks/pictures/bug25_800x600_lighthouse.png

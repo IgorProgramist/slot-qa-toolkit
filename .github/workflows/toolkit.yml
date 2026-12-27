@@ -1,4 +1,4 @@
-# CI for the ATATA QA toolkit (T19 / S11). Runs green in the private repository slot-qa-toolkit.
+# CI for the ATATA QA toolkit (T19 / S11). Runs green in the repository slot-qa-toolkit.
 # It assumes a repository whose root holds what the package holds: tools/, testdata/testing/ and testdata/deployment/.
 # (GitHub runs only a root .github folder: copy this file there).
 # It never opens a live game: the tests use recorded frames and a local Socket.IO server.
@@ -8,7 +8,7 @@ on:
   push:
   pull_request:
 
-# A newer push makes the older run useless: private minutes are limited.
+# A newer push makes the older run useless: runner minutes are not free.
 concurrency:
   group: toolkit-ci
   cancel-in-progress: true

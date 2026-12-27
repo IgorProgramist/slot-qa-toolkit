@@ -49,15 +49,19 @@ def newest_matrix(root: Path) -> Path:
     return max(root.glob("ui_matrix_*"), key=lambda path: path.name, default=root / "ui_matrix_none")
 
 
-def cell(counts: Counter, rules: list[str], known: dict[str, str], reason: str = "у записах нема такого раунду") -> str:
+def cell(counts: Counter, rules: list[str], known: dict[str, str], *reasons: str) -> str:
     failed = [rule for rule in rules if counts[rule, "mismatch"]]
     if failed:
         return f"fail ({known.get(failed[0], 'бага ще нема')})"
-    return "pass" if all(counts[rule, "match"] for rule in rules) else f"— ({reason})"
+    if all(counts[rule, "match"] for rule in rules):
+        return "pass"
+    return f"— ({'; '.join(reasons) or 'у записах нема такого раунду'})"
 
 
-def _measured(matrix: Path, slot: str) -> bool:
-    return all((matrix / f"{slot}_{on}" / "hits.csv").is_file() for on in ("phone", "desktop"))
+def has_hits(matrix: Path, slot: str) -> bool:
+    """Both screens have a hit table with something in it: a run that died leaves an empty file."""
+    tables = [matrix / f"{slot}_{on}" / "hits.csv" for on in ("phone", "desktop")]
+    return all(table.is_file() and table.stat().st_size > 0 for table in tables)
 
 
 def _counts(slot: str, unread: list[str]) -> Counter:
@@ -103,7 +107,7 @@ def build(content: dict | None = None) -> str:
         for slot in slots:
             hit = sorted(bug["id"] for bug in content["bugs"]
                          if row_id in bug.get("checklist", ()) and slot in (bug.get("slots") or ()))
-            measured = "pass" if _measured(matrix, slot) else "— (екран не виміряний)"
+            measured = "pass" if has_hits(matrix, slot) else "— (екран не виміряний)"
             cells.append(f"fail ({', '.join(hit)})" if hit else measured)
         lines.append(f"| {row_id} {name} | " + " | ".join(cells) + " |")
     if unread:

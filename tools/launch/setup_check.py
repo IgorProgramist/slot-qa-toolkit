@@ -47,7 +47,7 @@ def main(have: Callable[[str], bool] = present, run: Callable = subprocess.check
     steps = {
         "python packages": lambda: run([sys.executable, "-m", "pip", "install", *(_missing_modules() or PYTHON.values())]),
         "npm packages": lambda: run([NPM, "install"], cwd=node_root(WS)),
-        "chromium": lambda: run([NPX, "playwright", "install", "chromium"], cwd=WS),
+        "chromium": lambda: run([NPX, "playwright", "install", "chromium"], cwd=node_root(WS)),
     }
     for what, install in steps.items():
         if have(what):

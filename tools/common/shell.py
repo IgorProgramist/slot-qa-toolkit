@@ -3,6 +3,23 @@
 import re
 from html import escape
 
+# The same look on the older pages; on screen only, so a printed page and the PDF stay light.
+SCREEN_THEME = (
+    "@media screen{:root{--bg:#0a0a0a;--panel:#161412;--line:#2c2824;--cream:#fff1d6;--muted:#b9ad97;--orange:#ff5a1f}"
+    "body{background:var(--bg);color:var(--cream)}"
+    "h1,h2{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em}"
+    "h2{border-bottom:3px solid var(--orange)}a,.toc a,summary{color:var(--orange)}"
+    ".sub,small,.step small,.tile small,tr.not_run td.st{color:var(--muted)}"
+    "table,nav{background:var(--panel);color:var(--cream)}th{background:#221f1b}td,th,.card,.step,.tile,nav{border-color:var(--line)}"
+    ".card,.step,.tile{background:var(--panel);color:var(--cream)}.step{border-top-color:var(--orange)}"
+    "header{background:var(--panel);color:var(--cream);border-bottom:3px solid var(--orange)}"
+    "code{background:#2a2621;color:var(--cream)}pre{background:#000;border:1px solid var(--line)}"
+    ".tab,.filter,input{background:var(--panel);color:var(--cream);border-color:var(--line)}"
+    ".tab.on,.filter.on{background:var(--orange);color:#0a0a0a}"
+    "tr.pass td.st{color:#6fcf8e}tr.fail td.st{color:#ff8a75}.board .hit{background:#5a2a14}"
+    "svg text{fill:var(--cream)}}"
+)
+
 # The colours are those of atata.games; offline: no remote font or picture.
 STYLE = """:root{--bg:#0a0a0a;--panel:#161412;--line:#2c2824;--cream:#fff1d6;--muted:#b9ad97;--orange:#ff5a1f}
 *{box-sizing:border-box;margin:0;padding:0}

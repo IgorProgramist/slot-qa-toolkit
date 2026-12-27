@@ -26,6 +26,7 @@ TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 
 from common.config import parse_initial_state  # noqa: E402
+from common.shell import SCREEN_THEME  # noqa: E402
 from common.evidence_scan import scan_file  # noqa: E402
 from common.frames import read_frames  # noqa: E402
 from common.verdicts import Verdict  # noqa: E402
@@ -432,7 +433,7 @@ def build_full_report(content: dict, base: Path, out: Path) -> Path:
         sections.append("<h2>AI у перевірці правил</h2>" + _list(content["ai"]))
     html = (
         f'<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>{_text(content["title"])}</title>'
-        f"<style>{CSS}</style></head><body>{''.join(sections)}{FILTER}</body></html>"
+        f"<style>{CSS}{SCREEN_THEME}</style></head><body>{''.join(sections)}{FILTER}</body></html>"
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")

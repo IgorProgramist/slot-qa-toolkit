@@ -23,6 +23,7 @@ from screen_verdicts import Verdict, load  # noqa: E402
 import run_all  # noqa: E402
 import gate  # noqa: E402
 from testcase_gen.generate import _plural, generate_cases  # noqa: E402
+from common.shell import SCREEN_THEME  # noqa: E402
 
 REPORTS = BASE / "testdata/deployment" / "report" / "reports"
 OUT = REPORTS / "QA_TEST_CASES.html"
@@ -300,7 +301,7 @@ def _extra_panel(rows: list[dict]) -> str:
                    f'<td>{escape(r["title"])}<br><small>{escape(r["steps"])}</small></td><td>{escape(r["expected"])}</td>'
                    f'<td class="st">{STATUS_WORDS.get(r["status"], escape(r["status"]))}</td><td>{escape(fact_uk(r["fact"]))}</td>'
                    f'<td>{escape(r["not_checked"])}</td></tr>' for r in rows)
-    return ('<h2>Поза чеклістом</h2><p>Негативне тестування, відновлення та дослідницькі сесії.</p><div class="scroll"><table>'
+    return ('<h2>Поза чеклістом</h2><p>Негативні перевірки, відновлення та вільні сесії.</p><div class="scroll"><table>'
             '<tr><th>ID</th><th>Слоти</th><th>Що пробували</th><th>Очікували</th><th>Статус</th><th>Факт</th><th>Не перевірено</th></tr>'
             f'{body}</table></div>')
 
@@ -330,7 +331,7 @@ def render(items: list[dict], extra: list[dict] = (), bugs: list[dict] = ()) -> 
         panels += f'<section id="extra">{_extra_panel(extra)}</section>'
     data = json.dumps({slot: dict(c) for slot, c in counts.items()}).replace("<", "\\u003c")
     return (f'<!doctype html>\n<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f"<title>ATATA · тест-кейси 12 слотів</title><style>{STYLE}</style></head><body>"
+            f"<title>ATATA · тест-кейси 12 слотів</title><style>{STYLE}{SCREEN_THEME}</style></head><body>"
             f"<header><h1>Тест-кейси 12 слотів · демо, не stage</h1></header><nav>{tabs}</nav>{panels}"
             f'<script type="application/json" id="counts">{data}</script><script>{SCRIPT}</script></body></html>\n')
 
