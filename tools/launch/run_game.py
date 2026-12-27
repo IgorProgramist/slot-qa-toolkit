@@ -1,6 +1,6 @@
 """One click: a game (or all of them) is played for three spins and a folder with everything about it is left.
 
-    py -3.14 -I -X utf8 tools/launch/run_game.py <slot|all> --out <folder>
+    py -3.14 -I -X utf8 TOOLS/launch/run_game.py <slot|all> --out <folder>
 
 <folder>/<slot>/<date>_<time>/ holds screenshots/, summary.html, report.html, frames.jsonl and run.log.
 Exit 0 all matched, 1 a round did not match, 2 the run could not start, 3 a secret is in the folder, 5 the server
@@ -9,6 +9,7 @@ refused (429 or 403). `all` stops on 3 and 5.
 
 import argparse
 import html
+import os
 import sys
 import time
 from collections import Counter
@@ -24,6 +25,12 @@ from slot_inventory.inventory import SLOTS_PATH, Slot, live_capture, load_slots 
 
 SPINS = 3
 EXTRA = ("--keep-screenshots", "--viewport", "1280x720")
+
+
+def options(platform: str, env) -> tuple[str, ...]:
+    """A Linux machine with a screen but no graphics card (the CI runner) plays in a real window: without one the game
+    drawn in software never takes the Spin click."""
+    return EXTRA[:1] if platform != "win32" and env.get("DISPLAY") else EXTRA
 
 
 def _findings(folder: Path) -> tuple[Counter, list[str]]:
@@ -66,7 +73,7 @@ def _one(slot: Slot, out: Path, capture: Callable, sleep: Callable[[float], None
         seen.append(Path(folder))
         return capture(slot, folder, spins, extra=extra)
 
-    result = run_live(slot, SPINS, day, out, capture=recording, sleep=sleep, log=log, extra=EXTRA, label=clock)
+    result = run_live(slot, SPINS, day, out, capture=recording, sleep=sleep, log=log, extra=options(sys.platform, os.environ), label=clock)
     folder = seen[0]
     folder.mkdir(parents=True, exist_ok=True)
     code = {0: 0, 3: 3, 5: 5}.get(result, 2)

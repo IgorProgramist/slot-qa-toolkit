@@ -10,6 +10,7 @@ TOOLS = Path(__file__).resolve().parents[2]
 BASE = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 
+from launch import run_game  # noqa: E402
 from launch.run_game import main  # noqa: E402
 from launch.setup_check import main as setup  # noqa: E402
 from slot_inventory.inventory import CaptureRun, load_slots, SLOTS_PATH  # noqa: E402
@@ -119,3 +120,9 @@ def test_setup_installs_the_npm_packages_where_the_package_lists_them(tmp_path) 
     (tmp_path / "package.json").write_text('{"dependencies": {"playwright": "1"}}', encoding="utf-8")
     assert node_root(ws) == tmp_path
     assert {"rapidocr", "onnxruntime"} <= set(PYTHON.values())
+
+
+def test_a_machine_without_a_graphics_card_plays_in_a_real_window_of_its_virtual_screen() -> None:
+    # live-demo #1: software WebGL without a window, the game never took the Spin click (NO_SPIN_ACK)
+    assert run_game.options("linux", {"DISPLAY": ":99"}) == ("--keep-screenshots",)
+    assert run_game.options("win32", {}) == run_game.options("linux", {}) == ("--keep-screenshots", "--viewport", "1280x720")
