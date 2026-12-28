@@ -1,11 +1,15 @@
 """F08 T3: the walks' pictures in the layout of the package: by game and window, by language and game, two kinds of collage."""
 
 import json
+import shutil
 from pathlib import Path
 
+import pytest
 from PIL import Image, ImageDraw
 
 from shots import collect as c
+
+needs_ffmpeg = pytest.mark.skipif(shutil.which(c.FFMPEG) is None, reason="ffmpeg is not on PATH")
 
 
 def _png(path: Path, seed: int, size: tuple[int, int] = (320, 180)) -> Path:
@@ -42,6 +46,7 @@ def _files(out: Path) -> set[str]:
     return {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
 
 
+@needs_ffmpeg
 def test_the_layout_and_the_names_of_the_games(tmp_path) -> None:
     c.collect(_raw(tmp_path), tmp_path / "out")
 
@@ -52,6 +57,7 @@ def test_the_layout_and_the_names_of_the_games(tmp_path) -> None:
     assert not [f for f in files if "slot_" in f or f.endswith((".png", ".html")) or "approx" in f]
 
 
+@needs_ffmpeg
 def test_the_same_screen_twice_in_one_folder_is_kept_once_and_a_short_folder_is_said(tmp_path) -> None:
     c.collect(_raw(tmp_path), tmp_path / "out")
 
@@ -59,6 +65,7 @@ def test_the_same_screen_twice_in_one_folder_is_kept_once_and_a_short_folder_is_
     assert mobile["count"] == 2 and mobile["why"]  # the third picture is the first one again; fewer than 10 is said
 
 
+@needs_ffmpeg
 def test_a_feature_collage_names_the_games_that_lack_it(tmp_path) -> None:
     c.collect(_raw(tmp_path), tmp_path / "out")
 
@@ -66,6 +73,7 @@ def test_a_feature_collage_names_the_games_that_lack_it(tmp_path) -> None:
     assert features["store"]["games"] == ["milk_runners"] and features["store"]["lacks"] == ["joker_coin_extra_row"]
 
 
+@needs_ffmpeg
 def test_a_picture_that_asks_to_turn_the_screen_is_refused(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(c, "read_text", lambda path: "Rotate your device" if path.name == "02.png" and "mobile" in str(path) else "")
 
@@ -91,6 +99,7 @@ def _dialog(path: Path, words: int) -> None:
     image.save(path)
 
 
+@needs_ffmpeg
 def test_two_screens_that_differ_only_inside_a_dialog_are_both_kept(tmp_path) -> None:
     cell = tmp_path / "raw" / "games" / "slot_milk" / "16x9"
     _dialog(cell / "01.png", 2)
@@ -102,6 +111,7 @@ def test_two_screens_that_differ_only_inside_a_dialog_are_both_kept(tmp_path) ->
     assert c.collect(tmp_path / "raw", tmp_path / "out") == 2  # the repeat of one state goes, the other state stays
 
 
+@needs_ffmpeg
 def test_a_game_without_a_walk_at_16x9_is_named_as_lacking(tmp_path) -> None:
     raw = _raw(tmp_path)
     _cell(raw / "games" / "slot_glifo" / "mobile", [("main", 30)])
@@ -112,6 +122,7 @@ def test_a_game_without_a_walk_at_16x9_is_named_as_lacking(tmp_path) -> None:
     assert "glifo_ways" in features["store"]["lacks"]
 
 
+@needs_ffmpeg
 def test_a_picture_of_an_earlier_run_does_not_stay_in_the_package(tmp_path) -> None:
     stale = tmp_path / "out" / "games" / "slot_old" / "16x9" / "01.jpg"
     stale.parent.mkdir(parents=True)
@@ -122,6 +133,7 @@ def test_a_picture_of_an_earlier_run_does_not_stay_in_the_package(tmp_path) -> N
     assert not stale.exists()
 
 
+@needs_ffmpeg
 def test_the_bought_bonuses_make_their_own_collage_from_the_recorded_videos(tmp_path) -> None:
     import subprocess
 

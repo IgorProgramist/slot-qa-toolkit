@@ -23,7 +23,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
 
-FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "I:/Work/Projects/Bgaming/ffmpeg/bin/ffmpeg.exe"
+FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
 NAMES = {"slot_milk": "milk_runners", "slot_glifo": "glifo_ways", "slot_joker_coin2": "joker_coin_extra_row"}
 FEATURES = {"store": ("store",), "paytable": ("paytable_top",), "menu": ("menu",), "history": ("my_bets",),
             "how_to_play": ("how_to_play",), "bet_panel": ("bet_panel",)}
@@ -58,6 +58,9 @@ def _changed(a: Image.Image, b: Image.Image) -> float:
 def _jpg(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(source), "-q:v", "3", str(target)], check=True)
+    with Image.open(target) as image:  # the package is mostly pictures: quality 70 halves them, the small text still reads
+        small = image.convert("RGB")
+    small.save(target, quality=70, optimize=True, progressive=True)
 
 
 def _shots(folder: Path) -> list[tuple[str, Path]]:
