@@ -1,78 +1,141 @@
-"""F07 T8: one folder of screenshots by game, ratio and language, small JPEGs, the same picture once."""
+"""F08 T3: the walks' pictures in the layout of the package: by game and window, by language and game, two kinds of collage."""
 
+import json
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
-from shots.collect import collect, folder_of, main
+from shots import collect as c
 
 
-def _png(path: Path, size: tuple[int, int], color: str = "red") -> Path:
+def _png(path: Path, seed: int, size: tuple[int, int] = (320, 180)) -> Path:
+    """A picture that is clearly different for another seed, and hardly for the same seed."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    Image.new("RGB", size, color).save(path)
+    image = Image.new("RGB", size, "black")
+    draw = ImageDraw.Draw(image)
+    for k in range(8):
+        x, y = (seed * 37 + k * 53) % (size[0] - 40), (seed * 91 + k * 29) % (size[1] - 30)
+        draw.rectangle([x, y, x + 40, y + 30], fill=((seed * 50) % 256, (k * 40) % 256, 200))
+    image.save(path)
     return path
 
 
-def _sources(tmp_path: Path) -> tuple[Path, Path]:
-    walk, ratios = tmp_path / "walk", tmp_path / "ratios"
-    _png(walk / "screens_slot_milk_en" / "main.png", (412, 839), "red")
-    _png(walk / "screens_slot_milk_he" / "main.png", (412, 839), "blue")
-    _png(ratios / "slot_milk_desktop" / "game_desktop_1024x768.png", (1024, 768))
-    _png(ratios / "slot_milk_phone" / "game_phone_1024x768.png", (1024, 768))  # the same bytes: kept once
-    _png(ratios / "slot_milk_phone" / "game_phone_768x1024.png", (768, 1024), "green")
-    return walk, ratios
+def _cell(folder: Path, shots: list[tuple[str, int]], absent=()) -> None:
+    states = []
+    for at, (state, seed) in enumerate(shots, 1):
+        _png(folder / f"{at:02d}.png", seed)
+        states.append({"file": f"{at:02d}.png", "state": state})
+    (folder / "states.json").write_text(json.dumps({"states": states, "absent": list(absent), "short": ""}), encoding="utf-8")
 
 
-def test_a_folder_name_says_the_ratio_without_signs_a_path_refuses() -> None:
-    assert folder_of(1024, 768) == "4x3" and folder_of(412, 839) == "approx_9x18"
+def _raw(tmp_path: Path) -> Path:
+    raw = tmp_path / "raw"
+    _cell(raw / "games" / "slot_milk" / "16x9", [("main", 1), ("menu", 2), ("store", 3), ("paytable_top", 4)])
+    _cell(raw / "games" / "slot_joker_coin2" / "16x9", [("main", 5), ("paytable_top", 6)], absent=["store"])
+    _cell(raw / "games" / "slot_milk" / "mobile", [("main", 7), ("main_sideways", 8), ("menu", 7)])
+    for at, lang in enumerate(("en", "es")):
+        _cell(raw / "languages" / lang / "slot_milk", [("main", 10 + at), ("paytable_top", 20 + at)])
+    return raw
 
 
-def test_games_and_languages_get_their_own_folders(tmp_path: Path) -> None:
-    walk, ratios = _sources(tmp_path)
-
-    collect(walk, ratios, tmp_path / "screenshots")
-
-    names = sorted(p.relative_to(tmp_path / "screenshots").as_posix() for p in (tmp_path / "screenshots").rglob("*") if p.is_file())
-    assert names == [
-        "games/slot_milk/3x4/slot_milk_3x4_en_768x1024_touch.jpg",
-        "games/slot_milk/4x3/slot_milk_4x3_en_1024x768_desktop.jpg",
-        "index.html",
-        "languages/by-language/en/approx_9x18/slot_milk_approx_9x18_en_412x839.jpg",
-        "languages/by-language/he/approx_9x18/slot_milk_approx_9x18_he_412x839.jpg",
-        "languages/collages/approx_9x18/412x839-slot_milk.jpg",
-    ]
+def _files(out: Path) -> set[str]:
+    return {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
 
 
-def test_the_collage_holds_every_language_side_by_side(tmp_path: Path) -> None:
-    walk, ratios = _sources(tmp_path)
+def test_the_layout_and_the_names_of_the_games(tmp_path) -> None:
+    c.collect(_raw(tmp_path), tmp_path / "out")
 
-    collect(walk, ratios, tmp_path / "out")
-
-    with Image.open(tmp_path / "out/languages/collages/approx_9x18/412x839-slot_milk.jpg") as collage:
-        assert collage.width == 2 * 412 and collage.height > 839  # two tiles, with a line that names each language
-
-
-def test_the_index_links_every_picture(tmp_path: Path) -> None:
-    walk, ratios = _sources(tmp_path)
-
-    collect(walk, ratios, tmp_path / "out")
-
-    page = (tmp_path / "out/index.html").read_text(encoding="utf-8")
-    for path in (tmp_path / "out").rglob("*.jpg"):
-        assert f'href="{path.relative_to(tmp_path / "out").as_posix()}"' in page, path
+    files = _files(tmp_path / "out")
+    assert {"games/milk_runners/16x9/01.jpg", "games/joker_coin_extra_row/16x9/02.jpg", "games/milk_runners/mobile/02_sideways.jpg",
+            "languages/by-language/es/milk_runners/01.jpg", "languages/collages/games/milk_runners.jpg",
+            "languages/collages/features/store.jpg", "languages/collages/features/paytable.jpg", "manifest.json"} <= files
+    assert not [f for f in files if "slot_" in f or f.endswith((".png", ".html")) or "approx" in f]
 
 
-def test_no_pictures_is_an_error_not_an_empty_folder(tmp_path: Path, capsys) -> None:
-    assert main(["--walk", str(tmp_path / "w"), "--ratios", str(tmp_path / "r"), "--out", str(tmp_path / "o")]) == 2
+def test_the_same_screen_twice_in_one_folder_is_kept_once_and_a_short_folder_is_said(tmp_path) -> None:
+    c.collect(_raw(tmp_path), tmp_path / "out")
+
+    mobile = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))["folders"]["games/milk_runners/mobile"]
+    assert mobile["count"] == 2 and mobile["why"]  # the third picture is the first one again; fewer than 10 is said
+
+
+def test_a_feature_collage_names_the_games_that_lack_it(tmp_path) -> None:
+    c.collect(_raw(tmp_path), tmp_path / "out")
+
+    features = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))["features"]
+    assert features["store"]["games"] == ["milk_runners"] and features["store"]["lacks"] == ["joker_coin_extra_row"]
+
+
+def test_a_picture_that_asks_to_turn_the_screen_is_refused(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(c, "read_text", lambda path: "Rotate your device" if path.name == "02.png" and "mobile" in str(path) else "")
+
+    c.collect(_raw(tmp_path), tmp_path / "out")
+
+    assert not (tmp_path / "out" / "games" / "milk_runners" / "mobile" / "02_sideways.jpg").exists()
+
+
+def test_no_pictures_is_an_error_not_an_empty_folder(tmp_path, capsys) -> None:
+    assert c.main(["--raw", str(tmp_path / "w"), "--out", str(tmp_path / "o")]) == 2
     assert not (tmp_path / "o").exists() and "no pictures" in capsys.readouterr().err
 
 
-def test_a_language_whose_picture_is_the_same_bytes_keeps_its_own_file(tmp_path: Path) -> None:
-    walk, ratios = _sources(tmp_path)
-    _png(walk / "screens_slot_milk_ru" / "main.png", (412, 839), "red")  # the bytes of the English one
+def _dialog(path: Path, words: int) -> None:
+    """A small dialog over the same dimmed game: the two screens differ in a few lines of text only."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image = Image.new("RGB", (320, 180), (30, 30, 30))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle([0, 0, 159, 179], fill=(120, 90, 60))
+    draw.rectangle([100, 30, 220, 150], fill=(20, 20, 24))
+    for k in range(words):
+        draw.rectangle([110, 40 + 14 * k, 180, 43 + 14 * k], fill=(120, 120, 120))  # thin grey text
+    image.save(path)
 
-    collect(walk, ratios, tmp_path / "out")
 
-    assert (tmp_path / "out/languages/by-language/ru/approx_9x18/slot_milk_approx_9x18_ru_412x839.jpg").is_file()
-    with Image.open(tmp_path / "out/languages/collages/approx_9x18/412x839-slot_milk.jpg") as collage:
-        assert collage.width == 3 * 412
+def test_two_screens_that_differ_only_inside_a_dialog_are_both_kept(tmp_path) -> None:
+    cell = tmp_path / "raw" / "games" / "slot_milk" / "16x9"
+    _dialog(cell / "01.png", 2)
+    _dialog(cell / "02.png", 4)
+    _dialog(cell / "03.png", 4)
+    states = [{"file": "01.png", "state": "menu"}, {"file": "02.png", "state": "paytable_top"}, {"file": "03.png", "state": "paytable_top"}]
+    (cell / "states.json").write_text(json.dumps({"states": states}), encoding="utf-8")
+
+    assert c.collect(tmp_path / "raw", tmp_path / "out") == 2  # the repeat of one state goes, the other state stays
+
+
+def test_a_game_without_a_walk_at_16x9_is_named_as_lacking(tmp_path) -> None:
+    raw = _raw(tmp_path)
+    _cell(raw / "games" / "slot_glifo" / "mobile", [("main", 30)])
+
+    c.collect(raw, tmp_path / "out")
+
+    features = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))["features"]
+    assert "glifo_ways" in features["store"]["lacks"]
+
+
+def test_a_picture_of_an_earlier_run_does_not_stay_in_the_package(tmp_path) -> None:
+    stale = tmp_path / "out" / "games" / "slot_old" / "16x9" / "01.jpg"
+    stale.parent.mkdir(parents=True)
+    stale.write_bytes(b"old")
+
+    c.collect(_raw(tmp_path), tmp_path / "out")
+
+    assert not stale.exists()
+
+
+def test_the_bought_bonuses_make_their_own_collage_from_the_recorded_videos(tmp_path) -> None:
+    import subprocess
+
+    raw = _raw(tmp_path)
+    video = raw / "features" / "videos" / "slot_milk_2026-12-28_buy_standard" / "page.webm"
+    video.parent.mkdir(parents=True)
+    # 3 s of red, then 1 s of blue: the frame at three quarters of the way is past the store and in the bonus
+    subprocess.run([c.FFMPEG, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=red:s=320x180:d=2.8", "-f", "lavfi", "-i",
+                    "color=blue:s=320x180:d=1.2", "-filter_complex", "[0][1]concat=n=2:v=1[v]", "-map", "[v]", str(video)], check=True)
+
+    c.collect(raw, tmp_path / "out")
+
+    features = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))["features"]
+    assert features["bonus"]["games"] == ["milk_runners"] and features["bonus"]["lacks"] == ["joker_coin_extra_row"]
+    with Image.open(tmp_path / "out" / "languages" / "collages" / "features" / "bonus.jpg") as sheet:
+        red, _, blue = sheet.convert("RGB").getpixel((200, 120))
+    assert blue > 200 and red < 80

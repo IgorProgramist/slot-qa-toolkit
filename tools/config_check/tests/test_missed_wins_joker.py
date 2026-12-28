@@ -8,7 +8,7 @@ import pytest
 
 from config_check.missed import checked_boards, compare_wins, load, public_rules
 
-RECORDING = (Path(__file__).resolve().parents[3] / "testdata/deployment" / "report" / "evidence" /
+RECORDING = (Path(__file__).resolve().parents[3] / "tools/testdata/deployment" / "report" / "evidence" /
              "slot_joker_777" / "2026-12-22_spins30" / "frames.jsonl")
 
 

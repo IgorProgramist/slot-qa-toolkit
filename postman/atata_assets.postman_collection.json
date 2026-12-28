@@ -1,0 +1,1189 @@
+{
+ "info": {
+  "name": "ATATA demo: assets of each slot",
+  "description": "The scripts and styles each client names are served. Pictures a recording was refused are asked again: red until they are served.\n\nGET only: no session, no bet, nothing is changed. Run (2 s between requests):\n    newman run <this file> --delay-request 2000\nAnother target: --env-var \"host_<slot>=<host>\", --env-var \"site=<host>\"; a plain-HTTP target also needs --env-var \"scheme=http\".",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "scheme",
+   "value": "https"
+  },
+  {
+   "key": "site",
+   "value": "atata.games"
+  },
+  {
+   "key": "host_slot_christmas_coin",
+   "value": "d5ggmgztm1x97.cloudfront.net"
+  },
+  {
+   "key": "host_slot_glifo",
+   "value": "duh4kq3rvmw14.cloudfront.net"
+  },
+  {
+   "key": "host_slot_glifo_lighthouse",
+   "value": "d164rzlwabkghb.cloudfront.net"
+  },
+  {
+   "key": "host_slot_halloween_coin",
+   "value": "d20q8wy0btuh75.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_256_ways",
+   "value": "d38x0ejc28nc9l.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_777",
+   "value": "d28xgpeiu4ft2h.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_coin",
+   "value": "d2rxhu63gu6m05.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_coin2",
+   "value": "d1iph38hxlifxz.cloudfront.net"
+  },
+  {
+   "key": "host_slot_milk",
+   "value": "d3ni911mnttpty.cloudfront.net"
+  },
+  {
+   "key": "host_slot_minotaur_temple",
+   "value": "d3k0v9ajwvfwh1.cloudfront.net"
+  },
+  {
+   "key": "host_slot_santas_jugs",
+   "value": "d37c4c78x6k6lb.cloudfront.net"
+  },
+  {
+   "key": "host_slot_sekhmets_jugs",
+   "value": "d16qsznd256mqu.cloudfront.net"
+  }
+ ],
+ "item": [
+  {
+   "name": "slot_christmas_coin",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_christmas_coin}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_christmas_coin}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_christmas_coin}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_glifo",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_glifo}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_glifo}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_glifo}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_glifo_lighthouse",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_glifo_lighthouse}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_glifo_lighthouse}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_halloween_coin",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_halloween_coin}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_halloween_coin}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_256_ways",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_256_ways}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_joker_256_ways}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_joker_256_ways}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_777",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_777}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_joker_777}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_joker_777}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_coin",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_coin}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_joker_coin}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_joker_coin}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_coin2",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_coin2}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_joker_coin2}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_joker_coin2}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_milk",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_milk}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_milk}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_minotaur_temple",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_minotaur_temple}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_minotaur_temple}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_minotaur_temple}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_santas_jugs",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_santas_jugs}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_santas_jugs}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_santas_jugs}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_sekhmets_jugs",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "const refs = [...pm.response.text().matchAll(/(?:src|href)=\"((?:\\.\\/|\\/)?assets\\/[^\"]+\\.(?:js|css))\"/g)].map((m) => m[1]);",
+       "pm.test(\"names its scripts and styles\", function () { pm.expect(refs).to.not.be.empty; });",
+       "const host = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_sekhmets_jugs}}\");",
+       "const folder = pm.variables.replaceIn(\"{{scheme}}://{{host_slot_sekhmets_jugs}}/\");",
+       "refs.forEach(function (ref, at) {",
+       "  setTimeout(function () {",
+       "    const address = ref.startsWith(\"/\") ? host + ref : folder + ref.replace(/^\\.\\//, \"\");",
+       "    pm.sendRequest(address, function (error, answer) {",
+       "      pm.test(\"served: \" + ref, function () {",
+       "        pm.expect(error).to.be.null;",
+       "        pm.expect(answer.code).to.equal(200);",
+       "        pm.expect(answer.headers.get(\"Content-Type\")).to.match(/javascript|css/);",
+       "      });",
+       "    });",
+       "  }, 2000 * (at + 1));",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/fs-intro/desktop/assets/logo_coin_cauldron.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/fs-intro/desktop/assets/logo_coin_cauldron.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/fs-intro/desktop/assets/logo_halloween_coin.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/fs-intro/desktop/assets/logo_halloween_coin.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/hw-intro/desktop/assets/logo_halloween_coin.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/hw-intro/desktop/assets/logo_halloween_coin.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/hw-intro/desktop/assets/logo_spooky_spins.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/hw-intro/desktop/assets/logo_spooky_spins.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/fs-intro/desktop/assets/hw_collector.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/fs-intro/desktop/assets/hw_collector.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/fs-intro/desktop/assets/hw_payer.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/fs-intro/desktop/assets/hw_payer.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/fs-intro/desktop/assets/hw_sweeper.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/fs-intro/desktop/assets/hw_sweeper.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/hw-intro/mobile-portrait/assets/logo_halloween_coin.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/hw-intro/mobile-portrait/assets/logo_halloween_coin.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/fs-intro/mobile-portrait/assets/hw_payer.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/fs-intro/mobile-portrait/assets/hw_payer.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/fs-intro/mobile-portrait/assets/hw_collector.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/fs-intro/mobile-portrait/assets/hw_collector.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/fs-intro/mobile-portrait/assets/logo_coin_cauldron.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/fs-intro/mobile-portrait/assets/logo_coin_cauldron.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/fs-intro/mobile-portrait/assets/logo_halloween_coin.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/fs-intro/mobile-portrait/assets/logo_halloween_coin.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/hw-intro/mobile-portrait/assets/logo_spooky_spins.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/hw-intro/mobile-portrait/assets/logo_spooky_spins.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset hc/fs-intro/mobile-portrait/assets/hw_sweeper.webp",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/assets/hc/fs-intro/mobile-portrait/assets/hw_sweeper.webp",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset bonus-intro/milk-road-mask-text.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/bonus-intro/milk-road-mask-text.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset bonus-intro/milk-road-mask-metal.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/bonus-intro/milk-road-mask-metal.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset fx/transition/tumbleweed_2.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/fx/transition/tumbleweed_2.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset fx/transition/tumbleweed_1.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/fx/transition/tumbleweed_1.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset fx/transition/wanted.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/fx/transition/wanted.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset sym_M1-axf3T5dH.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/sym_M1-axf3T5dH.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset sym_W-zcm2pQAD.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/sym_W-zcm2pQAD.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset button-1S8xYgTj.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/button-1S8xYgTj.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset sym_M2-BzbIr6q2.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/sym_M2-BzbIr6q2.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset sym_H2-nSHL5VoS.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/sym_H2-nSHL5VoS.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset sym_H1-CryeI9kr.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/sym_H1-CryeI9kr.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset cat/atlas/cat-idle-a0.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/cat/atlas/cat-idle-a0.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset cat/atlas/cat-idle-c0.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/cat/atlas/cat-idle-c0.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset cat/atlas/cat-fs-a0.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/cat/atlas/cat-fs-a0.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset cat/atlas/cat-fs-c0.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/cat/atlas/cat-fs-c0.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset cat/atlas/cat-shared-c0.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/cat/atlas/cat-shared-c0.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset cat/atlas/cat-an-a0.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/cat/atlas/cat-an-a0.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset cat/atlas/cat-an-c0.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/cat/atlas/cat-an-c0.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset cat/atlas/cat-bw-a0.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/cat/atlas/cat-bw-a0.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "asset cat/atlas/cat-bw-c0.avif",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/assets/cat/atlas/cat-bw-c0.avif",
+    "description": "A recording was refused this file (403): red until it is served."
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+       "pm.test(\"an image\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\//); pm.expect(pm.response.responseSize).to.be.above(0); });"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

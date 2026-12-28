@@ -1,6 +1,6 @@
 """Every console, HTTP and failure line of every run, grouped by slot and cause into one table.
 
-    py -3.14 -I tools/log_triage/triage.py        # testdata/testing/log_triage.csv
+    py -3.14 -I tools/log_triage/triage.py        # tools/testdata/testing/log_triage.csv
 
 Read: console.txt and http_errors.txt of each recording and the logs of the queues. A file name in a refused asset is
 replaced by its folder and extension, so forty files of one missing folder are one cause.
@@ -14,8 +14,8 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[2]
-EVIDENCE = BASE / "testdata/deployment" / "report" / "evidence"
-OUT = BASE / "testdata/testing" / "log_triage.csv"
+EVIDENCE = BASE / "tools/testdata/deployment" / "report" / "evidence"
+OUT = BASE / "tools/testdata/testing" / "log_triage.csv"
 FIELDS = ("slot", "cause", "lines", "runs", "example")
 SLOT = re.compile(r"slot_[a-z0-9_]+?(?=_[0-9]|$)|slot_[a-z0-9_]+")
 NOT_SERVED = re.compile(r"^(\d{3}) [^/]+/(.*)$")
@@ -69,8 +69,8 @@ def triage(roots: list[Path], logs: list[Path]) -> list[dict]:
 
 
 def main() -> int:
-    roots = [EVIDENCE, *sorted(BASE.glob("testdata/testing/all_slots_*")), *sorted(BASE.glob("testdata/testing/retest_*/runs"))]
-    logs = [*BASE.glob("testdata/testing/all_slots_*/logs"), *BASE.glob("testdata/testing/retest_*/logs")]
+    roots = [EVIDENCE, *sorted(BASE.glob("tools/testdata/testing/all_slots_*")), *sorted(BASE.glob("tools/testdata/testing/retest_*/runs"))]
+    logs = [*BASE.glob("tools/testdata/testing/all_slots_*/logs"), *BASE.glob("tools/testdata/testing/retest_*/logs")]
     rows = triage(roots, logs)
     with OUT.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")

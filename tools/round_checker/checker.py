@@ -1,4 +1,4 @@
-"""Round invariants (the RJ rules) for one spin (field map: testdata/testing/round_json_checks.md).
+"""Round invariants (the RJ rules) for one spin (field map: tools/testdata/testing/round_json_checks.md).
 
 Money is `Decimal(str(x))`, never float equality. Balance invariant is TWO-STEP: the spin ACK balance is
 `before - stake`; the win is credited at `round_finished`, so the balance after it is

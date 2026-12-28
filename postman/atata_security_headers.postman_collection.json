@@ -1,0 +1,583 @@
+{
+ "info": {
+  "name": "ATATA demo: security headers",
+  "description": "The headers a browser uses to protect the player, on the game page and on the client.\n\nGET only: no session, no bet, nothing is changed. Run (2 s between requests):\n    newman run <this file> --delay-request 2000\nAnother target: --env-var \"host_<slot>=<host>\", --env-var \"site=<host>\"; a plain-HTTP target also needs --env-var \"scheme=http\".",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "scheme",
+   "value": "https"
+  },
+  {
+   "key": "site",
+   "value": "atata.games"
+  },
+  {
+   "key": "host_slot_christmas_coin",
+   "value": "d5ggmgztm1x97.cloudfront.net"
+  },
+  {
+   "key": "host_slot_glifo",
+   "value": "duh4kq3rvmw14.cloudfront.net"
+  },
+  {
+   "key": "host_slot_glifo_lighthouse",
+   "value": "d164rzlwabkghb.cloudfront.net"
+  },
+  {
+   "key": "host_slot_halloween_coin",
+   "value": "d20q8wy0btuh75.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_256_ways",
+   "value": "d38x0ejc28nc9l.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_777",
+   "value": "d28xgpeiu4ft2h.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_coin",
+   "value": "d2rxhu63gu6m05.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_coin2",
+   "value": "d1iph38hxlifxz.cloudfront.net"
+  },
+  {
+   "key": "host_slot_milk",
+   "value": "d3ni911mnttpty.cloudfront.net"
+  },
+  {
+   "key": "host_slot_minotaur_temple",
+   "value": "d3k0v9ajwvfwh1.cloudfront.net"
+  },
+  {
+   "key": "host_slot_santas_jugs",
+   "value": "d37c4c78x6k6lb.cloudfront.net"
+  },
+  {
+   "key": "host_slot_sekhmets_jugs",
+   "value": "d16qsznd256mqu.cloudfront.net"
+  }
+ ],
+ "item": [
+  {
+   "name": "slot_christmas_coin page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_christmas_coin/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_glifo page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_glifo/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_glifo_lighthouse page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_glifo_lighthouse/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_halloween_coin page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_halloween_coin/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_256_ways page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_joker_256_ways/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_777 page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_joker_777/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_coin page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_joker_coin/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_coin2 page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_joker_coin2/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_milk page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_milk/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_minotaur_temple page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_minotaur_temple/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_santas_jugs page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_santas_jugs/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_sekhmets_jugs page",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{site}}/games/slot_sekhmets_jugs/play"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });",
+       "pm.test(\"Referrer-Policy is set\", function () { pm.response.to.have.header(\"Referrer-Policy\"); });",
+       "pm.test(\"Content-Security-Policy is set\", function () { pm.response.to.have.header(\"Content-Security-Policy\"); });",
+       "pm.test(\"cannot be framed by a stranger\", function () { pm.expect(Boolean(pm.response.headers.get(\"X-Frame-Options\")) || /frame-ancestors/.test(pm.response.headers.get(\"Content-Security-Policy\") || \"\")).to.be.true; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_christmas_coin client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_christmas_coin}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_glifo client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_glifo}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_glifo_lighthouse client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_halloween_coin client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_256_ways client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_256_ways}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_777 client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_777}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_coin client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_coin}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_coin2 client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_coin2}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_milk client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_minotaur_temple client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_minotaur_temple}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_santas_jugs client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_santas_jugs}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_sekhmets_jugs client",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"Strict-Transport-Security is set\", function () { pm.response.to.have.header(\"Strict-Transport-Security\"); });",
+       "pm.test(\"X-Content-Type-Options is set\", function () { pm.response.to.have.header(\"X-Content-Type-Options\"); });"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

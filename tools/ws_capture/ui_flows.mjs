@@ -186,7 +186,7 @@ export async function main(argv, { captureRun = capture } = {}) {
   const read = () => readFileSync(file, 'utf8');
   const rows = [];
   const broken = [];
-  const relative = (name) => `${pictures.replace(/\\/g, '/').replace(/^.*?(testdata\/testing\/)/, '$1')}/${slot}_flow_${name}.jpg`;
+  const relative = (name) => `${pictures.replace(/\\/g, '/').replace(/^.*?(tools\/testdata\/testing\/)/, '$1')}/${slot}_flow_${name}.jpg`;
   const add = (verdict) => { if (verdict) rows.push({ ...verdict, picture: relative(verdict.picture) }); };
   const save = () => writeFileSync(path.join(out, 'ui_cases.json'), JSON.stringify({ slot, rows }, null, 2));
   try {

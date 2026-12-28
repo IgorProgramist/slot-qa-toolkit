@@ -16,12 +16,12 @@ import kit  # noqa: E402
 import page  # noqa: E402
 from screen_verdicts import Verdict  # noqa: E402
 
-SAMPLES = Path(__file__).resolve().parents[3] / "testdata/testing" / "real_samples"
+SAMPLES = Path(__file__).resolve().parents[3] / "tools/testdata/testing" / "real_samples"
 MILK = (SAMPLES / "frames_milk_runners_2026-12-21.jsonl").read_text(encoding="utf-8")
 
 
 def _slot(tmp_path: Path, frames: str = MILK, name: str = "slot_milk") -> kit.Slot:
-    run = tmp_path / "testdata/deployment" / "report" / "evidence" / name / "2026-12-22_live"
+    run = tmp_path / "tools/testdata/deployment" / "report" / "evidence" / name / "2026-12-22_live"
     run.mkdir(parents=True)
     (run / "frames.jsonl").write_text(frames, encoding="utf-8")
     return kit.Slot(name, tmp_path)
@@ -172,7 +172,7 @@ def test_the_missing_files_fact_names_both_counts(tmp_path) -> None:
 
     for run, ts, lines in (("2026-12-22_z", "2026-12-22T09:00:00", ["403 /a.avif", "403 /b.avif", "403 /c.avif"]),
                            ("2026-12-22_a", "2026-12-22T13:00:00", ["403 /a.avif"])):
-        folder = tmp_path / "testdata/deployment" / "report" / "evidence" / "slot_milk" / run
+        folder = tmp_path / "tools/testdata/deployment" / "report" / "evidence" / "slot_milk" / run
         folder.mkdir(parents=True)
         (folder / "frames.jsonl").write_text(json.dumps({"seq": 0, "ts": ts, "dir": "in", "payload": "0{}"}) + "\n", encoding="utf-8")
         (folder / "http_errors.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -184,12 +184,12 @@ def test_the_missing_files_fact_names_both_counts(tmp_path) -> None:
 
 
 def test_the_case_page_names_the_recording_without_a_repository_path():
-    assert page.evidence_name("testdata/deployment/report/evidence/slot_milk") == "slot_milk"
+    assert page.evidence_name("tools/testdata/deployment/report/evidence/slot_milk") == "slot_milk"
 
 
 def test_every_recorded_fact_is_shown_in_ukrainian():
     base = Path(__file__).resolve().parents[3]
-    with (base / "testdata/testing/test_cases/results.csv").open(encoding="utf-8-sig", newline="") as handle:
+    with (base / "tools/testdata/testing/test_cases/results.csv").open(encoding="utf-8-sig", newline="") as handle:
         facts = [row["fact"] for row in csv.DictReader(handle) if row["fact"]]
     english = re.compile(r"\b(the|of|no|not|is|are|in|with|rows?|wins?|bets?|boards?|text|texts|all|seen|from)\b")
 

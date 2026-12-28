@@ -3,7 +3,7 @@
     py -3.14 -I -X utf8 tools/test_cases/session_cases.py <folder for the runs> [<slot> ...]
 
 One demo spin per run. Writes <folder>/verdicts/<slot>/ui_cases.json for ui_verdicts.py and a picture per verdict under
-testdata/testing/test_cases/pictures/. Stops at the first HTTP 429 or 403.
+tools/testdata/testing/test_cases/pictures/. Stops at the first HTTP 429 or 403.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from common.ocr import picture_reader  # noqa: E402
 from common.pacing import PAUSE_S  # noqa: E402
 from kit import BASE  # noqa: E402
 
-PICTURES = "testdata/testing/test_cases/pictures"
+PICTURES = "tools/testdata/testing/test_cases/pictures"
 NETWORK = "reconnect|REL-8.5|network"
 SECOND = "reconnect|CS-2; force_disconnect"
 RUNS = {"drop": ["--drop-after-spin", "200"], "second": ["--second-window"]}

@@ -16,7 +16,7 @@ def test_the_page_says_the_verdict_the_build_and_the_date_of_every_slot() -> Non
     html = page(TABLE, CONTENT, BUILDS)
 
     for text in ("<td>NO-GO (BUG-02)</td>", "<td>GO</td>", "3 build 17", "2026-12-23", "fail (BUG-02)",
-                 'href="ATATA_QA_report_uk.html#bugs"', "size: A4 landscape", "Відкритий High"):
+                 'href="ATATA_QA_report.html#bugs"', "size: A4 landscape", "Відкритий High"):
         assert text in html, text
     assert html.index("Рішення про реліз") < html.index("REL-1.1")
 

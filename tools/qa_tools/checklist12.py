@@ -8,9 +8,11 @@ A bug names the screen rows it fails in its `checklist` field of report_content.
 
 from __future__ import annotations
 
+import csv
 import json
 import sys
 from collections import Counter
+from html import escape
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parents[1]
@@ -18,11 +20,12 @@ BASE = TOOLS.parent
 sys.path[:0] = [str(TOOLS), str(TOOLS / "report_build")]
 
 from slot_inventory.inventory import read_initial_data  # noqa: E402
-from common.shell import markdown, shell  # noqa: E402
+from common.shell import SCREEN_THEME, markdown, shell  # noqa: E402
+from test_cases.page import SCRIPT as CASE_SCRIPT, STYLE as CASE_STYLE, fact_uk  # noqa: E402
 from run_slice import analyse  # noqa: E402
 
-REPORTS = BASE / "testdata/deployment/report/reports"
-EVIDENCE = BASE / "testdata/deployment/report/evidence"
+REPORTS = BASE / "tools/testdata/deployment/report/reports"
+EVIDENCE = BASE / "tools/testdata/deployment/report/evidence"
 OUT = REPORTS / "release_checklist_12_uk.md"
 # Checklist id, what it says, the rule ids of the round checks that judge it.
 ROWS = [
@@ -84,7 +87,7 @@ def unread_line(where: str, error: Exception) -> str:
 
 def build(content: dict | None = None) -> str:
     content = content or json.loads((REPORTS / "report_content.json").read_text(encoding="utf-8"))
-    matrix = newest_matrix(BASE / "testdata/testing")
+    matrix = newest_matrix(BASE / "tools/testdata/testing")
     slots = sorted(path.name for path in EVIDENCE.iterdir() if path.is_dir())
     unread: list[str] = []
     counts = {slot: _counts(slot, unread) for slot in slots}
@@ -159,13 +162,116 @@ def page(table: str, content: dict, known: dict[str, tuple[str, str]]) -> str:
         built, day = known.get(slot, ("нема запису", "нема запису"))
         rows.append(f"| {slot.removeprefix('slot_')} | {call} | {built} | {day} |")
     intro = ("## Рішення про реліз\n\nВердикти стосуються публічного демо, не stage компанії. Відкритий High на слоті означає NO-GO. Нижчі баги видно в таблиці, рішення по них "
-             "за командою. Кроки та докази кожного бага: [звіт](ATATA_QA_report_uk.html#bugs).\n\n"
+             "за командою. Кроки та докази кожного бага: [звіт](ATATA_QA_report.html#bugs).\n\n"
              + (f"HOLD: рішення не прийняте, бо нема чого судити: {', '.join(held)}.\n\n" if held else "") + "\n".join(rows))
     body = markdown(intro + "\n\n" + table.split("\n", 1)[1]).replace(
         "<code>release_checklist_uk.md</code>",
-        '<a href="../testdata/deployment/report/reports/release_checklist_uk.md">release_checklist_uk.md</a>')
+        '<a href="../tools/testdata/deployment/report/reports/release_checklist_uk.md">release_checklist_uk.md</a>')
     style = "<style>@page{size: A4 landscape}@media print{body{font-size:9px}td,th{padding:2px}}</style>"
     return shell("Релізний чекліст: 12 слотів", style + f'<div style="overflow-x:auto">{body}</div>', back="../START_HERE.html")
+
+
+# CHECKLISTS.html: what not to forget, in general and per slot with what was observed there.
+CHECKLISTS = REPORTS / "CHECKLISTS.html"
+TABLES = BASE / "tools/testdata/testing/test_cases"
+# topic -> {check of results.csv / screen_verdicts.csv (a screen case: the first part of its key): the line of the list}
+TOPICS = {
+    "Старт і файли": {"check_files_missing": "Усі файли гри віддаються сервером", "sound_window": "Вікно звуку видно цілком на кожному екрані",
+                      "phone_turn": "Після повороту телефона гра лишається на екрані", "rotate_window": "Вікно «Rotate your device» нічим не накрите"},
+    "Ставка": {"check_bet_limits": "Ставки в межах конфігу в записаних раундах", "bet_limits": "«−» та «+» доходять до меж конфігу",
+               "bet_ladder": "Стартова ставка кожної валюти є в списку ставок"},
+    "Спін і гроші": {"check_balance_chain": "Баланс: списання та зарахування без дублів", "check_balance_display": "На екрані той самий баланс, що на сервері",
+                     "check_round_rules": "Правила раунду в записах", "check_missed_wins": "Жоден виграш з поля не пропущений",
+                     "balance": "Подвійний клік, пробіл та Enter не роблять другої ставки", "money_format": "Один формат грошей на всьому екрані"},
+    "Виграші та правила": {"check_paytable_text": "Тексти правил не суперечать пейтейблу", "check_rtp": "RTP однаковий у всіх місцях",
+                           "check_wild_multiplier": "Множник Wild у фріспінах", "rules_example": "Приклади виплат у правилах правильні",
+                           "big_win_tier": "Великі виграші показані так, як пишуть правила", "check_chance_numbers": "Шанс бонусу в текстах",
+                           "chance_button": "Число на кнопці збігається з правилами"},
+    "Бонус і купівля": {"check_bonus_pair": "Бонус закінчується", "check_holdwin": "Лічильник респінів Hold&Win", "free_bets": "Фрібети не чіпають баланс"},
+    "Подвоєння": {"check_gamble_offer": "Подвоєння пропонується там, де обіцяють правила", "check_gamble_text": "Заборона подвоєння є в усіх мовах",
+                  "gamble": "Баланс після подвоєння"},
+    "Автогра й турбо": {"autoplay": "Autoplay грає та зупиняється", "turbo": "Turbo не міняє гроші"},
+    "Звук": {"sound": "Вибір звуку після перезавантаження"},
+    "Мови": {"lang_text": "Текст правил без помилок", "untranslated_words": "Нема неперекладених слів", "missing_keys_on_screen": "На екрані нема пропущених ключів",
+             "check_grammar_known": "Відомі помилки перекладу", "check_lang_files": "Є файл кожної запропонованої мови",
+             "check_lang_keys": "У перекладах усі ключі", "check_lang_numbers": "Числа в перекладах ті самі"},
+    "Екран": {"layout": "Зміна вікна під час спіну", "layout_overlap": "Елементи не накривають один одного",
+              "sideways_controls": "Боком з панелями браузера кнопки видно", "tap_zone": "Дотик іде в ту кнопку, по якій натиснув"},
+    "Зв’язок": {"reconnect": "Раунд переживає обрив зв’язку"},
+    "Історія": {"history": "Кожен раунд є в історії зі ставкою та виграшем"},
+}
+WITHDRAWN = {"BUG-24": "drop", "BUG-27": "питання команді"}  # F08: not bugs; the first is correct behaviour, the second a question
+WORDS = {"pass": "пройшло", "fail": "не пройшло", "none": "не перевірено", "skip": "не стосується"}
+NOTE = "Чекліст каже, що не забути перевірити. Тест-кейс дає кроки та очікуваний результат: вони на сторінці тест-кейсів."
+
+
+TAB_NAMES = {"slot_milk": "Milk Runners", "slot_santas_jugs": "3 Santa's Jugs", "slot_joker_coin2": "Joker Coin Extra Row",
+             "slot_glifo": "GLIFO.EXE Ways", "slot_glifo_lighthouse": "GLIFO.EXE Lighthouse"}
+
+
+def slot_names() -> list[str]:
+    return [s["slug"] for s in json.loads((TOOLS / "ws_capture" / "slots.public.json").read_text(encoding="utf-8"))["slots"]]
+
+
+def _observed() -> dict[tuple[str, str], list[dict]]:
+    found: dict[tuple[str, str], list[dict]] = {}
+    for name, proof in (("results.csv", "evidence"), ("screen_verdicts.csv", "picture")):
+        with (TABLES / name).open(encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                key = row["case_key"].split("|")[0] if row["check"] == "ui_cases" else row["check"]
+                found.setdefault((row["slot"], key), []).append(row | {"proof": row[proof]})
+    return found
+
+
+def _line(text: str, rows: list[dict], filed: set[str], cards: dict) -> tuple[str, str] | None:
+    """One line of a slot: (kind, its table row). None for a line that only a withdrawn bug spoke about."""
+    named = lambda row: [bug.strip() for bug in row["bug"].split(",") if bug.strip().startswith("BUG-")]
+    rows = [row for row in rows if not (named(row) and all(WITHDRAWN.get(b) == "drop" and b not in filed for b in named(row)))]
+    failed = [row for row in rows if row["status"] == "fail"]
+    passed = [row for row in rows if row["status"] == "pass"]
+    skipped = [row for row in rows if row["status"] == "not_applicable"]
+    kind, deciding = next(((k, r[0]) for k, r in (("fail", failed), ("pass", passed), ("skip", skipped)) if r), ("none", None))
+    fact, proof, bug_cell = "", "", ""
+    if deciding:
+        fact = escape(fact_uk(deciding["fact"]))
+        proof = f"<code>{escape('/'.join(deciding['proof'].split('/')[-3:]))}</code>" if deciding["proof"] else ""
+    if kind == "fail":
+        ids = sorted({bug for row in failed for bug in named(row)})
+        links = [f'<a href="{escape(cards[b])}">{b}</a>' if b in cards else b for b in ids if b in filed]
+        links += [WITHDRAWN[b] for b in ids if b not in filed and b in WITHDRAWN]
+        bug_cell = ", ".join(links) or "бага не заведено: на екрані не перевірялось"
+    return kind, f'<tr class="{kind}"><td>{escape(text)}</td><td class="st">{WORDS[kind]}</td><td>{fact}</td><td>{proof}</td><td>{bug_cell}</td></tr>'
+
+
+def checklists(content: dict) -> str:
+    observed = _observed()
+    filed = {bug["id"] for bug in content["bugs"]}
+    cards = content.get("short", {}).get("cards", {})
+    general = "".join(f"<h3>{topic}</h3><ul>" + "".join(f"<li>{escape(text)}</li>" for text in lines.values()) + "</ul>"
+                      for topic, lines in TOPICS.items())
+    tabs = ['<button class="tab on" data-tab="general">Загальний</button>']
+    panels = [f'<section id="general" class="on">{general}</section>']
+    for slot in slot_names():
+        title = TAB_NAMES.get(slot, slot.removeprefix("slot_").replace("_", " ").title())
+        kinds: Counter = Counter()
+        body = []
+        for topic, lines in TOPICS.items():
+            rows = []
+            for key, text in lines.items():
+                made = _line(text, observed.get((slot, key), []), filed, cards)
+                if made:
+                    kinds[made[0]] += 1
+                    rows.append(made[1])
+            body.append(f'<h3>{topic}</h3><div class="scroll"><table><tr><th>Що перевірити</th><th>Стан</th><th>Що побачив</th>'
+                        f'<th>Файл прогону</th><th>Баг</th></tr>{"".join(rows)}</table></div>')
+        counted = " · ".join(f"{WORDS[k]}: {kinds[k]}" for k in ("pass", "fail", "none", "skip"))
+        tabs.append(f'<button class="tab" data-tab="{slot}">{escape(title)}</button>')
+        panels.append(f'<section id="{slot}"><p>{counted}</p>{"".join(body)}</section>')
+    style = CASE_STYLE + " tr.none td.st,tr.skip td.st{color:#666} header a{color:#fff}"
+    return ('<!doctype html>\n<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            f"<title>Чеклісти</title><style>{style}{SCREEN_THEME}</style></head><body>"
+            f'<header><h1>Чеклісти: загальний та 12 слотів</h1><p><a href="../START_HERE.html">← На першу сторінку</a> · {NOTE}</p></header>'
+            f'<nav>{"".join(tabs)}</nav>{"".join(panels)}<script>{CASE_SCRIPT}</script></body></html>\n')
 
 
 def main(argv: list[str]) -> int:
@@ -176,6 +282,9 @@ def main(argv: list[str]) -> int:
     slots = sorted(path.name for path in EVIDENCE.iterdir() if path.is_dir())
     out.with_suffix(".html").write_text(page(table, content, builds(slots)), encoding="utf-8", newline="\n")
     print(out.as_posix())
+    if not argv:
+        CHECKLISTS.write_text(checklists(content), encoding="utf-8", newline="\n")
+        print(CHECKLISTS.as_posix())
     return 0
 
 

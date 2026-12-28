@@ -15,7 +15,7 @@ from launch.run_game import main  # noqa: E402
 from launch.setup_check import main as setup  # noqa: E402
 from slot_inventory.inventory import CaptureRun, load_slots, SLOTS_PATH  # noqa: E402
 
-RECORDING = BASE / "testdata/testing" / "real_samples" / "frames_milk_runners_2026-12-21.jsonl"
+RECORDING = BASE / "tools/testdata/testing" / "real_samples" / "frames_milk_runners_2026-12-21.jsonl"
 
 
 def recorded(exit_code: int = 0, asked: list | None = None):
@@ -64,7 +64,7 @@ def test_an_unknown_game_cannot_start(tmp_path) -> None:
     assert main(["slot_nope", "--out", str(tmp_path)], capture=recorded(), sleep=lambda s: None) == 2
 
 
-CMDS = sorted((BASE / "launch").glob("*.cmd"))
+CMDS = sorted((BASE / "auto_testing_launch").glob("*.cmd"))
 
 
 def test_there_is_a_launcher_per_game_one_for_all_and_a_setup() -> None:

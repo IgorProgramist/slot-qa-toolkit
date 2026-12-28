@@ -1,4 +1,4 @@
-"""Review d: one test per defect the five readers showed (testdata/testing/review_hidden_2026-12-22.md)."""
+"""Review d: one test per defect the five readers showed (tools/testdata/testing/review_hidden_2026-12-22.md)."""
 import dataclasses
 import json
 from decimal import Decimal

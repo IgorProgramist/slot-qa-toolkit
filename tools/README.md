@@ -1,3 +1,38 @@
+# ATATA QA, Ігор Колодка
+
+Відкрийте `START_HERE.html` у корені пакета.
+
+- `documents/`: звіти, ручне тестування, відповідь на вакансію, CV, GDD, тест-кейси, чеклісти, супровідне.
+- `screenshots/`: `games/<гра>/<розмір вікна>` та `languages/` (знімки кожною мовою і колажі).
+- `tools/`: QA-інструменти з тестами; `tools/run_queue` та `tools/media` спільні скрипти; `tools/testdata` записи прогонів гри, на яких ідуть тести. CI/CD у `tools/.github/workflows/` (CI/CD).
+- `auto_testing_launch/`: запуск перевірки гри одним кліком (`setup.cmd`, потім `run_<гра>.cmd`).
+- `postman/`: колекції перевірок статичних файлів. `agents/`: мої AI-агенти та скіл, з якими працював.
+
+## Запуск (Windows, Python 3.14, Node 21 або новіший, перевірено на 24)
+
+    py -3.14 -m venv .venv
+    .venv\Scripts\activate
+    pip install -r tools/requirements.txt
+    npm install --prefix tools
+    npx --prefix tools playwright install chromium firefox webkit msedge
+    python -I -m pytest tools -q -p no:cacheprovider
+
+Усі три набори тестів (pytest, node, Playwright) однією командою: `python -I tools/run_tests.py`. Newman не
+обов'язковий: без нього його тест пропускається. Службові скрипти здачі (пакування, коміт, звірки документів) сюди не входять.
+
+Числа тестів у документах рахують повний робочий репозиторій: у пакеті тестів менше.
+
+## Живий прогін
+
+Щоб побачити результати, запускати нічого не треба: досить `documents/`. Живий прогін (потрібна мережа):
+
+    python -I tools/run_live.py slot_milk --spins 3
+
+Він відкриває демо на atata.games, робить 3 спіни на віртуальні гроші та пише `report.html` у папку
+`tools/testdata/deployment/report/evidence/slot_milk/<дата>_live/`. Без вікна (сервер, Linux) додайте `--viewport 1920x1080`.
+
+Окремих файлів відео в пакеті нема: відео багів на картках Trello. Локальні шляхи в текстах замінені на `<repo>` та `<home>`.
+
 > У пакеті: встановлення за кореневим README.md, спільні скрипти в `tools/run_queue` та `tools/media`. Нотатки стану проєкту та скрипти пакування сюди не входять.
 
 # TOOLS: every script, tool and automation of this worklog lives HERE
@@ -22,10 +57,10 @@ py -3.14 -I tools/run_live.py slot_milk --spins 3  # one live run: pause, captur
 | Money and rounds | `round_checker/`, `config_check/`, `fair_check/`, `spin_stats/` |
 | Rules and translations | `rules_check/`, `quote_verify/`, `compare/`, `locale_check/` |
 | All 12 slots | `test_cases/` (run_all, case_checks, live_plan, screen_verdicts, matrix_verdicts, bug_slots, page), `testcase_gen/`, `log_triage/` |
-| HTTP | `api_tests/` (Postman collection, see its README) |
+| HTTP | `api_tests/` (six Postman collections, see its README) |
 | Slow network | `charles/` (throttling presets and a HAR without session values; tried with one spin at 3G and 4G) |
-| Reports | `report_build/` (full.py, short.py), `gdd_build/` |
-| Checks by hand (history, replay, autoplay, turbo, storage) | no tool; notes in `testdata/testing/*_2026-12-23.md` |
+| Reports | `report_build/` (full.py), `gdd_build/` |
+| Checks by hand (history, replay, autoplay, turbo, storage) | no tool; notes in `tools/testdata/testing/*_2026-12-23.md` |
 | Safety | `common/redact.py`, `common/evidence_scan.py`, `common/pacing.py` |
 
 ## Tools added 2026-12-23 (spec 02_REQUIREMENTS/specs/F03_qa_tools.md)
@@ -35,10 +70,9 @@ py -3.14 -I tools/run_live.py slot_milk --spins 3  # one live run: pause, captur
 | Test a new slot | `py -3.14 -I tools/qa_tools/new_slot.py <slot> <folder>` | one queue file with every live pass; starts nothing |
 | Did the game change | `py -3.14 -I tools/qa_tools/watch.py save`, later `compare` | the changed build, config or language file per slot; no network |
 | Proofread a language | `py -3.14 -I tools/qa_tools/proofread.py prompt <slot> <lang> <out.txt>`, then `check <slot> <lang> <answers.json>` | only findings whose quote is in the file |
-| Trello card texts | `py -3.14 -I tools/qa_tools/cards.py` | `testdata/testing/cards_uk.md` from the report's own records |
+| Trello card texts | `py -3.14 -I tools/qa_tools/cards.py` | `tools/testdata/testing/cards_uk.md` from the report's own records |
 | Screen verdicts fast | `py -3.14 -I tools/test_cases/verdict_page.py page <suffix> <check> <bug>`, then `take <csv>` | 12 pictures side by side, the answers land in `screen_verdicts.csv` |
 | Bugs by slot | `py -3.14 -I tools/test_cases/dashboard.py` | `reports/QA_DASHBOARD.html` (not sent by default) |
-| Short report | `py -3.14 -I tools/report_build/short.py <content.json> <out.html> <out.pdf>` | two pages for the lead |
 | Free spins that wait for the player | `"manualSpins": true` for the slot in `ws_capture/bonuses.public.json` (run_bonuses adds `--manual-spins`) | Spin is pressed for each free spin; a new bet after a press stops the run |
 | One press must be one bet | `py -3.14 -I tools/run_live.py <slot> --double Spin --viewport 1920x1080` (a bonus Buy: `--press "<point>" --double "<price>" --exact-press`) | the bets are counted in `double.json`: one, two or none |
 | A slot whose config has no paytable | read it on screen into `config_check/paytables.public.json` | missed wins are then checked for it (Joker 777) |

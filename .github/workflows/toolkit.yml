@@ -1,5 +1,5 @@
 # CI for the ATATA QA toolkit (T19 / S11). Runs green in the repository slot-qa-toolkit.
-# It assumes a repository whose root holds what the package holds: tools/, testdata/testing/ and testdata/deployment/.
+# It assumes a repository whose root holds what the package holds: tools/, tools/testdata/testing/ and tools/testdata/deployment/.
 # (GitHub runs only a root .github folder: copy this file there).
 # It never opens a live game: the tests use recorded frames and a local Socket.IO server.
 name: toolkit

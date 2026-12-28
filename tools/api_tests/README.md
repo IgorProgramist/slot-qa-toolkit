@@ -1,4 +1,4 @@
-# api_tests: the Postman collection of the public static files
+# api_tests: the six Postman collections of the public static files
 
 What it proves: for each of the 12 demo slots the eight language files and every asset a recording was refused are
 asked over plain HTTP, without a browser. GET only: no session, no bet, nothing changes on the server.
@@ -7,7 +7,7 @@ asked over plain HTTP, without a browser. GET only: no session, no bet, nothing 
 
 ```
 py -3.14 -I tools/api_tests/make_collection.py
-newman run testdata/deployment/report/reports/atata_static.postman_collection.json --delay-request 2000 -r cli,junit --reporter-junit-export testdata/testing/api_tests_<day>/newman.xml
+newman run tools/testdata/deployment/report/reports/atata_translations.postman_collection.json --delay-request 2000 -r cli,junit --reporter-junit-export tools/testdata/testing/api_tests_<day>/newman.xml
 ```
 
 The collection is generated: change `make_collection.py`, never
@@ -43,7 +43,7 @@ Run a whole slot folder (`--folder slot_milk`): a single language request has no
 | Milk `lang_hy`, `lang_ka`, `lang_he` | 3 | 403. `hy` is BUG-05. |
 | "every English key is there" | 12 | Santa's Jugs and Sekhmet's Jugs lack 18 keys, Joker Coin 2. They are labels, names and number ranges: seen on screen (Santa's Jugs, es): the game shows the English text, no empty place. Not filed as a bug. |
 
-The counts are those of that run (`testdata/testing/api_tests_2026-12-23/newman.log`, the console output saved to a file).
+The counts are those of that run (`tools/testdata/testing/api_tests_2026-12-23/newman.log`, the console output saved to a file).
 Anything else red is new: find the request in the output and compare with that run.
 
 ## Tests of the collection itself

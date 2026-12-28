@@ -11,7 +11,7 @@ from pathlib import Path
 
 # tools/common/config.py -> parents[2] is the worklog folder (ATATA QA).
 FIXTURE_PATH = (
-    Path(__file__).resolve().parents[2] / "testdata/testing" / "real_samples" / "frames_milk_runners_2026-12-21.jsonl"
+    Path(__file__).resolve().parents[2] / "tools/testdata/testing" / "real_samples" / "frames_milk_runners_2026-12-21.jsonl"
 )
 
 

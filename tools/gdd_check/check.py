@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gdd_check.export import BASE, EXPECTED_DIR, RECORDINGS, expected, recorded  # noqa: E402
 from gdd_check.selfcheck import Finding, findings, same_build  # noqa: E402
 
-OUT = BASE / "testdata/testing" / "gdd_check_result.csv"
+OUT = BASE / "tools/testdata/testing" / "gdd_check_result.csv"
 NOT_COMPARED = ("build", "currency", "recorded")
 
 

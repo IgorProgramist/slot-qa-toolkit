@@ -13,7 +13,7 @@ HEAD = "slot,check,case_key,bug,status,fact,picture\n"
 
 
 def _write(tmp_path: Path, rows: str, picture: bytes | None = b"png") -> Path:
-    folder = tmp_path / "testdata/testing" / "test_cases"
+    folder = tmp_path / "tools/testdata/testing" / "test_cases"
     (folder / "pictures").mkdir(parents=True)
     if picture is not None:
         (folder / "pictures" / "a.png").write_bytes(picture)
@@ -21,7 +21,7 @@ def _write(tmp_path: Path, rows: str, picture: bytes | None = b"png") -> Path:
     return tmp_path
 
 
-ROW = "slot_milk,money_format,,BUG-10,fail,two formats on one screen,testdata/testing/test_cases/pictures/a.png\n"
+ROW = "slot_milk,money_format,,BUG-10,fail,two formats on one screen,tools/testdata/testing/test_cases/pictures/a.png\n"
 
 
 def test_a_verdict_with_its_picture_is_read(tmp_path) -> None:
@@ -32,7 +32,7 @@ def test_a_verdict_with_its_picture_is_read(tmp_path) -> None:
 
 
 def test_where_no_evidence_picture_was_shipped_the_verdicts_are_still_read(tmp_path) -> None:
-    (tmp_path / "testdata/deployment/report/evidence/slot_milk").mkdir(parents=True)
+    (tmp_path / "tools/testdata/deployment/report/evidence/slot_milk").mkdir(parents=True)
 
     [verdict] = screen_verdicts.load(_write(tmp_path, ROW, None))
 
@@ -40,7 +40,7 @@ def test_where_no_evidence_picture_was_shipped_the_verdicts_are_still_read(tmp_p
 
 
 def test_one_missing_picture_among_shipped_ones_is_still_refused(tmp_path) -> None:
-    folder = tmp_path / "testdata/deployment/report/evidence/slot_milk/run"
+    folder = tmp_path / "tools/testdata/deployment/report/evidence/slot_milk/run"
     folder.mkdir(parents=True)
     (folder / "other.png").write_bytes(b"png")
 
@@ -57,7 +57,7 @@ def test_no_file_is_no_verdict(tmp_path) -> None:
     (ROW, b"", "picture"),
     (ROW.replace(",fail,", ",maybe,"), b"png", "status"),
     (ROW.replace("slot_milk", "slot_nope"), b"png", "slot"),
-    (ROW.replace("testdata/testing/test_cases/pictures/a.png", ""), b"png", "picture"),
+    (ROW.replace("tools/testdata/testing/test_cases/pictures/a.png", ""), b"png", "picture"),
 ])
 def test_a_verdict_that_cannot_be_trusted_is_refused_and_named(tmp_path, row, picture, why) -> None:
     with pytest.raises(ValueError, match=rf"row 2.*{why}"):

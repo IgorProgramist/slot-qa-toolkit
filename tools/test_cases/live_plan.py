@@ -27,7 +27,7 @@ from run_bonuses import load_plans  # noqa: E402
 from common.pacing import PAUSE_S  # noqa: E402
 
 VIEWPORT = "1920x1080"
-ROOT = BASE / "testdata/testing" / "all_slots_2026-12-23"
+ROOT = BASE / "tools/testdata/testing" / "all_slots_2026-12-23"
 # Every slot with a buy gets a look into its store (no bet). How the store opens: a button name, or the point of a canvas button confirmed at 1920x1080 (retest 12-23).
 STORE = {"slot_milk": "@956,882", "slot_santas_jugs": "Buy Bonus", "slot_sekhmets_jugs": "Buy Bonus",
          "slot_christmas_coin": "@740,895", "slot_glifo": "@109,553", "slot_glifo_lighthouse": "@109,553"}

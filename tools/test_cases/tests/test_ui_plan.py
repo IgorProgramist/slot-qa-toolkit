@@ -77,3 +77,41 @@ def test_an_unknown_key_of_the_config_is_refused(tmp_path, capsys):
 
     assert ui_plan.main(["--out", str(tmp_path), "--config", str(config)]) == 2
     assert "langauges" in capsys.readouterr().err
+
+
+def test_the_gallery_is_156_jobs_phones_first(tmp_path):
+    jobs = run(tmp_path, "--what", "gallery")
+
+    assert len(jobs) == 156
+    assert ["--android", "portrait"] == jobs[0]["argv"][-2:]
+    assert sum("--android" in job["argv"] for job in jobs[:12]) == 12
+    assert sum("--viewport" in job["argv"] for job in jobs) == 144
+    assert all("--gallery" in job["argv"] and "screens.mjs" in job["argv"][1] for job in jobs)
+
+
+def test_every_gallery_job_runs_once_with_a_pause_and_a_time_limit_outside_the_evidence(tmp_path):
+    for job in run(tmp_path, "--what", "gallery"):
+        assert job["once"] is True and job["retries"] == 0
+        assert job["pause_s"] >= 5 and job["stall_s"] == 600 and job["timeout_s"] > job["stall_s"]
+        out = job["argv"][job["argv"].index("--out") + 1]
+        assert "evidence" not in out and out.startswith(tmp_path.as_posix())
+
+
+def test_a_gallery_cell_has_its_folder_and_its_size(tmp_path):
+    jobs = {job["id"]: job["argv"] for job in run(tmp_path, "--what", "gallery", "--slot", "slot_milk")}
+
+    sizes = {"16x9": "1920x1080", "16x10": "1280x800", "4x3": "1024x768", "3x4": "768x1024"}
+    for cell, size in sizes.items():
+        argv = jobs[f"gallery_slot_milk_{cell}"]
+        assert argv[-2:] == ["--viewport", size] and argv[argv.index("--out") + 1].endswith(f"/games/slot_milk/{cell}")
+    uk = jobs["gallery_uk_slot_milk"]
+    assert uk[uk.index("--out") + 1].endswith("/languages/uk/slot_milk")
+    assert uk[uk.index("--lang") + 1] == "uk" and uk[uk.index("--viewport") + 1] == "1280x720"
+    assert len(jobs) == 13
+
+
+def test_a_gallery_of_the_computers_only_has_no_phone_job(tmp_path):
+    jobs = run(tmp_path, "--what", "gallery", "--on", "desktop", "--slot", "slot_milk", "--lang", "es")
+
+    assert [job["id"] for job in jobs] == [
+        "gallery_slot_milk_16x9", "gallery_slot_milk_16x10", "gallery_slot_milk_4x3", "gallery_slot_milk_3x4", "gallery_es_slot_milk"]

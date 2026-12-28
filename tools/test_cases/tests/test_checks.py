@@ -33,11 +33,11 @@ from common.verdicts import Verdict  # noqa: E402
 
 
 def make(tmp_path: Path, langs: dict | None = None, errors: str | None = None, frames: bool = True) -> kit.Slot:
-    lang = tmp_path / "testdata/testing" / "real_samples" / "lang" / "slot_x"
+    lang = tmp_path / "tools/testdata/testing" / "real_samples" / "lang" / "slot_x"
     lang.mkdir(parents=True, exist_ok=True)
     for code, texts in (langs or {}).items():
         (lang / f"lang_{code}.json").write_text(json.dumps(texts, ensure_ascii=False), encoding="utf-8")
-    run = tmp_path / "testdata/deployment" / "report" / "evidence" / "slot_x" / "2026-12-22_live"
+    run = tmp_path / "tools/testdata/deployment" / "report" / "evidence" / "slot_x" / "2026-12-22_live"
     run.mkdir(parents=True, exist_ok=True)
     if frames:
         (run / "frames.jsonl").write_text("", encoding="utf-8")
@@ -103,7 +103,7 @@ def test_run_all_writes_one_row_per_slot_and_check(tmp_path) -> None:
 
 def test_one_broken_file_leaves_the_other_rows_standing(tmp_path) -> None:
     make(tmp_path, {"en": {"A": "a"}})
-    broken = tmp_path / "testdata/testing" / "real_samples" / "lang" / "slot_x" / "lang_es.json"
+    broken = tmp_path / "tools/testdata/testing" / "real_samples" / "lang" / "slot_x" / "lang_es.json"
     broken.write_text("{not json", encoding="utf-8")
     out = run_all.run([kit.Slot("slot_x", tmp_path)], tmp_path / "results.csv")
     text = out.read_text(encoding="utf-8-sig")
@@ -135,7 +135,7 @@ def test_pays_from_just_two_and_a_zero_row_are_read(tmp_path, monkeypatch) -> No
 
 # ---- F02 Task 2: checks that say what they decided, on real recordings with one field spoiled at a time ----
 
-SAMPLES = Path(__file__).resolve().parents[3] / "testdata/testing" / "real_samples"
+SAMPLES = Path(__file__).resolve().parents[3] / "tools/testdata/testing" / "real_samples"
 MILK = (SAMPLES / "frames_milk_runners_2026-12-21.jsonl").read_text(encoding="utf-8").splitlines(keepends=True)
 GLIFO = (SAMPLES / "frames_glifo_freespins_2026-12-22.jsonl").read_text(encoding="utf-8").splitlines(keepends=True)
 
@@ -158,7 +158,7 @@ def rewrite(lines: list[str], event: str, change) -> list[str]:
 
 def recorded(tmp_path: Path, lines: list[str], langs: dict | None = None, aria: str | None = None) -> kit.Slot:
     slot = make(tmp_path, langs, frames=False)
-    run = tmp_path / "testdata/deployment" / "report" / "evidence" / "slot_x" / "2026-12-22_live"
+    run = tmp_path / "tools/testdata/deployment" / "report" / "evidence" / "slot_x" / "2026-12-22_live"
     (run / "frames.jsonl").write_text("".join(lines), encoding="utf-8")
     if aria is not None:
         (run / "aria_snapshot.txt").write_text(aria, encoding="utf-8")
@@ -378,8 +378,8 @@ def test_a_config_that_cannot_be_parsed_is_not_run_and_named(tmp_path) -> None:
 
 def test_runs_of_the_queue_and_the_retest_are_read_too(tmp_path) -> None:
     make(tmp_path)
-    for folder in ("testdata/testing/all_slots_2026-12-23/slot_x/2026-12-23_spins",
-                   "testdata/testing/retest_2026-12-23/runs/slot_x/2026-12-23_bug"):
+    for folder in ("tools/testdata/testing/all_slots_2026-12-23/slot_x/2026-12-23_spins",
+                   "tools/testdata/testing/retest_2026-12-23/runs/slot_x/2026-12-23_bug"):
         (tmp_path / folder).mkdir(parents=True)
         (tmp_path / folder / "frames.jsonl").write_text("x", encoding="utf-8")
 
@@ -405,7 +405,7 @@ def test_a_balance_written_in_capitals_or_another_alphabet_is_read(tmp_path) -> 
 def test_each_slot_with_refused_files_names_its_own_bug(tmp_path) -> None:
     named = {}
     for name in ("slot_milk", "slot_halloween_coin", "slot_other"):
-        run = tmp_path / name / "testdata/deployment" / "report" / "evidence" / name / "2026-12-22_live"
+        run = tmp_path / name / "tools/testdata/deployment" / "report" / "evidence" / name / "2026-12-22_live"
         run.mkdir(parents=True)
         (run / "frames.jsonl").write_text("{}\n", encoding="utf-8")
         (run / "http_errors.txt").write_text("403 cdn.test/assets/a.webp\n", encoding="utf-8")

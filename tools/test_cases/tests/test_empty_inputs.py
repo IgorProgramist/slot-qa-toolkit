@@ -16,11 +16,11 @@ CHECKS = sorted(p.stem for p in Path(__file__).resolve().parents[1].glob("check_
 
 def _slot(tmp_path: Path, frames: str | None, english_only: bool = False) -> kit.Slot:
     if frames is not None:
-        run = tmp_path / "testdata/deployment" / "report" / "evidence" / "slot_x" / "2026-12-22_live"
+        run = tmp_path / "tools/testdata/deployment" / "report" / "evidence" / "slot_x" / "2026-12-22_live"
         run.mkdir(parents=True)
         (run / "frames.jsonl").write_text(frames, encoding="utf-8")
     if english_only:
-        lang = tmp_path / "testdata/testing" / "real_samples" / "lang" / "slot_x"
+        lang = tmp_path / "tools/testdata/testing" / "real_samples" / "lang" / "slot_x"
         lang.mkdir(parents=True)
         (lang / "lang_en.json").write_text(json.dumps({"A": "Pays from 3. Not gambled."}), encoding="utf-8")
     return kit.Slot("slot_x", tmp_path)

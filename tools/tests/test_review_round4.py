@@ -26,7 +26,7 @@ from rules_check import rules_check
 from spin_stats import stats
 
 BASE = Path(__file__).resolve().parents[2]
-REPORTS = BASE / "testdata/deployment" / "report" / "reports"
+REPORTS = BASE / "tools/testdata/deployment" / "report" / "reports"
 
 
 @pytest.mark.parametrize("source, quote, value", [
@@ -168,7 +168,7 @@ def _cited() -> list[str]:
         elif isinstance(value, list):
             for item in value:
                 walk(item)
-        elif isinstance(value, str) and value.startswith("testdata/deployment/") and not set("*{") & set(value) and re.search(r"\.(png|jpg|jsonl|txt|json)$", value):
+        elif isinstance(value, str) and value.startswith("tools/testdata/deployment/") and not set("*{") & set(value) and re.search(r"\.(png|jpg|jsonl|txt|json)$", value):
             found.append(value)
 
     walk(json.loads((REPORTS / "report_content.json").read_text(encoding="utf-8")))
@@ -180,7 +180,7 @@ def _cited() -> list[str]:
 
 
 def _tracked() -> set[str]:
-    return set(subprocess.run(["git", "-c", "core.quotepath=false", "ls-files", "--", "testdata/deployment"], cwd=BASE,
+    return set(subprocess.run(["git", "-c", "core.quotepath=false", "ls-files", "--", "tools/testdata/deployment"], cwd=BASE,
                               capture_output=True, text=True, encoding="utf-8", check=True).stdout.splitlines())
 
 
@@ -217,7 +217,7 @@ def test_bug_10_shows_both_games_it_names() -> None:
     assert any("joker_777" in image for image in bug["images"])
 
 
-SLOTS = sorted(p.name for p in (BASE / "testdata/deployment" / "report" / "evidence").iterdir() if p.is_dir())
+SLOTS = sorted(p.name for p in (BASE / "tools/testdata/deployment" / "report" / "evidence").iterdir() if p.is_dir())
 
 
 @pytest.mark.parametrize("slot", SLOTS)
@@ -225,9 +225,9 @@ def test_no_generated_case_holds_an_unknown_value(slot) -> None:
     from inventory import read_initial_data
     from testcase_gen.generate import generate_cases
 
-    runs = sorted((BASE / "testdata/deployment" / "report" / "evidence" / slot).glob("*/frames.jsonl"))
+    runs = sorted((BASE / "tools/testdata/deployment" / "report" / "evidence" / slot).glob("*/frames.jsonl"))
     data = next(found for path in reversed(runs) if path.stat().st_size and (found := read_initial_data(path)))
-    lang = BASE / "testdata/testing" / "real_samples" / "lang" / slot / "lang_en.json"
+    lang = BASE / "tools/testdata/testing" / "real_samples" / "lang" / slot / "lang_en.json"
     rows = generate_cases(slot, data, json.loads(lang.read_text(encoding="utf-8")))
     text = json.dumps(rows, ensure_ascii=False)
     assert rows and "+?" not in text and " ? " not in text and not re.search(r"(?<![\d.])0 (ліні|бараб)", text)

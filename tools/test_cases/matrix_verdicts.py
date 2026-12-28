@@ -18,8 +18,8 @@ from kit import BASE, slots  # noqa: E402
 from screen_verdicts import FILE, Verdict  # noqa: E402
 from testcase_gen.generate import generate_cases  # noqa: E402
 
-PICTURES = Path("testdata/testing") / "test_cases" / "pictures"
-RUNS = BASE / "testdata/testing" / "all_slots_2026-12-23"
+PICTURES = Path("tools/testdata/testing") / "test_cases" / "pictures"
+RUNS = BASE / "tools/testdata/testing" / "all_slots_2026-12-23"
 LANDSCAPE = "REL-10.2|812x375"
 
 

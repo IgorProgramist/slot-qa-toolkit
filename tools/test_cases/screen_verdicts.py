@@ -1,4 +1,4 @@
-"""Verdicts read from screens (testdata/testing/test_cases/screen_verdicts.csv), each next to its picture.
+"""Verdicts read from screens (tools/testdata/testing/test_cases/screen_verdicts.csv), each next to its picture.
 
     py -3.14 -I tools/test_cases/screen_verdicts.py        # reads the file, exit 1 when a row cannot be trusted
 
@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit import BASE, slots  # noqa: E402
 
-FILE = Path("testdata/testing") / "test_cases" / "screen_verdicts.csv"
+FILE = Path("tools/testdata/testing") / "test_cases" / "screen_verdicts.csv"
 STATUSES = ("pass", "fail", "not_applicable")
 
 
@@ -39,7 +39,7 @@ def load(base: Path = BASE) -> list[Verdict]:
     known = {slot.name for slot in slots(Path(base))}
     found = []
     # The package holds the recordings without their pictures: there a missing picture is not a lost one.
-    evidence = Path(base) / "testdata/deployment/report/evidence"
+    evidence = Path(base) / "tools/testdata/deployment/report/evidence"
     unshipped = evidence.is_dir() and next(evidence.rglob("*.png"), None) is None
     with path.open(encoding="utf-8-sig", newline="") as handle:
         for number, row in enumerate(csv.DictReader(handle), start=2):

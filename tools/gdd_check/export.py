@@ -2,7 +2,7 @@
 
     py -3.14 -I -X utf8 tools/gdd_check/export.py [<folder of recordings>...]
 
-Writes testdata/testing/gdd_expected/<slot>.json, one block per currency, from the newest recording of each. It catches a
+Writes tools/testdata/testing/gdd_expected/<slot>.json, one block per currency, from the newest recording of each. It catches a
 later change; it cannot prove the first numbers.
 """
 
@@ -16,8 +16,8 @@ from common.frames import ContractError, read_frames  # noqa: E402
 from frame_decoder.decoder import DecodeError, decode_all, pair_acks  # noqa: E402
 
 BASE = Path(__file__).resolve().parents[2]
-EXPECTED_DIR = BASE / "testdata/testing" / "gdd_expected"
-RECORDINGS = (BASE / "testdata/testing", BASE / "testdata/deployment" / "report" / "evidence")
+EXPECTED_DIR = BASE / "tools/testdata/testing" / "gdd_expected"
+RECORDINGS = (BASE / "tools/testdata/testing", BASE / "tools/testdata/deployment" / "report" / "evidence")
 
 
 def initial_states(frames: Path) -> list[dict]:

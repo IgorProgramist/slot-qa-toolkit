@@ -1,6 +1,6 @@
 """Which slots each bug is on: the failing rows of results.csv and of the screen verdicts.
 
-    py -3.14 -I tools/test_cases/bug_slots.py        # writes testdata/testing/test_cases/bug_slots.csv
+    py -3.14 -I tools/test_cases/bug_slots.py        # writes tools/testdata/testing/test_cases/bug_slots.csv
 
 A failing check without a bug number is a finding to look at: NEW:<check>.
 """
@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit import BASE  # noqa: E402
 from screen_verdicts import Verdict, load  # noqa: E402
 
-FOLDER = BASE / "testdata/testing" / "test_cases"
+FOLDER = BASE / "tools/testdata/testing" / "test_cases"
 
 
 def matrix(results: list[dict], verdicts: list[Verdict]) -> dict[str, list[str]]:

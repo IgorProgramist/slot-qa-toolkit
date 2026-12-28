@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { menuButton, main, menuRow, opened, openDetails, openSections, sideways, spinsSent, storeButton } from '../screens.mjs';
+import { closeWindow, menuButton, main, menuRow, opened, openDetails, openSections, openStore, sideways, spinsSent, storeButton, WalkStop } from '../screens.mjs';
 import { textReport } from '../window_matrix.mjs';
 
 // The player turns the phone while playing: the check runs sideways and the screen is put back, also when it fails.
@@ -186,6 +186,84 @@ test('--viewport walks a window of that size, not the phone', async ({}, testInf
   const run = async ({ outDir }) => { mkdirSync(outDir, { recursive: true }); writeFileSync(path.join(outDir, 'frames.jsonl'), ''); };
   await main([...ARGS(testInfo.outputPath('v')), '--viewport', '1920x1080'], { captureRun: async (o) => { await run(o); return captureRun(o); } });
   expect([asked.viewport, asked.device]).toEqual(['1920x1080', undefined]);
+});
+
+// The last button of a window can be a price: a window is closed by its Close button or by Escape, nothing else.
+test('a window is closed by Close, never by the last button', async ({ page }) => {
+  await page.setContent(`<div role="dialog" aria-label="Store"><button aria-label="Close">x</button><button class="sui-btn-primary">10 USD</button></div>
+    <script>window.pressed = []; document.addEventListener('click', (e) => window.pressed.push(e.target.textContent));</script>`);
+  await closeWindow(page, page.mainFrame(), 0);
+  expect(await page.evaluate(() => window.pressed)).toEqual(['x']);
+  await page.setContent(`<div role="dialog" aria-label="Store"><button class="sui-btn-primary">10 USD</button></div>
+    <script>window.pressed = []; document.addEventListener('click', (e) => window.pressed.push(e.target.textContent));
+    window.keys = []; document.addEventListener('keydown', (e) => window.keys.push(e.key));</script>`);
+  await closeWindow(page, page.mainFrame(), 0);
+  expect(await page.evaluate(() => [window.pressed, window.keys])).toEqual([[], ['Escape']]);
+});
+
+// Milk's store button sways and never counts as stable. It is clicked only when it is what lies under the pointer.
+test('the store is opened at its own place, and not at all when something covers it', async ({ page }) => {
+  const game = (cover) => `<style>@keyframes sway{to{transform:rotate(3deg)}} .sui-buy{animation:sway .3s infinite alternate;width:120px;height:60px}</style>
+    <button class="sui-buy">STORE</button>${cover}<script>window.pressed = []; document.addEventListener('click', (e) => window.pressed.push(e.target.textContent));</script>`;
+  await page.setContent(game(''));
+  await openStore(page, page.mainFrame());
+  expect(await page.evaluate(() => window.pressed)).toEqual(['STORE']);
+  await page.setContent(game('<button style="position:fixed;inset:0">Spin</button>'));
+  await expect(openStore(page, page.mainFrame())).rejects.toThrow('covered');
+  expect(await page.evaluate(() => window.pressed)).toEqual([]);
+});
+
+// A whole gallery walk on a stand-in game: distinct pictures, the states named, what the game lacks listed.
+const GAME = `<style>[role=dialog]{position:fixed;inset:40px;background:#123;color:#fff}</style>
+  <button class="sui-field--button">0.5</button><button class="sui-icon-btn"><svg><path d="M5 7h14"></path></svg></button><div id="root"></div>
+  <script>
+    const open = (name) => { document.querySelector('#root').innerHTML = '<div role="dialog" aria-label="' + name + '"><p>' + name + '</p><button aria-label="Close">x</button></div>';
+      document.querySelector('[aria-label=Close]').onclick = () => { document.querySelector('#root').innerHTML = ''; }; };
+    document.querySelector('.sui-field--button').onclick = () => open('bet');
+    document.querySelector('.sui-icon-btn').onclick = () => { open('menu');
+      const row = document.createElement('button'); row.className = 'sui-menu__row'; row.innerHTML = '<svg><path d="M9 6.5h11"></path></svg>bets';
+      row.onclick = () => open('bets'); document.querySelector('[role=dialog]').append(row); };
+  </script>`;
+
+test('the gallery keeps numbered pictures of different states and names what is not there', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.route('http://game.cloudfront.net.test/', (route) => route.fulfill({ contentType: 'text/html', body: GAME }));
+  await page.goto('http://game.cloudfront.net.test/');
+  const out = testInfo.outputPath('g');
+  const captureRun = async ({ outDir, beforeClose }) => {
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(path.join(outDir, 'frames.jsonl'), '');
+    await beforeClose(page);
+    return {};
+  };
+  expect(await main(['--page-url', 'http://127.0.0.1:1/', '--out', out, '--gallery', '--viewport', '640x360'], { captureRun })).toBe(0);
+  const found = JSON.parse(readFileSync(path.join(out, 'states.json'), 'utf8'));
+  expect(found.states.map((s) => s.state)).toEqual(['main', 'bet_panel', 'menu', 'my_bets']);
+  expect(found.states.map((s) => s.file)).toEqual(['01.png', '02.png', '03.png', '04.png']);
+  expect(found.absent).toEqual(['paytable', 'how_to_play', 'free_bets', 'store']);
+  expect(found.short).toBe('4 of 10');
+  expect(existsSync(path.join(out, '04.png'))).toBe(true);
+  expect(page.viewportSize()).toEqual({ width: 640, height: 360 });
+});
+
+// The stop must end the walk where it is, not after it: no place may swallow it.
+test('a second spin request during the walk ends it at once, before the next picture', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.route('http://game.cloudfront.net.test/', (route) => route.fulfill({ contentType: 'text/html', body: GAME }));
+  await page.goto('http://game.cloudfront.net.test/');
+  let inside = null;
+  const spin = JSON.stringify({ seq: 0, dir: 'out', payload: '42/slot,1["spin",{}]' });
+  const captureRun = async ({ outDir, beforeClose }) => {
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(path.join(outDir, 'frames.jsonl'), `${spin}\n${spin}\n`);
+    await beforeClose(page).catch((error) => { inside = error; throw error; });
+    return {};
+  };
+  const out = testInfo.outputPath('two');
+  expect(await main(['--page-url', 'http://127.0.0.1:1/', '--out', out, '--gallery', '--viewport', '640x360'], { captureRun })).toBe(1);
+  expect(inside).toBeInstanceOf(WalkStop);
+  expect(await page.locator('[role=dialog]').count()).toBe(0);
+  expect(existsSync(path.join(out, 'states.json'))).toBe(false);
 });
 
 test('the menu is found by its icon: at a desktop width the last button of the screen is Autoplay', async ({ page }) => {

@@ -1,0 +1,3512 @@
+{
+ "info": {
+  "name": "ATATA demo: translations of each slot",
+  "description": "The eight language files: served as JSON with every English key, the doubling screen translated, and a language that does not exist is not served.\n\nGET only: no session, no bet, nothing is changed. Run (2 s between requests):\n    newman run <this file> --delay-request 2000\nAnother target: --env-var \"host_<slot>=<host>\", --env-var \"site=<host>\"; a plain-HTTP target also needs --env-var \"scheme=http\".",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "scheme",
+   "value": "https"
+  },
+  {
+   "key": "site",
+   "value": "atata.games"
+  },
+  {
+   "key": "host_slot_christmas_coin",
+   "value": "d5ggmgztm1x97.cloudfront.net"
+  },
+  {
+   "key": "host_slot_glifo",
+   "value": "duh4kq3rvmw14.cloudfront.net"
+  },
+  {
+   "key": "host_slot_glifo_lighthouse",
+   "value": "d164rzlwabkghb.cloudfront.net"
+  },
+  {
+   "key": "host_slot_halloween_coin",
+   "value": "d20q8wy0btuh75.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_256_ways",
+   "value": "d38x0ejc28nc9l.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_777",
+   "value": "d28xgpeiu4ft2h.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_coin",
+   "value": "d2rxhu63gu6m05.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_coin2",
+   "value": "d1iph38hxlifxz.cloudfront.net"
+  },
+  {
+   "key": "host_slot_milk",
+   "value": "d3ni911mnttpty.cloudfront.net"
+  },
+  {
+   "key": "host_slot_minotaur_temple",
+   "value": "d3k0v9ajwvfwh1.cloudfront.net"
+  },
+  {
+   "key": "host_slot_santas_jugs",
+   "value": "d37c4c78x6k6lb.cloudfront.net"
+  },
+  {
+   "key": "host_slot_sekhmets_jugs",
+   "value": "d16qsznd256mqu.cloudfront.net"
+  }
+ ],
+ "item": [
+  {
+   "name": "slot_christmas_coin",
+   "description": "slot_christmas_coin: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_christmas_coin}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_christmas_coin\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_christmas_coin\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_christmas_coin\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_christmas_coin\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_christmas_coin}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_christmas_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_christmas_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_christmas_coin}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_christmas_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_christmas_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_christmas_coin}}/translations/lang_hy.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_christmas_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_christmas_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_christmas_coin}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_christmas_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_christmas_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_christmas_coin}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_christmas_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_christmas_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_christmas_coin}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_christmas_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_christmas_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_christmas_coin}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_christmas_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_christmas_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_christmas_coin}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slot_glifo",
+   "description": "slot_glifo: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_glifo\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_glifo\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_glifo\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_glifo\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo}}/translations/lang_hy.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slot_glifo_lighthouse",
+   "description": "slot_glifo_lighthouse: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_glifo_lighthouse\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_glifo_lighthouse\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_glifo_lighthouse\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_glifo_lighthouse\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo_lighthouse\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo_lighthouse\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo_lighthouse\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo_lighthouse\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/translations/lang_hy.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo_lighthouse\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo_lighthouse\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo_lighthouse\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo_lighthouse\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo_lighthouse\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo_lighthouse\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo_lighthouse\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo_lighthouse\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_glifo_lighthouse\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_glifo_lighthouse\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slot_halloween_coin",
+   "description": "slot_halloween_coin: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_halloween_coin}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_halloween_coin\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_halloween_coin\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_halloween_coin\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_halloween_coin\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_halloween_coin}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_halloween_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_halloween_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_halloween_coin}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_halloween_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_halloween_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_halloween_coin}}/translations/lang_hy.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_halloween_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_halloween_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_halloween_coin}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_halloween_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_halloween_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_halloween_coin}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_halloween_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_halloween_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_halloween_coin}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_halloween_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_halloween_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_halloween_coin}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_halloween_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_halloween_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_halloween_coin}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_256_ways",
+   "description": "slot_joker_256_ways: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_256_ways}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_joker_256_ways\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_joker_256_ways\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_joker_256_ways\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_joker_256_ways\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_256_ways}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_256_ways\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_256_ways\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_256_ways}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_256_ways\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_256_ways\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_256_ways}}/translations/lang_hy.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_256_ways\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_256_ways\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_256_ways}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_256_ways\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_256_ways\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_256_ways}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_256_ways\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_256_ways\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_256_ways}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_256_ways\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_256_ways\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_256_ways}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_256_ways\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_256_ways\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_256_ways}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_777",
+   "description": "slot_joker_777: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_777}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_joker_777\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_joker_777\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_joker_777\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_joker_777\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_777}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_777\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_777\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_777}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_777\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_777\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_777}}/translations/lang_hy.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_777\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_777\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_777}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_777\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_777\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_777}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_777\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_777\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_777}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_777\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_777\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_777}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_777\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_777\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_777}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_coin",
+   "description": "slot_joker_coin: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_joker_coin\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_joker_coin\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_joker_coin\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_joker_coin\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin}}/translations/lang_hy.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_coin2",
+   "description": "slot_joker_coin2: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin2}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_joker_coin2\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_joker_coin2\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_joker_coin2\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_joker_coin2\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin2}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin2\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin2\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin2}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin2\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin2\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin2}}/translations/lang_hy.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin2\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin2\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin2}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin2\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin2\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin2}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin2\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin2\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin2}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin2\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin2\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin2}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_joker_coin2\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_joker_coin2\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_joker_coin2}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slot_milk",
+   "description": "slot_milk: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_milk}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_milk\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_milk\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_milk\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_milk\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_milk}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_milk\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_milk\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_milk}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_milk\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_milk\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_milk}}/translations/lang_hy.json",
+      "description": "A recording was refused this file (403): red until it is served."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_milk\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_milk\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_milk}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_milk\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_milk\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_milk}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_milk\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_milk\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_milk}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_milk\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_milk\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_milk}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_milk\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_milk\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_milk}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slot_minotaur_temple",
+   "description": "slot_minotaur_temple: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_minotaur_temple}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_minotaur_temple\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_minotaur_temple\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_minotaur_temple\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_minotaur_temple\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_minotaur_temple}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_minotaur_temple\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_minotaur_temple\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_minotaur_temple}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_minotaur_temple\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_minotaur_temple\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_minotaur_temple}}/translations/lang_hy.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_minotaur_temple\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_minotaur_temple\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_minotaur_temple}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_minotaur_temple\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_minotaur_temple\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_minotaur_temple}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_minotaur_temple\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_minotaur_temple\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_minotaur_temple}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_minotaur_temple\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_minotaur_temple\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_minotaur_temple}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_minotaur_temple\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_minotaur_temple\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_minotaur_temple}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slot_santas_jugs",
+   "description": "slot_santas_jugs: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_santas_jugs}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_santas_jugs\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_santas_jugs\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_santas_jugs\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_santas_jugs\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_santas_jugs}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_santas_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_santas_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_santas_jugs}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_santas_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_santas_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_santas_jugs}}/translations/lang_hy.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_santas_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_santas_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_santas_jugs}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_santas_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_santas_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_santas_jugs}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_santas_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_santas_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_santas_jugs}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_santas_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_santas_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_santas_jugs}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_santas_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_santas_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_santas_jugs}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "slot_sekhmets_jugs",
+   "description": "slot_sekhmets_jugs: language files and refused assets.",
+   "item": [
+    {
+     "name": "lang_en",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/translations/lang_en.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.collectionVariables.unset(\"en_texts_slot_sekhmets_jugs\");",
+         "pm.collectionVariables.unset(\"en_keys_slot_sekhmets_jugs\");",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_keys_slot_sekhmets_jugs\", JSON.stringify(Object.keys(pm.response.json())));",
+         "if (pm.response.code === 200) pm.collectionVariables.set(\"en_texts_slot_sekhmets_jugs\", pm.response.text());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_es",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/translations/lang_es.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_sekhmets_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_sekhmets_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_pt",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/translations/lang_pt.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_sekhmets_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_sekhmets_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_hy",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/translations/lang_hy.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_sekhmets_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_sekhmets_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ka",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/translations/lang_ka.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_sekhmets_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_sekhmets_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_he",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/translations/lang_he.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_sekhmets_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_sekhmets_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_ru",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/translations/lang_ru.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_sekhmets_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_sekhmets_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "lang_uk",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/translations/lang_uk.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+         "pm.test(\"in under 5 s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+         "pm.test(\"sent as JSON\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/); });",
+         "pm.test(\"a JSON object with texts\", function () { pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty; });",
+         "pm.test(\"every English key is there\", function () {",
+         "  const english = pm.collectionVariables.get(\"en_keys_slot_sekhmets_jugs\");",
+         "  pm.expect(english, \"English keys: run the whole folder\").to.be.a(\"string\");",
+         "  const texts = pm.response.json();",
+         "  pm.expect(texts).to.be.an(\"object\");",
+         "  pm.expect(JSON.parse(english).filter((key) => !(key in texts))).to.eql([]);",
+         "});",
+         "pm.test(\"the doubling screen is translated\", function () {",
+         "  const english = JSON.parse(pm.collectionVariables.get(\"en_texts_slot_sekhmets_jugs\") || \"{}\");",
+         "  const texts = pm.response.json();",
+         "  const left = Object.keys(english).filter((key) => key.startsWith(\"GAMBLE_\") && /[A-Za-z]{3}/.test(english[key]) && texts[key] === english[key]);",
+         "  pm.expect(left).to.eql([]);",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "a language that does not exist",
+     "request": {
+      "method": "GET",
+      "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/translations/lang_zz.json"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"not served\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

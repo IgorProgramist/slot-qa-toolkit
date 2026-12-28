@@ -5,7 +5,7 @@ from pathlib import Path
 from common.verdicts import Verdict
 from run_slice import analyse
 
-SAMPLES = Path(__file__).resolve().parents[3] / "testdata/testing/real_samples"
+SAMPLES = Path(__file__).resolve().parents[3] / "tools/testdata/testing/real_samples"
 FREE_BETS = SAMPLES / "frames_santas_free_bets_2026-12-27.jsonl"  # 5 free bets of 1 USD, Collect, one paid spin of 0.5
 RESTART = SAMPLES / "frames_santas_uah_restart_2026-12-27.jsonl"  # opened in USD, restarted in UAH, two spins
 

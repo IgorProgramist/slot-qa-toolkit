@@ -1,4 +1,4 @@
-"""T7: the model's quote must be in the rules text and hold the number it claims. Cases: testdata/testing/quote_verify_cases.md."""
+"""T7: the model's quote must be in the rules text and hold the number it claims. Cases: tools/testdata/testing/quote_verify_cases.md."""
 
 import pytest
 from hypothesis import assume, given, settings

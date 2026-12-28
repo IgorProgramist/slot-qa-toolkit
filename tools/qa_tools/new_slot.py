@@ -43,8 +43,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     out = plan(args[0], Path(args[1]).resolve(), date.today().isoformat())
     print(out)
-    if not (out.parent.parent.name == "testdata/testing" and out.parent.name.startswith("all_slots_")):
-        print("warning: run_all and page read recordings only from testdata/testing/all_slots_*: use such a folder", file=sys.stderr)
+    if not (out.parent.parent.name == "tools/testdata/testing" and out.parent.name.startswith("all_slots_")):
+        print("warning: run_all and page read recordings only from tools/testdata/testing/all_slots_*: use such a folder", file=sys.stderr)
     print("run 1 from the package root, 2 and 3 from the worklog folder:")
     print(f"1. py -3.14 -X utf8 tools/run_queue/night_queue.py {out} {out.with_name('ledger.jsonl')} --logs {out.with_name('logs')}"
           f' --halt-on "{HALT}" --stop-file {out.with_name("stop")}\n'

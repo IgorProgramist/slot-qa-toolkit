@@ -115,11 +115,11 @@ def test_a_picture_is_put_inside_the_page(tmp_path):
 
 
 def test_the_whole_build_reads_recordings_and_writes_the_page(tmp_path, monkeypatch):
-    fixture = build.BASE / "testdata/testing" / "real_samples" / "frames_milk_runners_2026-12-21.jsonl"
+    fixture = build.BASE / "tools/testdata/testing" / "real_samples" / "frames_milk_runners_2026-12-21.jsonl"
     run = tmp_path / "evidence" / "slot_milk" / "run"
     run.mkdir(parents=True)
     (run / "frames.jsonl").write_bytes(fixture.read_bytes())
-    base = tmp_path / "base" / "testdata/testing" / "real_samples"
+    base = tmp_path / "base" / "tools/testdata/testing" / "real_samples"
     base.mkdir(parents=True)
     (base / "slot_inventory.csv").write_text("slot\nslot_milk\n", encoding="utf-8")
     bug = {"id": "BUG-X", "severity": "Low", "title": "Тестовий"}
@@ -134,7 +134,7 @@ def test_the_whole_build_reads_recordings_and_writes_the_page(tmp_path, monkeypa
 
 
 def test_a_slot_with_no_recording_stops_the_build(tmp_path, monkeypatch):
-    base = tmp_path / "testdata/testing" / "real_samples"
+    base = tmp_path / "tools/testdata/testing" / "real_samples"
     base.mkdir(parents=True)
     (base / "slot_inventory.csv").write_text("slot\nslot_none\n", encoding="utf-8")
     (tmp_path / "report_content.json").write_text('{"bugs": []}', encoding="utf-8")

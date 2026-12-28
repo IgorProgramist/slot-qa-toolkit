@@ -4,13 +4,13 @@ from pathlib import Path
 import pytest
 
 BASE = Path(__file__).resolve().parents[2]
-REPORTS = "testdata/deployment/report/reports"
+REPORTS = "tools/testdata/deployment/report/reports"
 CONTENT = f"{REPORTS}/report_content.json"
 PIPELINE = f"{REPORTS}/QA_pipeline.html"
-CV = "testdata/deployment/cv/CV_Ihor_Kolodka_QA_v2.md"
-CV_EN = "testdata/deployment/cv/CV_Ihor_Kolodka_QA_en.md"
+CV = "tools/testdata/deployment/cv/CV_Ihor_Kolodka_QA_v2.md"
+CV_EN = "tools/testdata/deployment/cv/CV_Ihor_Kolodka_QA_en.md"
 
-PORTFOLIO = "testdata/deployment/report/portfolio/index.html"
+PORTFOLIO = "tools/testdata/deployment/report/portfolio/index.html"
 
 GONE = [
     (PORTFOLIO, "5 з 9 записаних бонусів"),
@@ -29,7 +29,7 @@ SAID = [
     (CONTENT, "щонайменше в 11 рядках"),
     (CONTENT, "27 розмірів телефонів"),
     (CONTENT, "Блокування екрана та дзвінок на телефоні"),  # not tried, so it is said
-    (CONTENT, "виправлень від розробника ще не було"),
+    (CONTENT, "відповідей від розробника ще не було"),
     (CONTENT, "у Santa’s суму монет з бустами та множниками"),
     (PIPELINE, "github.com/IgorProgramist/slot-qa-toolkit"),
 ]

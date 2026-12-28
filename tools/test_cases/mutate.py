@@ -1,6 +1,6 @@
 """Do the checks of screens, texts and recordings notice a planted error? One thing is spoiled, the check runs again.
 
-    py -3.14 -I -X utf8 tools/test_cases/mutate.py      # writes testdata/testing/mutation_checks.md
+    py -3.14 -I -X utf8 tools/test_cases/mutate.py      # writes tools/testdata/testing/mutation_checks.md
 
 Only a slot the check passes on is spoiled. "Missed" is a blind spot of the check and is listed with the slot.
 The work is done on a copy in a temporary folder: the recordings are only read. The round rules have their own
@@ -47,7 +47,7 @@ class Plant:
 
 
 def _lang_files(slot: Slot) -> list[tuple[str, Path]]:
-    root = slot.base / "testdata/testing" / "real_samples" / "lang" / slot.name
+    root = slot.base / "tools/testdata/testing" / "real_samples" / "lang" / slot.name
     return [(code, root / f"lang_{code}.json") for code in slot.langs if code != "en"]
 
 
@@ -118,7 +118,7 @@ def new_slip(slot: Slot):
 
 def pays_from_other(slot: Slot):
     english = slot.langs.get("en", {})
-    path = slot.base / "testdata/testing" / "real_samples" / "lang" / slot.name / "lang_en.json"
+    path = slot.base / "tools/testdata/testing" / "real_samples" / "lang" / slot.name / "lang_en.json"
     for key, text in english.items():
         if match := check_paytable_text.PAYS_FROM.search(str(text)):
             word = "two" if match[2] in ("three", "3") else "three"
@@ -258,7 +258,7 @@ PLANTS = (
 def copy(slot: Slot, base: Path) -> Slot:
     """What the checks read of one slot, at the same places under another base."""
     files = [run / name for run in slot.runs for name in NEEDED]
-    files += sorted((slot.base / "testdata/testing" / "real_samples" / "lang" / slot.name).glob("lang_*.json"))
+    files += sorted((slot.base / "tools/testdata/testing" / "real_samples" / "lang" / slot.name).glob("lang_*.json"))
     for path in files:
         if path.is_file():
             target = base / path.relative_to(slot.base)
@@ -327,7 +327,7 @@ PLANTED = Path(__file__).resolve().parents[1] / "pipeline_build" / "planted.json
 
 def round_rows() -> list[dict]:
     """The errors planted in rounds, on the recordings and in the words of the full report: one count, two documents."""
-    words = json.loads((BASE / "testdata/deployment/report/reports/report_content.json").read_text(encoding="utf-8"))["tamper"]
+    words = json.loads((BASE / "tools/testdata/deployment/report/reports/report_content.json").read_text(encoding="utf-8"))["tamper"]
     return [{"what": words["names"][row["what"]], "tried": row["tried"], "caught": row["caught"]}
             for row in tamper([BASE / path for path in words["captures"]])]
 
@@ -336,7 +336,7 @@ def main() -> int:
     rows = run(PLANTS, slots())
     PLANTED.write_text(json.dumps({"rounds": round_rows(), "checks": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     text = table(rows)
-    (BASE / "testdata/testing" / "mutation_checks.md").write_text(text, encoding="utf-8")
+    (BASE / "tools/testdata/testing" / "mutation_checks.md").write_text(text, encoding="utf-8")
     print(text)
     return 0
 

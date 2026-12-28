@@ -49,14 +49,13 @@ def _build(tmp_path: Path, content: dict) -> str:
 def test_the_report_holds_the_slot_numbers_from_the_capture(tmp_path):
     html = _build(tmp_path, _content(tmp_path))
 
-    for text in ("Звіт тестування слотів", "Milk Runners", "User344094", "збігається", "BUG-02", "0.15 USD", "run_live", "Інші браузери"):
+    for text in ("Звіт тестування слотів", "Milk Runners", "User344094", "збігається", "BUG-02", "run_live", "Інші браузери"):
         assert text in html, text
 
 
 def test_the_report_is_one_file_without_outside_resources(tmp_path):
     html = _build(tmp_path, _content(tmp_path))
 
-    assert "data:image/jpeg;base64," in html
     assert 'src="http' not in html and 'href="http' not in html.replace('href="https://trello.com', "")
 
 
@@ -66,11 +65,22 @@ def test_text_is_escaped_and_secrets_are_redacted(tmp_path):
     assert "<script>x" not in html and HEX64 not in html
 
 
-def test_a_missing_screenshot_or_capture_is_an_error_not_a_hole(tmp_path):
+def test_a_missing_capture_is_an_error_not_a_hole(tmp_path):
     content = _content(tmp_path)
-    content["bugs"][0]["images"] = ["absent.png"]
-    with pytest.raises(FileNotFoundError):
+    content["slots"][0]["captures"] = [str(tmp_path / "absent" / "frames.jsonl")]
+    with pytest.raises((FileNotFoundError, ValueError)):
         _build(tmp_path, content)
+
+
+# the author (F08): the report keeps the short list only; steps and pictures live on the Trello cards, questions too.
+def test_the_bugs_are_a_short_list_that_leads_to_the_cards(tmp_path):
+    card = "https://trello.com/c/abc"
+    html = _build(tmp_path, _content(tmp_path, short={"cards": {"BUG-02": card}}, questions=["Чи так задумано?"]))
+
+    listed = html.split('<a id="bugs"></a>')[1].split("</ul>")[0]
+    assert f'<a href="{card}">BUG-02</a> · High · Переплата в бонусі' in listed
+    for gone in ("Знайдені проблеми", "Питання до команди", "Чи так задумано?", "<img", "data:image", "Купити бонус"):
+        assert gone not in html, gone
 
 
 def test_the_cli_builds_html_and_a_ukrainian_pdf(tmp_path):
@@ -101,7 +111,7 @@ def test_the_built_report_is_checked_for_secrets_before_it_is_sent(tmp_path, mon
 
 
 BASE = Path(__file__).resolve().parents[3]
-GLIFO = "testdata/testing/real_samples/frames_glifo_freespins_2026-12-22.jsonl"
+GLIFO = "tools/testdata/testing/real_samples/frames_glifo_freespins_2026-12-22.jsonl"
 
 
 def _glifo(tmp_path: Path, captures: list[str], **bug) -> str:
@@ -114,7 +124,7 @@ def _glifo(tmp_path: Path, captures: list[str], **bug) -> str:
 
 def test_captures_given_as_a_pattern_take_every_run_and_skip_runs_without_spins(tmp_path):
     """Reviewer E0: a run without the bug must not fall out of the numbers."""
-    every = "testdata/deployment/report/evidence/slot_glifo_lighthouse/*/frames.jsonl"
+    every = "tools/testdata/deployment/report/evidence/slot_glifo_lighthouse/*/frames.jsonl"
     listed = sorted(BASE.glob(every))
     with_spins = [p for p in listed if '["spin",' in p.read_text(encoding="utf-8").replace('\\"', '"')]
 
@@ -124,25 +134,11 @@ def test_captures_given_as_a_pattern_take_every_run_and_skip_runs_without_spins(
     assert f"<td>Записів гри (captures)</td><td>{len(with_spins)}</td>" in html
 
 
-def test_bonus_numbers_are_counted_and_fill_the_bug_text(tmp_path):
+def test_bonus_numbers_are_counted_from_the_recordings(tmp_path):
     """Reviewers E-ide1, E-ide3: no hand-typed frequency."""
     html = _glifo(tmp_path, [GLIFO], boards=[])
 
-    assert "1 з 1; 3 з 14; 3.05 USD" in html
     assert "Бонусів записано: 1, з вищою виплатою: 1" in html
-
-
-def test_a_bug_can_show_the_board_of_a_wrong_win_from_the_captured_data(tmp_path):
-    """Reviewer E2: the evidence of a payout bug is the board, not the shop screen."""
-    html = _glifo(tmp_path, [GLIFO], boards=[{"capture": GLIFO, "seq": 99, "step": 29}])
-
-    assert "відтворено з даних гри" in html and 'class="hit"' in html
-    assert "W×2" in html and "за правилами 0.90" in html and "заплачено 1.2" in html
-
-
-def test_a_board_that_is_not_in_the_capture_is_an_error(tmp_path):
-    with pytest.raises(ValueError, match="step 999"):
-        _glifo(tmp_path, [GLIFO], boards=[{"capture": GLIFO, "seq": 99, "step": 999}])
 
 
 def test_the_verdict_of_a_slot_and_the_vacancy_coverage_are_shown(tmp_path):
@@ -157,7 +153,7 @@ def test_the_verdict_of_a_slot_and_the_vacancy_coverage_are_shown(tmp_path):
 
 def test_the_header_of_a_slot_comes_from_the_newest_capture(tmp_path):
     """The oldest Milk runs still hide the guest name as R."""
-    content = {"title": "t", "slots": [{"slug": "slot_milk", "captures": ["testdata/deployment/report/evidence/slot_milk/*/frames.jsonl"]}]}
+    content = {"title": "t", "slots": [{"slug": "slot_milk", "captures": ["tools/testdata/deployment/report/evidence/slot_milk/*/frames.jsonl"]}]}
 
     html = build_full_report(content, BASE, tmp_path / "r.html").read_text(encoding="utf-8")
 
@@ -165,7 +161,7 @@ def test_the_header_of_a_slot_comes_from_the_newest_capture(tmp_path):
 
 
 def test_a_mismatch_names_the_capture_it_came_from(tmp_path):
-    html = _glifo(tmp_path, ["testdata/deployment/report/evidence/slot_glifo_lighthouse/*/frames.jsonl"])
+    html = _glifo(tmp_path, ["tools/testdata/deployment/report/evidence/slot_glifo_lighthouse/*/frames.jsonl"])
 
     assert "<td>2026-12-22_buy7</td><td>WIN " in html
 
@@ -184,7 +180,7 @@ def test_the_rules_check_of_two_readers_is_counted_into_the_slot(tmp_path):
     invented = {"field": "max_multiplier", "value": 99999, "quote": "the cap is 99999 times the bet"}
     for name in ("A", "B"):
         (tmp_path / f"{name}.json").write_text(json.dumps({"facts": [said, invented]}), encoding="utf-8")
-    rules = {"lang": "testdata/testing/real_samples/lang_en_glifo_lighthouse.json", "A": str(tmp_path / "A.json"), "B": str(tmp_path / "B.json")}
+    rules = {"lang": "tools/testdata/testing/real_samples/lang_en_glifo_lighthouse.json", "A": str(tmp_path / "A.json"), "B": str(tmp_path / "B.json")}
     content = {"title": "t", "slots": [{"slug": "slot_glifo_lighthouse", "captures": [GLIFO], "rules": rules}]}
 
     html = build_full_report(content, BASE, tmp_path / "r.html").read_text(encoding="utf-8")
@@ -209,8 +205,8 @@ def test_the_first_screen_shows_each_slot_as_a_tile_that_links_to_it(tmp_path):
     first = html.split("<h2", 1)[0]
 
     assert '<a class="tile critical" href="#slot_milk">' in first and "✖ Не готово до релізу" in first
-    assert '<a href="#BUG-02">' in first
-    assert '<h3 id="slot_milk">' in html and '<div class="bug" id="BUG-02">' in html
+    assert "BUG-02" in first
+    assert '<h3 id="slot_milk">' in html
 
 
 def test_every_test_case_is_in_the_html_with_a_filter(tmp_path):
@@ -235,13 +231,6 @@ def test_the_short_answer_comes_before_everything_else(tmp_path):
 
     assert html.index("Головна знахідка: переплата.") < html.index('<div class="tiles">')
     assert "<h2>Коротко</h2>" in html
-
-
-def test_a_bug_says_where_it_was_seen(tmp_path):
-    content = _content(tmp_path)
-    content["bugs"][0]["environment"] = "Chromium 141, Windows 11, 1920×1080, 2026-12-22"
-
-    assert "<b>Середовище:</b> Chromium 141, Windows 11, 1920×1080, 2026-12-22" in _build(tmp_path, content)
 
 
 def test_the_release_checklist_is_printed_from_its_markdown_table(tmp_path):

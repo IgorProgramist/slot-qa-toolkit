@@ -22,7 +22,8 @@ def test_a_card_holds_every_part_of_the_bug_with_numbers_filled() -> None:
     name, text = cards.card(BUG, {"bonuses": 11})
 
     assert name == "BUG-09 [Low] Title"
-    assert all(part in text for part in ("Env", "1. one", "2. two", "A", "B 11", "seen"))
+    assert all(part in text for part in ("1. one", "2. two", "A", "B 11"))
+    assert "Env" not in text and "seen" not in text  # the author: steps, expected, actual and nothing else
 
 
 def test_a_number_nobody_can_fill_stops_the_card() -> None:

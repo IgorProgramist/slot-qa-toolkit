@@ -10,7 +10,7 @@ for folder in ("tools", "tools/qa_tools", "tools/report_build"):
 import two_readings  # noqa: E402
 from full import _bonus_stats, _captures  # noqa: E402
 
-CONTENT = json.loads((BASE / "testdata/deployment/report/reports/report_content.json").read_text(encoding="utf-8"))
+CONTENT = json.loads((BASE / "tools/testdata/deployment/report/reports/report_content.json").read_text(encoding="utf-8"))
 [LIGHTHOUSE] = [slot for slot in CONTENT["slots"] if slot["slug"] == "slot_glifo_lighthouse"]
 
 

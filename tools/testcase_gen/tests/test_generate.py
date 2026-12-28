@@ -10,7 +10,7 @@ from conftest import load_initial_state_data
 from slot_inventory.inventory import read_initial_data
 from testcase_gen.generate import COLUMNS, generate_cases, main, write_cases
 
-TEMPLATE = Path(__file__).resolve().parents[3] / "testdata/testing" / "test_cases_template.csv"
+TEMPLATE = Path(__file__).resolve().parents[3] / "tools/testdata/testing" / "test_cases_template.csv"
 
 
 def _cases(data=None):
@@ -114,8 +114,8 @@ LANG = ("slot_milk", "slot_santas_jugs", "slot_glifo_lighthouse")
 
 
 def _slot_cases(slot: str) -> list[dict]:
-    frames = WORKLOG / "testdata/deployment" / "report" / "evidence" / slot / "2026-12-22_inventory" / "frames.jsonl"
-    lang = json.loads((WORKLOG / "testdata/testing" / "real_samples" / "lang" / slot / "lang_en.json").read_text(encoding="utf-8-sig"))
+    frames = WORKLOG / "tools/testdata/deployment" / "report" / "evidence" / slot / "2026-12-22_inventory" / "frames.jsonl"
+    lang = json.loads((WORKLOG / "tools/testdata/testing" / "real_samples" / "lang" / slot / "lang_en.json").read_text(encoding="utf-8-sig"))
     return generate_cases(slot, read_initial_data(frames), lang)
 
 

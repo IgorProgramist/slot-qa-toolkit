@@ -104,7 +104,7 @@ export async function main(argv, { captureRun = capture } = {}) {
   mkdirSync(out, { recursive: true });
   mkdirSync(pictures, { recursive: true });
   const spamming = argv.includes('--spam');
-  const relative = (name) => `${pictures.replace(/\\/g, '/').replace(/^.*?(testdata\/testing\/)/, '$1')}/${slot}_bet_${name}.jpg`;
+  const relative = (name) => `${pictures.replace(/\\/g, '/').replace(/^.*?(tools\/testdata\/testing\/)/, '$1')}/${slot}_bet_${name}.jpg`;
   let walked = null;
   try {
     await captureRun({ url, outDir: path.join(out, 'run'), spins: 0, waitForGate: true, gateTimeoutS: 120, beforeClose: async (page) => {

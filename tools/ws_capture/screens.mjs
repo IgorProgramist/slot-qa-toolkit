@@ -6,16 +6,19 @@
 // The game is opened by capture.mjs (one demo spin, so that My bets has a row); without --android as a Pixel 7. In the
 // walk nothing is bet (checked: more than the one demo spin fails the run): Spin, prices and autoplay are never pressed. text_issues.csv names texts
 // that are cut, off screen or not filled in. Exit 0 every place opened, 1 a place not reached, else capture's exit code.
+//
+//   node tools/ws_capture/screens.mjs --page-url <slot page> --out <dir> --gallery (--viewport WxH | --android portrait|landscape [--serial S])
+//
+// --gallery keeps up to 10 different pictures (01.png ...) and states.json (state of each, places the game lacks) instead
+// of every screen; exit 0 also with fewer than 10.
 import { _android } from 'playwright';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { capture, clickInPlace } from './capture.mjs';
-import { gameFrame, hitReport, pageOffset, picture, rotate, screenTurned, textReport } from './window_matrix.mjs';
+import { gameFrame, hitReport, pageOffset, picture, rotate, screenTurned, stillAtStart, textReport, watchStops } from './window_matrix.mjs';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-// The game's own class names are the same in every language; the button names are translated only in part.
-const FOOTER = '.sui-btn-secondary, .sui-btn-primary, button[aria-label="Close"]';
 
 /** The menu rows that are buttons, in the game's order: free bets, my bets, paytable, how to play. The switches above
  * them carry the same class and are not counted. */
@@ -28,6 +31,68 @@ export const menuButton = (frame) => frame.locator('button.sui-icon-btn').filter
 
 /** The store button of the game screen: its class, whatever element the slot draws it with. */
 export const storeButton = (frame) => frame.locator('.sui-buy, .bonus-buy').first();
+
+/** A window is closed by its own Close button or by Escape. Never by "the last button": in the store that can be a price. */
+export async function closeWindow(page, frame, settleMs = 1500) {
+  const button = frame.getByRole('dialog').last().locator('button[aria-label="Close"]');
+  if (await button.count()) await clickInPlace(button.last(), { timeout: 6000 }).catch(() => page.keyboard.press('Escape'));
+  else await page.keyboard.press('Escape');
+  await sleep(settleMs);
+}
+
+/** Is `element` of `frame` what lies under the middle of its box, on its own level and on every level above? */
+async function onTop(element, frame) {
+  const own = await element.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    return Boolean(top) && el.contains(top);
+  });
+  const box = await element.boundingBox();
+  if (!own || !box) return null;
+  const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  for (let child = frame; child.parentFrame?.(); child = child.parentFrame()) {
+    const holder = await child.frameElement();
+    const at = await pageOffset(child.parentFrame());
+    if (!(await holder.evaluate((el, p) => document.elementFromPoint(p.x, p.y) === el, { x: point.x - at.x, y: point.y - at.y }))) return null;
+  }
+  return point;
+}
+
+/** The store opened by one click of the pointer. Milk's button sways and never counts as stable, so it is not waited for
+ * and not forced: the click is made only when the button is what lies under the pointer. */
+export async function openStore(page, frame) {
+  const point = await onTop(await storeButton(frame).elementHandle(), frame);
+  if (!point) throw new Error('the store button is covered: not clicked');
+  await page.mouse.click(point.x, point.y);
+}
+
+/** Ends the walk at once; no place of it may swallow this. */
+export class WalkStop extends Error {
+  constructor(message, exitCode = 1) {
+    super(message);
+    this.exitCode = exitCode;
+  }
+}
+
+/** Call before anything is pressed or pictured: throws on a refusal of the demo or on a second spin request. */
+export const walkGuard = ({ stopped, spins, kicked = () => false }) => () => {
+  if (stopped()) throw new WalkStop(`${stopped()}, stopped`, 5);
+  if (kicked()) throw new WalkStop('KICKED: another client took the demo during the walk', 4);
+  if (spins() > 1) throw new WalkStop(`the walk made a bet: ${spins()} spin requests for the one demo spin of the run, DO NOT COMMIT`);
+};
+
+/** The pictures of one gallery: identical ones once, one of every state before a second screen of any, at most `limit`,
+ * in the order they were taken. */
+export function gallery(shots, limit = 10) {
+  const different = shots.filter((shot, at) => shots.findIndex((other) => other.png.equals(shot.png)) === at);
+  const first = different.filter((shot, at) => different.findIndex((other) => other.state === shot.state) === at);
+  const chosen = new Set([...first, ...different.filter((shot) => !first.includes(shot))].slice(0, limit));
+  return different.filter((shot) => chosen.has(shot));
+}
+
+const STATES = [[/^paytable_00$/, 'paytable_top'], [/^paytable_open_/, 'paytable_opened'], [/^paytable_/, 'paytable_scrolled'],
+  [/^how_to_play/, 'how_to_play'], [/^store_info_/, 'store_details'], [/^store/, 'store'], [/^sideways$/, 'main_sideways']];
+const stateOf = (name) => STATES.find(([pattern]) => pattern.test(name))?.[1] ?? name;
 
 /** Open every closed section of the window on screen, one by one: [{name, text of the window after it}]. */
 export async function openSections(frame, shot, settleMs = 1200) {
@@ -107,13 +172,21 @@ export async function sideways(page, phone, check, settleMs = 4000) {
   }
 }
 
-/** All places of the game in `frame`; returns the ones that could not be reached. */
-async function walk(page, frame, out, say, phone = null) {
+/** All places of the game in `frame`; returns the ones that could not be reached and the ones the game lacks. With
+ * `album` ({guard, shots}) the pictures are collected there instead of written one per screen. */
+async function walk(page, frame, out, say, phone = null, album = null) {
   const file = (name) => name.replace(/[^\w.-]+/g, '_');
   const issues = [];
   const found = new Set();
+  const absent = [];
+  const guard = () => album?.guard();
   const shot = async (name) => {
     await sleep(900);
+    guard();
+    if (album) {
+      album.shots.push({ state: stateOf(name), png: await page.screenshot({ scale: 'css' }) });
+      return say(`screen: ${name}`);
+    }
     await picture(page, path.join(out, `${file(name)}.png`), say);
     writeFileSync(path.join(out, `${file(name)}.txt`), await frame.locator('body').ariaSnapshot({ timeout: 4000 }).catch((e) => e.message));
     const at = await pageOffset(frame);
@@ -126,17 +199,18 @@ async function walk(page, frame, out, say, phone = null) {
     say(`screen: ${name}`);
   };
   const tap = async (locator) => {
+    guard();
     await clickInPlace(locator, { timeout: 6000 });
     await sleep(1500);
   };
-  const footer = () => frame.getByRole('dialog').last().locator(FOOTER);
-  const close = () => tap(footer().last()).catch(() => page.keyboard.press('Escape'));
+  const close = () => closeWindow(page, frame);
   /** False when the game's menu has no such row: that is said, not counted as a place missed. */
   const menu = async (name) => {
     await tap(menuButton(frame).first());
     if (name === 'paytable') await shot('menu');
     if (!(await menuRow(frame, name).count())) {
       say(`this game has no ${name} in its menu`);
+      absent.push(name);
       await close();
       return false;
     }
@@ -158,8 +232,16 @@ async function walk(page, frame, out, say, phone = null) {
   };
   const places = {
     main: async () => {
+      if (await stillAtStart(frame)) throw new WalkStop('the game did not start: its sound window is still on screen');
       await zones('main');
-      await sideways(page, phone, () => zones('sideways'));
+      // A computer window is never turned in a gallery: its cell is one size.
+      if (!album || phone) await sideways(page, phone, () => zones('sideways'));
+    },
+    bet: async () => {
+      await tap(frame.locator('button.sui-field--button').first());
+      await opened(frame, 'bet panel');
+      await shot('bet_panel');
+      await close();
     },
     paytable: async () => {
       if (!(await menu('paytable'))) return;
@@ -184,18 +266,14 @@ async function walk(page, frame, out, say, phone = null) {
       await shot('free_bets');
       await close();
     },
-    bet: async () => {
-      await tap(frame.locator('button.sui-field--button').first());
-      await opened(frame, 'bet panel');
-      await shot('bet_panel');
-      await close();
-    },
     // Autoplay is not walked: the button starts betting at once, it opens no panel (seen 2026-12-25).
     store: async () => {
-      const buy = storeButton(frame);
-      if (!(await buy.count())) return say('this game has no store');
-      // Milk's button sways and never counts as stable: forced.
-      await clickInPlace(buy, { timeout: 6000, force: true });
+      if (!(await storeButton(frame).count())) {
+        absent.push('store');
+        return say('this game has no store');
+      }
+      guard();
+      await openStore(page, frame);
       await sleep(1500);
       await opened(frame, 'store');
       await scrolled(frame, shot, 'store');
@@ -208,17 +286,20 @@ async function walk(page, frame, out, say, phone = null) {
     try {
       await open();
     } catch (error) {
+      if (error instanceof WalkStop) throw error;
       missed.push(name);
       say(`not reached: ${name}: ${error.message.split('\n')[0]}`);
       await close().catch(() => {});
     }
   }
+  guard();
+  if (album) return { missed, absent };
   const cell = (value) => `"${String(value).replaceAll('"', '""')}"`;
   writeFileSync(path.join(out, 'text_issues.csv'), ['screen,kind,text,x,y,w,h',
     ...issues.map((i) => [cell(i.screen), i.kind, cell(i.text), i.x, i.y, i.w, i.h].join(','))].join('\n') + '\n');
   writeFileSync(path.join(out, 'hits.csv'), ['screen,button,taken_by,share,from_px,to_px,height_px,x,y,w,h',
     ...hits.map((h) => [h.screen, cell(h.button), cell(h.by), h.share, h.from, h.to, h.height, h.x, h.y, h.w, h.h].join(','))].join('\n') + '\n');
-  return missed;
+  return { missed, absent };
 }
 
 export async function main(argv, { captureRun = capture, androidApi = _android } = {}) {
@@ -233,14 +314,28 @@ export async function main(argv, { captureRun = capture, androidApi = _android }
   const lang = argv.includes('--lang') ? value('--lang') : 'en';
   // A computer window of that size instead of the phone: some windows are drawn only there.
   const viewport = argv.includes('--viewport') ? value('--viewport') : null;
-  mkdirSync(out, { recursive: true });
-  const phone = turned ? (await androidApi.devices())[0] : null;
-  if (turned && !phone) {
-    console.error('NO_PHONE: no Android phone over adb');
+  const asGallery = argv.includes('--gallery');
+  // Without a size the walk runs as a touch Pixel 7: that is not a picture of any cell of the gallery.
+  if (asGallery && !viewport && !turned) {
+    console.error('--gallery needs --viewport WxH or --android portrait|landscape');
     return 2;
   }
+  mkdirSync(out, { recursive: true });
+  const serial = argv.includes('--serial') ? value('--serial') : null;
+  const phones = turned ? (await androidApi.devices()).filter((d) => !serial || d.serial() === serial) : [];
+  if (turned && phones.length !== 1) {
+    console.error(phones.length ? 'two phones over adb: name one with --serial' : 'NO_PHONE: no Android phone over adb');
+    for (const one of phones) await one.close();
+    return 2;
+  }
+  const phone = phones[0] ?? null;
+  // capture() closes the device when its run ends; the rotation is put back after that, so the closing is ours.
+  const letGo = phone?.close.bind(phone);
+  if (phone) phone.close = async () => {};
+  const frames = path.join(out, 'run', 'frames.jsonl');
+  const album = asGallery ? { shots: [] } : null;
   let restore = null;
-  let missed = null;
+  let found = null;
   let kicked = false;
   try {
     if (phone) restore = await rotate(phone, turned);
@@ -248,10 +343,13 @@ export async function main(argv, { captureRun = capture, androidApi = _android }
     ({ kicked = false } = await captureRun({
       url: value('--page-url'), outDir: path.join(out, 'run'), spins: 1, lang, waitForGate: true, gateTimeoutS: 120,
       ...(turned ? { android: true } : viewport ? { viewport } : { device: 'Pixel 7' }),
+      ...(phone ? { androidApi: { devices: async () => [phone] } } : {}),
       beforeClose: async (page) => {
         // A phone that kept the other way round would be walked and named as the asked one.
         if (turned) await screenTurned(page, turned);
-        missed = await walk(page, await gameFrame(page, 'cloudfront.net'), out, console.log, phone);
+        if (album) album.guard = walkGuard({ stopped: watchStops(page), spins: () => (existsSync(frames) ? spinsSent(frames) : 0),
+          kicked: () => existsSync(frames) && readFileSync(frames, 'utf8').includes('force_disconnect') });
+        found = await walk(page, await gameFrame(page, 'cloudfront.net'), out, console.log, phone, album);
       },
     }));
   } catch (error) {
@@ -261,17 +359,26 @@ export async function main(argv, { captureRun = capture, androidApi = _android }
     try {
       await restore?.();
     } finally {
-      await phone?.close();
+      await letGo?.();
     }
   }
   if (kicked) {
     console.error('KICKED: another client took the demo during the walk, the pictures are not of the game');
     return 4;
   }
-  const spins = spinsSent(path.join(out, 'run', 'frames.jsonl'));
+  const spins = spinsSent(frames);
   if (spins > 1) {
-    console.error(`the walk made a bet: ${spins} spin requests for the one demo spin of the run`);
+    console.error(`the walk made a bet: ${spins} spin requests for the one demo spin of the run, DO NOT COMMIT`);
     return 1;
+  }
+  const { missed, absent } = found;
+  if (album) {
+    const kept = gallery(album.shots);
+    const states = kept.map((shot, at) => ({ file: `${String(at + 1).padStart(2, '0')}.png`, state: shot.state }));
+    kept.forEach((shot, at) => writeFileSync(path.join(out, states[at].file), shot.png));
+    writeFileSync(path.join(out, 'states.json'), `${JSON.stringify({ states, absent, missed, short: kept.length < 10 ? `${kept.length} of 10` : '' }, null, 2)}\n`);
+    console.log(`gallery: ${kept.length} pictures${missed.length ? `, not reached: ${missed.join(', ')}` : ''}`);
+    return kept.length ? 0 : 1;
   }
   console.log(missed.length ? `not reached: ${missed.join(', ')}` : 'every place opened');
   return missed.length ? 1 : 0;

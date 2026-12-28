@@ -123,7 +123,7 @@ def test_a_ways_slot_has_a_ways_fact_and_no_lines_fact() -> None:
 
 def test_a_paid_win_with_no_way_on_the_board_stays_flagged_and_says_to_check_the_board() -> None:
     """Reviewer G2 and the check of its fix: money for nothing is never hidden, and the row does not pretend to know."""
-    lines = Path(__file__).resolve().parents[3] / "testdata/testing" / "real_samples" / "frames_glifo_freespins_2026-12-22.jsonl"
+    lines = Path(__file__).resolve().parents[3] / "tools/testdata/testing" / "real_samples" / "frames_glifo_freespins_2026-12-22.jsonl"
     exchanges = pair_acks(decode_all(read_frames(lines)))
     spin = next(e for e in exchanges if e.request.event == "spin" and e.ack is not None and e.ack.seq == 99)
     initial = next(e for e in exchanges if e.request.event == "initial_state" and e.ack is not None)

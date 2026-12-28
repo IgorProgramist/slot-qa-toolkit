@@ -100,7 +100,7 @@ def test_a_board_that_cannot_be_judged_is_not_counted_as_checked() -> None:
 
 
 def test_a_folder_that_was_not_checked_keeps_the_run_from_being_clean(tmp_path) -> None:
-    sample = Path(__file__).resolve().parents[3] / "testdata/testing" / "real_samples" / "frames_milk_runners_2026-12-21.jsonl"
+    sample = Path(__file__).resolve().parents[3] / "tools/testdata/testing" / "real_samples" / "frames_milk_runners_2026-12-21.jsonl"
     for name, text in (("good", sample.read_text(encoding="utf-8")), ("empty", "")):
         (tmp_path / name).mkdir()
         (tmp_path / name / "frames.jsonl").write_text(text, encoding="utf-8")

@@ -197,7 +197,7 @@ def test_the_numbers_the_game_states_twice_are_compared_in_every_run():
 
 def test_every_run_checks_the_announced_seed_hash_and_the_nonce():
     """REL-9: the fairness commitment is part of every report."""
-    lines = Path(__file__).resolve().parents[2] / "testdata/testing" / "real_samples" / "frames_glifo_freespins_2026-12-22.jsonl"
+    lines = Path(__file__).resolve().parents[2] / "tools/testdata/testing" / "real_samples" / "frames_glifo_freespins_2026-12-22.jsonl"
 
     findings, *_ = analyse(lines)
 

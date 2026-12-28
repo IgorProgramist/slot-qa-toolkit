@@ -23,7 +23,7 @@ from common.config import parse_initial_state  # noqa: E402
 from config_check.facts import _ways_factor, _win_steps  # noqa: E402
 from full import _captures, _spins, _state, read_initial_data  # noqa: E402
 
-OUT = BASE / "testdata/testing" / "bug02_two_readings.md"
+OUT = BASE / "tools/testdata/testing" / "bug02_two_readings.md"
 
 
 @dataclass(frozen=True)
@@ -60,7 +60,7 @@ def rows(captures: list[Path]) -> list[Bonus]:
 
 def glifo_captures() -> list[Path]:
     """Every recording of the two GLIFO games that holds a spin."""
-    evidence = "testdata/deployment/report/evidence"
+    evidence = "tools/testdata/deployment/report/evidence"
     return _captures([f"{evidence}/{slot}/*/frames.jsonl" for slot in ("slot_glifo", "slot_glifo_lighthouse")], BASE)
 
 

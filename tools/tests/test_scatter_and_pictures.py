@@ -37,7 +37,7 @@ def test_two_scatters_are_no_row_at_all() -> None:
 
 
 def test_a_bug_picture_named_after_a_line_comes_from_a_run_that_showed_it() -> None:
-    bugs = json.loads((BASE / "testdata/deployment/report/reports/report_content.json").read_text(encoding="utf-8"))["bugs"]
+    bugs = json.loads((BASE / "tools/testdata/deployment/report/reports/report_content.json").read_text(encoding="utf-8"))["bugs"]
     named = [(bug["id"], BASE / image) for bug in bugs for image in bug.get("images", []) if "press_see_" in image]
     assert named
     missing = []

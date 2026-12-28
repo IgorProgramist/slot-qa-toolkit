@@ -144,7 +144,7 @@ export async function main(argv, { captureRun = capture } = {}) {
   mkdirSync(out, { recursive: true });
   mkdirSync(pictures, { recursive: true });
   const frames = path.join(out, 'run', 'frames.jsonl');
-  const relative = (name) => `${pictures.replace(/\\/g, '/').replace(/^.*?(testdata\/testing\/)/, '$1')}/${slot}_gamble_${name}.jpg`;
+  const relative = (name) => `${pictures.replace(/\\/g, '/').replace(/^.*?(tools\/testdata\/testing\/)/, '$1')}/${slot}_gamble_${name}.jpg`;
   let played = null;
   try {
     await captureRun({ url, outDir: path.join(out, 'run'), spins: 0, waitForGate: true, gateTimeoutS: 120, maxRequestsPerRun: 1000, beforeClose: async (page) => {

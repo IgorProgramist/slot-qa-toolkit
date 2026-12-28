@@ -7,7 +7,7 @@ from gdd_build import build
 from report_build import full
 
 BASE = Path(__file__).resolve().parents[2]
-REPORTS = BASE / "testdata/deployment" / "report" / "reports"
+REPORTS = BASE / "tools/testdata/deployment" / "report" / "reports"
 
 
 def test_a_severity_with_a_comma_keeps_its_bracket_in_the_summary_list():
@@ -30,7 +30,7 @@ def test_the_gdd_can_be_read_without_scripts():
 
 
 def test_the_gdd_is_not_published_with_a_secret_in_it(tmp_path, monkeypatch):
-    base = tmp_path / "testdata/testing" / "real_samples"
+    base = tmp_path / "tools/testdata/testing" / "real_samples"
     base.mkdir(parents=True)
     (base / "slot_inventory.csv").write_text("slot\n", encoding="utf-8")
     (tmp_path / "report_content.json").write_text('{"bugs": []}', encoding="utf-8")

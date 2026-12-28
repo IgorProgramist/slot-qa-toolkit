@@ -13,7 +13,7 @@ import kit  # noqa: E402
 import live_plan  # noqa: E402
 from run_bonuses import load_plans  # noqa: E402
 
-ROOT = Path("I:/anywhere/testdata/testing/all_slots_2026-12-23")
+ROOT = Path("I:/anywhere/tools/testdata/testing/all_slots_2026-12-23")
 
 
 def _jobs(phase: int = 1) -> dict[str, dict]:
@@ -97,7 +97,7 @@ def test_the_browser_pass_spins_once_in_two_more_browsers() -> None:
 
 
 def _slot_with_aria(tmp_path: Path, name: str, aria: str) -> kit.Slot:
-    run = tmp_path / "testdata/deployment" / "report" / "evidence" / name / "2026-12-22_live"
+    run = tmp_path / "tools/testdata/deployment" / "report" / "evidence" / name / "2026-12-22_live"
     run.mkdir(parents=True)
     (run / "frames.jsonl").write_text("x", encoding="utf-8")
     (run / "aria_snapshot.txt").write_text(aria, encoding="utf-8")

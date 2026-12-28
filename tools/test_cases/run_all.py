@@ -70,7 +70,7 @@ def run(which: list[Slot], out: Path) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out", type=Path, default=BASE / "testdata/testing" / "test_cases" / "results.csv")
+    parser.add_argument("--out", type=Path, default=BASE / "tools/testdata/testing" / "test_cases" / "results.csv")
     out = run(slots(), parser.parse_args(argv).out)
     with out.open(encoding="utf-8-sig", newline="") as handle:
         failed = [row for row in csv.DictReader(handle) if row["status"] == "fail"]

@@ -125,26 +125,14 @@ def test_the_scanner_sees_more_forms_of_a_secret(tmp_path, text) -> None:
     assert scan_folder(tmp_path)
 
 
-def test_report_pictures_are_embedded_small(tmp_path) -> None:
-    from PIL import Image
-
-    path = tmp_path / "shot.png"
-    Image.effect_noise((1920, 1080), 60).convert("RGB").save(path)
-    html = full._image(path)
-    kind, data = re.search(r"data:image/(\w+);base64,([^\"]+)", html).groups()
-    with Image.open(io.BytesIO(base64.b64decode(data))) as small:
-        assert (kind, small.width) == ("jpeg", 1600)
-    assert len(data) < path.stat().st_size / 2
-
-
 def test_the_missed_win_numbers_in_the_report_come_from_the_recordings() -> None:
     base = Path(__file__).resolve().parents[2]
     boards = 0
-    for path in sorted(base.glob("testdata/deployment/report/evidence/*/*/frames.jsonl")):
+    for path in sorted(base.glob("tools/testdata/deployment/report/evidence/*/*/frames.jsonl")):
         if path.stat().st_size:
             spins, config = missed.load(path)
             boards += missed.checked_boards(spins, config) if config else 0
-    said = (base / "testdata/deployment/report/reports/report_content.json").read_text(encoding="utf-8")
+    said = (base / "tools/testdata/deployment/report/reports/report_content.json").read_text(encoding="utf-8")
     assert re.search(rf"(?<!\d){boards} записаних полів", said), boards
     assert "148 з 151" not in said and "168 виграшів" not in said, "hand-typed tool results go stale"
 

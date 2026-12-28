@@ -15,7 +15,7 @@ from kit import ConfigError, Result, Slot  # noqa: E402
 
 
 def slot_with_texts(base: Path, name: str, translation: dict) -> Slot:
-    folder = base / "testdata/testing" / "real_samples" / "lang" / name
+    folder = base / "tools/testdata/testing" / "real_samples" / "lang" / name
     folder.mkdir(parents=True)
     (folder / "lang_en.json").write_text(json.dumps({"A": "one", "B": "two"}), encoding="utf-8")
     (folder / "lang_es.json").write_text(json.dumps(translation), encoding="utf-8")
@@ -28,7 +28,7 @@ def plant(change, check) -> mutate.Plant:
 
 def test_a_planted_error_the_check_sees_is_caught_and_the_file_is_restored(tmp_path) -> None:
     slot = slot_with_texts(tmp_path, "slot_a", {"A": "uno", "B": "dos"})
-    path = tmp_path / "testdata/testing" / "real_samples" / "lang" / "slot_a" / "lang_es.json"
+    path = tmp_path / "tools/testdata/testing" / "real_samples" / "lang" / "slot_a" / "lang_es.json"
     before = path.read_bytes()
     rows = mutate.run([plant(mutate.drop_key, check_lang_keys.check)], [slot])
     assert rows == [{"what": "planted", "tried": 1, "caught": 1, "missed_in": ""}]
@@ -55,7 +55,7 @@ def test_the_table_says_how_many_were_caught() -> None:
 
 
 def test_a_pays_as_length_is_spoiled_too(tmp_path) -> None:
-    folder = tmp_path / "testdata/testing" / "real_samples" / "lang" / "slot_a"
+    folder = tmp_path / "tools/testdata/testing" / "real_samples" / "lang" / "slot_a"
     folder.mkdir(parents=True)
     (folder / "lang_en.json").write_text(json.dumps({"R": "Wild pays as Bottle for 4."}), encoding="utf-8")
     [(path, text)] = mutate.pays_from_other(Slot("slot_a", tmp_path)).items()
@@ -67,7 +67,7 @@ def test_the_round_errors_are_the_ones_of_the_report(monkeypatch) -> None:
     seen = []
     monkeypatch.setattr(mutate, "tamper", lambda captures: seen.extend(captures) or
                         [{"what": "stake twice as large", "tried": 3, "caught": 2}])
-    report = json.loads((mutate.BASE / "testdata/deployment/report/reports/report_content.json").read_text(encoding="utf-8"))
+    report = json.loads((mutate.BASE / "tools/testdata/deployment/report/reports/report_content.json").read_text(encoding="utf-8"))
 
     assert mutate.round_rows() == [{"what": report["tamper"]["names"]["stake twice as large"], "tried": 3, "caught": 2}]
     assert seen == [mutate.BASE / path for path in report["tamper"]["captures"]]

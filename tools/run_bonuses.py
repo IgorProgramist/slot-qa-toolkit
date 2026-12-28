@@ -31,7 +31,7 @@ from slot_inventory.inventory import EVIDENCE_ROOT, SLOTS_PATH, CaptureRun, Slot
 
 TOOLS = Path(__file__).resolve().parent
 PLANS_PATH = TOOLS / "ws_capture" / "bonuses.public.json"
-VIDEOS_ROOT = TOOLS.parent / "testdata/deployment" / "report" / "videos"
+VIDEOS_ROOT = TOOLS.parent / "tools/testdata/deployment" / "report" / "videos"
 
 
 def load_plans(path: Path = PLANS_PATH) -> dict[str, dict]:

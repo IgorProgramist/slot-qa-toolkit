@@ -12,12 +12,13 @@ from collections.abc import Callable
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
+TOOLS = Path(__file__).resolve().parent
 # How pytest, node and Playwright name a failed test.
 FAILURE = re.compile(r"^(FAILED |✖|\s+x\s+\d+ |\s+\d+\) )")
 SUITES = (
     ("pytest", [sys.executable, "-I", "-m", "pytest", "tools", "-q", "-p", "no:cacheprovider"]),
     ("node", ["node", "--test", "tools/ws_capture/tests/*.test.mjs"]),
-    ("playwright", ["npx.cmd" if sys.platform == "win32" else "npx", "--no-install", "playwright", "test", "-c", "tools/ws_capture"]),
+    ("playwright", ["npx.cmd" if sys.platform == "win32" else "npx", "--no-install", "playwright", "test", "-c", "ws_capture"]),
 )
 # The line of each runner that holds the number of passed tests.
 COUNTS = {"pytest": r"(\d+) passed", "node": r"pass (\d+)", "playwright": r"(\d+) passed"}
@@ -37,7 +38,8 @@ def main(run: Callable[..., subprocess.CompletedProcess] = run_to_file, record: 
     for name, command in SUITES:
         print(f"running {name} ...", file=sys.stderr, flush=True)  # a suite may take ten minutes
         try:
-            done = run(command, cwd=BASE, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3600)
+            # Playwright from tools/: in the package node_modules sits there, npx looks from where it is started.
+            done = run(command, cwd=TOOLS if name == "playwright" else BASE, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3600)
             code, output = done.returncode, done.stdout + done.stderr
         except (OSError, subprocess.TimeoutExpired) as error:  # a suite that hangs fails, it is not waited for
             code, output = 1, f"{type(error).__name__}: {error}"

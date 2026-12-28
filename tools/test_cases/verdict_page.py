@@ -72,7 +72,7 @@ def take(answers: Path, base: Path) -> int:
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     if len(args) == 4 and args[0] == "page":
-        out = BASE / "testdata/testing" / "test_cases" / f"verdicts_{args[1]}.html"
+        out = BASE / "tools/testdata/testing" / "test_cases" / f"verdicts_{args[1]}.html"
         out.write_text(build(args[1], args[2], args[3], [s.name for s in slots()], BASE), encoding="utf-8")
         print(out)
         return 0

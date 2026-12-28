@@ -13,7 +13,7 @@ import matrix_verdicts  # noqa: E402
 import screen_verdicts  # noqa: E402
 import verdict_page  # noqa: E402
 
-PICTURES = Path("testdata/testing") / "test_cases" / "pictures"
+PICTURES = Path("tools/testdata/testing") / "test_cases" / "pictures"
 
 
 def _picture(base: Path, name: str) -> Path:
@@ -30,7 +30,7 @@ def test_a_card_per_picture_with_its_slot_and_a_choice(tmp_path) -> None:
     page = verdict_page.build("money", "money_format", "BUG-10", ["slot_milk", "slot_glifo", "slot_joker_777"], tmp_path)
 
     assert page.count('class="card"') == 2 and page.count("data:image/") == 2
-    assert 'data-picture="testdata/testing/test_cases/pictures/slot_milk_money.png"' in page
+    assert 'data-picture="tools/testdata/testing/test_cases/pictures/slot_milk_money.png"' in page
     assert 'data-check="money_format"' in page and 'data-bug="BUG-10"' in page
 
 

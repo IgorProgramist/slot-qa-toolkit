@@ -15,7 +15,7 @@ def _recording(tmp_path: Path) -> Path:
     state = {"event": "initial_state", "data": {"player": {
         "uuid": "R", "nickname": "User345934", "clientSeed": "IYfTAy7zErojO946lBbT", "serverSeedHash": SEED_HASH},
         "settings": {"maxSessionSec": 600}}}
-    payloads = [("in", '0{"sid":"Bv3eVJbiC_RCbJzaAAvh","pingTimeout":15000}'),
+    payloads = [("in", '0{"sid":"Bv3exxxxxxxxxxxxxxxx","pingTimeout":15000}'),
                 ("out", '40/slot,{"session":"R"}'),
                 ("in", "43/slot,0" + json.dumps([state])),
                 ("in", "3")]

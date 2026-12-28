@@ -5,12 +5,9 @@
 The words come from the content file; every number about a slot is counted from its recorded frames. Paths in the
 content file are relative to the worklog folder; a capture path may hold `*`, so no run can be left out (runs without
 a spin are skipped). A bug that names a `slot` may use {bonuses}, {bonus_bad}, {wins}, {wins_bad}, {overpaid}.
-Images are embedded; a missing file stops the build.
 """
 
 import argparse
-import base64
-import io
 import csv
 import json
 import re
@@ -141,19 +138,6 @@ def _table(header: list[str], rows: list[list[object]]) -> str:
     return f"<table><tr>{head}</tr>{body}</table>"
 
 
-def _image(path: Path) -> str:
-    """The picture as a small JPEG: full-size PNGs made a 24 MB report. The evidence file itself is not touched."""
-    from PIL import Image
-
-    with Image.open(path) as image:  # FileNotFoundError on purpose
-        small = image.convert("RGB")
-    small.thumbnail((1600, 1600))
-    buffer = io.BytesIO()
-    small.save(buffer, "JPEG", quality=80, optimize=True)
-    data = base64.b64encode(buffer.getvalue()).decode("ascii")
-    return f'<img alt="{_text(path.name)}" src="data:image/jpeg;base64,{data}">'
-
-
 def _spins(path: Path) -> list[Exchange]:
     return [e for e in pair_acks(decode_all(read_frames(path))) if e.request.event == "spin"]
 
@@ -208,41 +192,6 @@ def _bonus_stats(captures: list[Path]) -> dict[str, object]:
             unjudged += sum(f.verdict is Verdict.NOT_OBSERVED for f in findings)
     return {"bonuses": bonuses, "bonus_bad": bonus_bad, "wins": wins, "wins_bad": wins_bad, "overpaid": f"{overpaid:.2f}",
             "under": under, "unjudged": unjudged}
-
-
-def _board(spec: dict, base: Path) -> str:
-    """The board of a wrong win, drawn from the captured data (a payout bug has no telling screenshot)."""
-    path, seq, step = base / spec["capture"], spec["seq"], spec["step"]
-    config = parse_initial_state(read_initial_data(path))
-    spin = next((e for e in _spins(path) if e.ack is not None and e.ack.seq == seq), None)
-    state = _state(spin) if spin is not None else []
-    wrong = []
-    if step < len(state) and state[step].get("type") == "winInfo":
-        findings = {f.id: f for f in check_observed_wins([spin], config) if f.verdict is Verdict.MISMATCH}
-        wrong = [(win, findings.get(f"WIN {win['symbol']}x{win['kind']} seq {seq} step {step}")) for win in state[step]["wins"]]
-        wrong = [(win, finding) for win, finding in wrong if finding is not None]
-    if not wrong:
-        raise ValueError(f"no wrong win at seq {seq} step {step} of {spec['capture']}")
-    board = next(s["board"] for s in reversed(state[:step]) if s.get("type") == "reveal")
-    reels = [reel[(len(reel) - rows) // 2 :][:rows] for reel, rows in zip(board, config.grid_rows)]
-    html = []
-    for win, finding in wrong:
-        symbol, kind = win["symbol"], win["kind"]
-        rows = []
-        for row in range(max(map(len, reels))):
-            cells = []
-            for number, reel in enumerate(reels):
-                cell = reel[row]
-                name = f"{cell['name']}×{cell['multiplier']}" if cell.get("multiplier", 1) > 1 else cell["name"]
-                hit = number < kind and (cell["name"] == symbol or cell.get("wild"))
-                cells.append(f'<td class="hit">{_text(name)}</td>' if hit else f"<td>{_text(name)}</td>")
-            rows.append("<tr>" + "".join(cells) + "</tr>")
-        html.append(
-            f"<p>Дошка фріспіна (відтворено з даних гри, це не скрін): виграш {_text(symbol)}×{kind}, "
-            f"за правилами {_text(finding.expected)} USD, заплачено {_text(finding.actual)} USD.</p>"
-            f'<table class="board">{"".join(rows)}</table>'
-        )
-    return "".join(html)
 
 
 def _rules(spec: dict, base: Path, data: dict) -> str:
@@ -360,36 +309,9 @@ def _tamper(spec: dict, base: Path) -> str:
     return "<h2>Чи ловить перевірка навмисну помилку</h2>" + intro + _table(["Що підмінили в копії запису", "Разів", "Спіймано"], rows)
 
 
-def _bug(bug: dict, base: Path, stats: dict[str, dict[str, object]]) -> str:
-    numbers = stats[bug["slot"]] if bug.get("slot") else {}
-
-    def fill(text: str) -> str:
-        for key, value in numbers.items():
-            text = text.replace("{" + key + "}", str(value))
-        return text
-
-    bug = bug | {key: fill(bug[key]) for key in ("status", "expected", "actual", "seen", "evidence", "open_question") if key in bug} | {"steps": [fill(s) for s in bug["steps"]]}
-    link = f'<p><a href="{_text(bug["link"])}">Картка в Trello</a></p>' if bug.get("link") else ""
-    return (
-        f'<div class="bug" id="{_text(bug["id"])}"><h3>{_text(bug["id"])}. {_text(bug["title"])}</h3>'
-        f"<p><b>Серйозність:</b> {_text(bug['severity'])} · <b>Стан:</b> {_text(bug['status'])}</p>"
-        + (f"<p><b>Скільки разів бачив:</b> {_text(bug['seen'])}</p>" if bug.get("seen") else "")
-        + (f"<p><b>Раунди:</b> {_text(', '.join(bug['round_ids']))}</p>" if bug.get("round_ids") else "")
-        + (f"<p><b>Середовище:</b> {_text(bug['environment'])}</p>" if bug.get("environment") else "")
-        + "<p><b>Кроки:</b></p>" + _list(bug["steps"], "ol")
-        + f"<p><b>Очікували:</b> {_text(bug['expected'])}</p><p><b>Отримали:</b> {_text(bug['actual'])}</p>"
-        + (f"<p><b>Припущення щодо виправлення:</b> {_text(bug['fix'])}</p>" if bug.get("fix") else "")
-        + (f"<p><b>Як перевірити фікс:</b> {_text(bug['verify_fix'])}</p>" if bug.get("verify_fix") else "")
-        + (f"<p><b>Докази:</b> {_text(bug['evidence'])}</p>" if bug.get("evidence") else "")
-        + (f"<p><b>Відкрите питання:</b> {_text(bug['open_question'])}</p>" if bug.get("open_question") else "")
-        + "".join(_board(spec, base) for spec in bug.get("boards", []))
-        + "".join(_image(base / path) for path in bug.get("images", [])) + link + "</div>"
-    )
-
-
 def build_full_report(content: dict, base: Path, out: Path) -> Path:
     base, out = Path(base), Path(out)
-    cards = content.get("short", {}).get("cards", {})  # one place for the card addresses: the short report uses it too
+    cards = content.get("short", {}).get("cards", {})  # one place for the card addresses
     sections = [f"<h1>{_text(content['title'])}</h1>"]
     if content.get("subtitle"):
         sections.append(f"<p>{_text(content['subtitle'])}</p>")
@@ -398,20 +320,17 @@ def build_full_report(content: dict, base: Path, out: Path) -> Path:
     if content.get("summary"):
         sections.append("<h2>Коротко</h2>" + _list(content["summary"]))
     sections.append('<div class="tiles">' + "".join(_tile(slot, stats[slot["slug"]]) for slot in content["slots"]) + "</div>")
-    if content.get("bugs"):
-        sections.append("<ul>" + "".join(
-            f'<li><a href="#{_text(bug["id"])}">{_text(bug["id"])}</a> · {_text(_short_severity(bug["severity"]))} · {_text(bug["title"])}</li>'
+    if content.get("bugs"):  # steps and pictures are on the cards, the report only names the bugs
+        sections.append('<a id="bugs"></a><ul>' + "".join(
+            "<li>" + (f'<a href="{_text(cards[bug["id"]])}">{_text(bug["id"])}</a>' if cards.get(bug["id"]) else _text(bug["id"]))
+            + f' · {_text(_short_severity(bug["severity"]))} · {_text(bug["title"])}</li>'
             for bug in content["bugs"]) + "</ul>")
     sections += [f"<p>{_text(line)}</p>" for line in content.get("intro", [])]
-    # The front is what a lead reads: coverage, questions, bugs. Long tables follow in the appendix.
+    # The front is what a lead reads: bugs, coverage. Long tables follow in the appendix.
     if content.get("coverage"):
         sections.append('<h2 id="coverage">Що з вакансії покрито</h2>' + _table(["Напрям", "Що зроблено", "Стан", "Чому частково та що треба"], content["coverage"]))
-    if content.get("questions"):
-        sections.append("<h2>Питання до команди</h2>" + _list(content["questions"]))
     if content.get("approach"):
         sections.append("<h2>Як тестували</h2>" + _list(content["approach"]))
-    if content.get("bugs"):
-        sections.append('<a id="bugs"></a><h2>Знайдені проблеми</h2>' + "".join(_bug({"link": cards.get(bug["id"])} | bug, base, stats) for bug in content["bugs"]))
     sections.append("<h2>Чого перевірка не бачить</h2>" + _list([LIMITS_TEXT, *content.get("limits", [])]))
     if content.get("not_tested"):
         sections.append("<h2>Не протестовано</h2>" + _list(content["not_tested"]))

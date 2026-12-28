@@ -96,9 +96,9 @@ def summary(lang_root: Path, expected: tuple[str, ...] = ()) -> list[dict[str, o
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--evidence", type=Path, default=TOOLS.parent / "testdata/deployment" / "report" / "evidence")
-    parser.add_argument("--lang-root", type=Path, default=TOOLS.parent / "testdata/testing" / "real_samples" / "lang")
-    parser.add_argument("--out", type=Path, default=TOOLS.parent / "testdata/testing" / "locale" / "all_slots.csv")
+    parser.add_argument("--evidence", type=Path, default=TOOLS.parent / "tools/testdata/deployment" / "report" / "evidence")
+    parser.add_argument("--lang-root", type=Path, default=TOOLS.parent / "tools/testdata/testing" / "real_samples" / "lang")
+    parser.add_argument("--out", type=Path, default=TOOLS.parent / "tools/testdata/testing" / "locale" / "all_slots.csv")
     parser.add_argument("--refetch", action="store_true", help="read again the texts already on disk (after a game update)")
     args = parser.parse_args(argv)
     for slot, prefix in prefixes(args.evidence).items():

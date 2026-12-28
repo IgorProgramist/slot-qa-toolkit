@@ -71,7 +71,7 @@ def test_an_empty_folder_is_a_refusal(tmp_path):
 
 
 def test_the_committed_evidence_folders_pass():
-    folders = [p for p in (WORKLOG / "testdata/deployment" / "report" / "evidence").glob("*/*") if p.is_dir()]
+    folders = [p for p in (WORKLOG / "tools/testdata/deployment" / "report" / "evidence").glob("*/*") if p.is_dir()]
 
     assert len(folders) >= 14
     assert {str(f.name): scan_folder(f) for f in folders if scan_folder(f)} == {}

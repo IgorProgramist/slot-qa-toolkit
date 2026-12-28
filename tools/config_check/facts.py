@@ -2,7 +2,7 @@
 
 The config comes from the game's own `initial_state`, so it is NOT an independent PAR sheet (D-019).
 Grid geometry is deliberately not checked: the config grid is 4 reels x rows [4,4,4,4], but a reveal
-array has 6 cells and `winInfo` positions do not fit `paylines` (UNRESOLVED, see STATE.md and TODO).
+array has 6 cells and `winInfo` positions do not fit `paylines` (UNRESOLVED, open question).
 """
 
 import itertools

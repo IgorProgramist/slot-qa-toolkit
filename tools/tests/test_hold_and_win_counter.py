@@ -45,7 +45,7 @@ def test_a_counter_that_does_not_behave_is_a_mismatch(steps) -> None:
 
 def test_every_recorded_hold_and_win_round_passes() -> None:
     seen = bad = 0
-    for path in (BASE / "testdata/deployment" / "report" / "evidence").glob("*/*/frames.jsonl"):
+    for path in (BASE / "tools/testdata/deployment" / "report" / "evidence").glob("*/*/frames.jsonl"):
         text = path.read_text(encoding="utf-8", errors="replace")
         if "respin" not in text and "updateHoldWinSpins" not in text:
             continue

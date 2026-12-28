@@ -29,7 +29,7 @@ for (const vector of vectors) {
 }
 
 test('redact leaves the real fixture as it is: the guest nickname is not a secret (D-027, same rule as Python)', () => {
-  const fixture = new URL('../../../testdata/testing/real_samples/frames_milk_runners_2026-12-21.jsonl', import.meta.url);
+  const fixture = new URL('../../../tools/testdata/testing/real_samples/frames_milk_runners_2026-12-21.jsonl', import.meta.url);
   const lines = readFileSync(fixture, 'utf8').split('\n').filter(Boolean);
   assert.equal(lines.length, 53);
   assert.ok(lines.some((line) => line.includes('User344094')));

@@ -45,4 +45,4 @@ model: haiku
 | pt | GR_3 | «Guessed right: the amount at stake doubles.» | правило подвоєння пропущене | пропуск |
 | pt | GAMBLE_*, FS_TOTAL_TEXT, REPLAY_UNAVAILABLE | англійською | без змін | неперекладене |
 
-Назви гри, символів і фіч (Milk Runners, Don Gato, Cat or Dog) не рахувалися.
+Назви гри, символів і фіч (Milk Runners, Don Gato, Cat or Dog) не рахувалися. Це звірка файлів: вікна правил гри можуть малювати інші тексти, тому перед заведенням бага кожен рядок треба побачити на екрані.

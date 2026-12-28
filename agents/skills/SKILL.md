@@ -27,7 +27,7 @@ Exit codes of capture.mjs: 2 bad argument, no URL, no out folder or no phone; 3 
 ## Queue, proofreading, window sizes
 - Many live runs: `py -3.14 -X utf8 tools/run_queue/night_queue.py <jobs.jsonl> <ledger.jsonl> --logs <dir> --follow --halt-on "HTTP (429|403) |capture failed \(exit 5\)|DO NOT COMMIT|ERR_INTERNET_DISCONNECTED" --stop-file <file>` (job: id, argv, stall_s, timeout_s, pause_s, once). Run it in the background and a Monitor on its output. `--follow` picks up jobs appended while the queue still runs; a drained queue has exited. Exit 1 also when jobs are left (a stop file or a halt): delete an old stop file first.
 - A queued run shows no window: `run_live.py <slot> --viewport 1920x1080 --label rules` (also `--device`); without them a full-screen window opens.
-- Translations of every slot: `py -3.14 -I tools/locale_check/all_slots.py` (addresses come from the `translations.txt` each capture leaves) then read `testdata/testing/locale/all_slots.csv`; "fewer sentences" and "no negation" caught BUG-04.
+- Translations of every slot: `py -3.14 -I tools/locale_check/all_slots.py` (addresses come from the `translations.txt` each capture leaves) then read `tools/testdata/testing/locale/all_slots.csv`; "fewer sentences" and "no negation" caught BUG-04.
 - Window sizes: `node tools/ws_capture/window_matrix.mjs --page-url <slot page> --out <dir>` (one load, 12 sizes, stops before the sound window is answered).
 - Every run now writes `console.txt`, `http_errors.txt` (all 4xx/5xx), `translations.txt`; a cut run writes `reconnect.json`; a run with a bet keeps `round_over.png` and an aria "## round over".
 - Checks added: RJ-3b (stake = bet x cost of the mode), RJ-10 (data.win = sum of winInfo, silent on Hold&Win).
@@ -66,7 +66,7 @@ Redaction (`common/redact.py`, `ws_capture/lib/redact.mjs`, vectors `common/reda
 - Line slots: win = paytable x bet x `meta.lineMultiplier`. Ways slots: `meta.ways`, `meta.multiplier`; recompute from the `reveal` board, do not trust the multiplier (BUG-02 filed, High, on Glifo).
 - Rules texts `/translations/lang_en.json` are templates ({cap}, {fs3}); text-vs-config only checks placement.
 
-Main rules of each slot's paytable: `testdata/testing/rules/main_rules.csv` (words in `tools/gdd_build/content_uk.json`, also on the GDD page; `gdd_build/build.py` writes the CSV).
+Main rules of each slot's paytable: `tools/testdata/testing/rules/main_rules.csv` (words in `tools/gdd_build/content_uk.json`, also on the GDD page; `gdd_build/build.py` writes the CSV).
 
 ## Live runs
 No new live run unless the owner asks: it changes the numbers of the sent files.
@@ -114,10 +114,9 @@ py -3.14 -I tools/run_live.py <slot> --double Spin --viewport 1920x1080     # on
 py -3.14 -I tools/run_live.py <slot> --press "<point>" --double "<price>" --exact-press --viewport 1920x1080   # the same for a bonus Buy
 py -3.14 -I tools/qa_tools/watch.py save | compare          # build, config, language files against the saved prints
 py -3.14 -I tools/qa_tools/proofread.py prompt|check ...    # model reads one language file; a quote must exist
-py -3.14 -I tools/qa_tools/cards.py                         # DRAFT card texts in testdata/testing/cards_uk.md; never paste over a public card, compare
+py -3.14 -I tools/qa_tools/cards.py                         # DRAFT card texts in tools/testdata/testing/cards_uk.md; never paste over a public card, compare
 py -3.14 -I tools/test_cases/verdict_page.py page <suffix> <check> <bug> | take <csv>
 py -3.14 -I tools/test_cases/dashboard.py                   # reports/QA_DASHBOARD.html
-py -3.14 -I tools/report_build/short.py <content> <html> <pdf>
 ```
 Traps: Joker Coin bought free spins wait for the player (STALL is not a freeze). Do not edit capture.mjs while a queue
 runs. A new live run changes counted numbers: rebuild after it.
@@ -169,13 +168,13 @@ py -3.14 -I -X utf8 tools/charles/charles_session.py --page-url <slot page> --ou
 node tools/ws_capture/interrupt.mjs --page-url <slot page> --out <dir>      # real phone: app switch, double tap, long press; one bet each
 py -3.14 -I -X utf8 tools/qa_tools/history_check.py <walk folder>...        # "My bets" against run/frames.jsonl, one-round histories
 py -3.14 -I -X utf8 tools/qa_tools/checklist12.py                           # reports/release_checklist_12_uk.md
-py -3.14 -I -X utf8 tools/qa_tools/two_readings.py                          # testdata/testing/bug02_two_readings.md
+py -3.14 -I -X utf8 tools/qa_tools/two_readings.py                          # tools/testdata/testing/bug02_two_readings.md
 ```
 Charles traps: headless starts with recording stopped; "433" typed for 443 is fixed only in the copy; the Windows proxy is not touched; a session/HAR holds tokens until redacted. `capture.mjs --proxy` is for computer browsers, not the phone.
 
 ## Cases run in the game (2026-12-25 night)
 ```
-node tools/ws_capture/ui_cases.mjs --page-url <slot> --out <dir> --slot <name> --pictures <abs testdata/testing/test_cases/pictures> [--spam]
+node tools/ws_capture/ui_cases.mjs --page-url <slot> --out <dir> --slot <name> --pictures <abs tools/testdata/testing/test_cases/pictures> [--spam]
 node tools/ws_capture/gamble.mjs   (same flags)                    # Milk: collect, idle 60 s, doubling; judged by server answers
 py -3.14 -I -X utf8 tools/test_cases/session_cases.py <dir>        # cut during a spin + second window, all slots
 py -3.14 -I -X utf8 tools/test_cases/ui_verdicts.py <dir>          # writes the verdicts into screen_verdicts.csv

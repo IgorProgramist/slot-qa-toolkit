@@ -13,7 +13,7 @@ from config_check.facts import check_observed_wins
 from frame_decoder.decoder import decode_all, pair_acks
 from round_checker.checker import check_round
 
-FIXTURE = Path(__file__).resolve().parents[3] / "testdata/testing" / "real_samples" / "frames_glifo_freespins_2026-12-22.jsonl"
+FIXTURE = Path(__file__).resolve().parents[3] / "tools/testdata/testing" / "real_samples" / "frames_glifo_freespins_2026-12-22.jsonl"
 
 
 @pytest.fixture(scope="module")

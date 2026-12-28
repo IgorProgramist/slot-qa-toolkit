@@ -30,8 +30,8 @@ from frame_decoder.decoder import DecodeError, decode_all, pair_acks  # noqa: E4
 TOOLS = Path(__file__).resolve().parents[1]
 BASE = TOOLS.parent
 SLOTS_PATH = TOOLS / "ws_capture" / "slots.public.json"
-EVIDENCE_ROOT = BASE / "testdata/deployment" / "report" / "evidence"
-CSV_PATH = BASE / "testdata/testing" / "real_samples" / "slot_inventory.csv"
+EVIDENCE_ROOT = BASE / "tools/testdata/deployment" / "report" / "evidence"
+CSV_PATH = BASE / "tools/testdata/testing" / "real_samples" / "slot_inventory.csv"
 # Longer than every wait of the capture together (gate 90 s, a person at the first Spin 300 s, a bonus 600 s).
 CAPTURE_TIMEOUT_S = 1200
 # A purchase (marked by --exact-press) plays a bonus for minutes after the start windows.
@@ -141,9 +141,9 @@ def read_initial_data(frames_path: Path) -> dict | None:
 def other_build_pictures(pictures: list[Path]) -> list[str]:
     """Pictures whose recording is of another game build than the newest recording of that slot."""
 
-    def build_of(run: Path) -> str | None:
+    def game_of(run: Path) -> dict:
         data = read_initial_data(run / "frames.jsonl")
-        return data.get("game", {}).get("math", {}).get("build") if data else None
+        return data.get("game", {}) if data else {}
 
     def started(run: Path) -> str:
         """The time of the first frame: folder names do not sort by time."""
@@ -154,10 +154,12 @@ def other_build_pictures(pictures: list[Path]) -> list[str]:
     warnings = []
     for picture in pictures:
         run = next((p for p in picture.parents if (p / "frames.jsonl").exists()), None)
-        if run is None or not (build := build_of(run)):
+        if run is None or not (build := (game := game_of(run)).get("math", {}).get("build")):
             continue
         recorded = sorted((other for other in run.parent.iterdir() if (other / "frames.jsonl").exists()), key=started, reverse=True)
-        newest = next((found for other in recorded if (found := build_of(other))), None)
+        # one folder may hold recordings of several games (a day of launch settings): only the same game is compared
+        newest = next((found for other in recorded if (same := game_of(other)).get("game") == game.get("game")
+                       and (found := same.get("math", {}).get("build"))), None)
         if build != newest:
             name = f"{run.parent.name}/{picture.relative_to(run.parent).as_posix()}"
             warnings.append(f"picture {name}: build {build}, the newest recording has build {newest}")

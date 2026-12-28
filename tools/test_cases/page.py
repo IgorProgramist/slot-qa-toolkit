@@ -25,11 +25,11 @@ import gate  # noqa: E402
 from testcase_gen.generate import _plural, generate_cases  # noqa: E402
 from common.shell import SCREEN_THEME  # noqa: E402
 
-REPORTS = BASE / "testdata/deployment" / "report" / "reports"
+REPORTS = BASE / "tools/testdata/deployment" / "report" / "reports"
 OUT = REPORTS / "QA_TEST_CASES.html"
-RESULTS = BASE / "testdata/testing" / "test_cases" / "results.csv"
+RESULTS = BASE / "tools/testdata/testing" / "test_cases" / "results.csv"
 # Checks beyond the checklist (negative, recovery, exploratory): one hand-kept row each.
-EXTRA = BASE / "testdata/testing" / "test_cases" / "extra_cases.csv"
+EXTRA = BASE / "tools/testdata/testing" / "test_cases" / "extra_cases.csv"
 CHECKLIST_COLUMNS = {"slot_milk": "Milk", "slot_santas_jugs": "Santa's", "slot_glifo_lighthouse": "GLIFO"}
 STATUS_WORDS = {"pass": "пройдено", "fail": "не пройдено", "not_run": "не проходилось", "not_applicable": "не стосується"}
 # The facts of the checks, as the page says them. results.csv keeps the tool's own English output.

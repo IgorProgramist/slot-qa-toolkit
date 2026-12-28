@@ -1,0 +1,307 @@
+{
+ "info": {
+  "name": "ATATA demo: game client of each slot",
+  "description": "The client of each slot is served: its index.html and the script it names.\n\nGET only: no session, no bet, nothing is changed. Run (2 s between requests):\n    newman run <this file> --delay-request 2000\nAnother target: --env-var \"host_<slot>=<host>\", --env-var \"site=<host>\"; a plain-HTTP target also needs --env-var \"scheme=http\".",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "scheme",
+   "value": "https"
+  },
+  {
+   "key": "site",
+   "value": "atata.games"
+  },
+  {
+   "key": "host_slot_christmas_coin",
+   "value": "d5ggmgztm1x97.cloudfront.net"
+  },
+  {
+   "key": "host_slot_glifo",
+   "value": "duh4kq3rvmw14.cloudfront.net"
+  },
+  {
+   "key": "host_slot_glifo_lighthouse",
+   "value": "d164rzlwabkghb.cloudfront.net"
+  },
+  {
+   "key": "host_slot_halloween_coin",
+   "value": "d20q8wy0btuh75.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_256_ways",
+   "value": "d38x0ejc28nc9l.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_777",
+   "value": "d28xgpeiu4ft2h.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_coin",
+   "value": "d2rxhu63gu6m05.cloudfront.net"
+  },
+  {
+   "key": "host_slot_joker_coin2",
+   "value": "d1iph38hxlifxz.cloudfront.net"
+  },
+  {
+   "key": "host_slot_milk",
+   "value": "d3ni911mnttpty.cloudfront.net"
+  },
+  {
+   "key": "host_slot_minotaur_temple",
+   "value": "d3k0v9ajwvfwh1.cloudfront.net"
+  },
+  {
+   "key": "host_slot_santas_jugs",
+   "value": "d37c4c78x6k6lb.cloudfront.net"
+  },
+  {
+   "key": "host_slot_sekhmets_jugs",
+   "value": "d16qsznd256mqu.cloudfront.net"
+  }
+ ],
+ "item": [
+  {
+   "name": "slot_christmas_coin",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_christmas_coin}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_glifo",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_glifo}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_glifo_lighthouse",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_glifo_lighthouse}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_halloween_coin",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_halloween_coin}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_256_ways",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_256_ways}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_777",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_777}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_coin",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_coin}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_joker_coin2",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_joker_coin2}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_milk",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_milk}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_minotaur_temple",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_minotaur_temple}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_santas_jugs",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_santas_jugs}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "slot_sekhmets_jugs",
+   "request": {
+    "method": "GET",
+    "url": "{{scheme}}://{{host_slot_sekhmets_jugs}}/index.html"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"served\", function () { pm.response.to.have.status(200); });",
+       "pm.test(\"a page\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/text\\/html/); });",
+       "pm.test(\"names its assets\", function () { pm.expect(pm.response.text()).to.match(/assets\\/index-[\\w-]+\\.js/); });"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -13,9 +13,9 @@ from slot_inventory.inventory import read_initial_data
 from testcase_gen import generate, rule_cases
 
 BASE = Path(__file__).resolve().parents[3]
-EVIDENCE = BASE / "testdata/deployment" / "report" / "evidence"
-LANG = BASE / "testdata/testing" / "real_samples" / "lang"
-CHECKLIST = BASE / "testdata/deployment" / "report" / "reports" / "release_checklist_uk.md"
+EVIDENCE = BASE / "tools/testdata/deployment" / "report" / "evidence"
+LANG = BASE / "tools/testdata/testing" / "real_samples" / "lang"
+CHECKLIST = BASE / "tools/testdata/deployment" / "report" / "reports" / "release_checklist_uk.md"
 ITEMS = re.compile(r"\b(?:REL|CS|RULE|LOC)-\d+[a-z]?(?:\.\d+[a-z]?)?")
 
 # Per slot: how many cases come from its own rules, and the bought bonuses as the game names them.

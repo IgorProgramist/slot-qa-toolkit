@@ -35,7 +35,7 @@ class Slot:
     @cached_property
     def runs(self) -> list[Path]:
         """Every recording of the slot: the evidence, the queues of all slots and the retests, by folder name."""
-        testing = self.base / "testdata/testing"
+        testing = self.base / "tools/testdata/testing"
         roots = [self._evidence_root, *testing.glob(f"all_slots_*/{self.name}"),
                  *testing.glob(f"retest_*/runs/{self.name}")]
         found = [run for root in roots for run in root.glob("*") if (run / "frames.jsonl").exists()]
@@ -43,7 +43,7 @@ class Slot:
 
     @property
     def _evidence_root(self) -> Path:
-        return self.base / "testdata/deployment" / "report" / "evidence" / self.name
+        return self.base / "tools/testdata/deployment" / "report" / "evidence" / self.name
 
     @property
     def evidence(self) -> str:
@@ -70,12 +70,12 @@ class Slot:
 
     @cached_property
     def langs(self) -> dict[str, dict[str, str]]:
-        root = self.base / "testdata/testing" / "real_samples" / "lang" / self.name
+        root = self.base / "tools/testdata/testing" / "real_samples" / "lang" / self.name
         return {p.stem[5:]: json.loads(p.read_text(encoding="utf-8-sig")) for p in sorted(root.glob("lang_*.json"))}
 
     @cached_property
     def lang_root(self) -> str:
-        return f"testdata/testing/real_samples/lang/{self.name}"
+        return f"tools/testdata/testing/real_samples/lang/{self.name}"
 
     @cached_property
     def data(self) -> dict | None:

@@ -15,11 +15,11 @@ from locale_check.check import check_locale
 from quote_verify.verify import ExtractedFact, verify_quotes
 
 BASE = Path(__file__).resolve().parents[2]
-REPORTS = BASE / "testdata/deployment" / "report" / "reports"
+REPORTS = BASE / "tools/testdata/deployment" / "report" / "reports"
 
 
 def test_a_recording_that_holds_no_spin_is_not_a_failed_check(tmp_path, capsys) -> None:
-    source = BASE / "testdata/deployment" / "report" / "evidence" / "slot_milk" / "2026-12-22_inventory" / "frames.jsonl"
+    source = BASE / "tools/testdata/deployment" / "report" / "evidence" / "slot_milk" / "2026-12-22_inventory" / "frames.jsonl"
     assert run_slice.main([str(source), "slot_milk", str(tmp_path)]) == 2  # 2: nothing to check, 1 stays for a failure
     assert "nothing was checked" in capsys.readouterr().err
 
@@ -64,7 +64,7 @@ def test_a_cashout_that_names_the_next_hash_does_not_fail_a_true_seed() -> None:
 
 def test_the_report_counts_its_bugs_the_same_everywhere() -> None:
     content = json.loads((REPORTS / "report_content.json").read_text(encoding="utf-8"))
-    assert len(content["bugs"]) == 29
+    assert len(content["bugs"]) == 31
     words = re.findall(r"([а-яіїє']+надцять|[а-яіїє']+дцять) баг", json.dumps(content, ensure_ascii=False))
     assert set(words) <= {"дев'ятнадцять"}  # the count of bugs, the same as the list above
 

@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit import BASE, slots  # noqa: E402
 from screen_verdicts import FILE as SCREEN_FILE, Verdict, load  # noqa: E402
 
-REPORTS = Path("testdata/deployment") / "report" / "reports"
+REPORTS = Path("tools/testdata/deployment") / "report" / "reports"
 ORDER = {"High": 0, "Medium": 1, "Low": 2}
 CSS = """body{font-family:'Segoe UI',Arial,sans-serif;margin:16px;color:#161616}table{border-collapse:collapse;font-size:12px}
 td,th{border:1px solid #ccc;padding:4px;vertical-align:top}th.slot{writing-mode:vertical-rl;text-align:left}

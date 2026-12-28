@@ -30,7 +30,7 @@ def test_a_buy_that_takes_the_top_bet_has_no_limit_case() -> None:
     from pathlib import Path
 
     base = Path(__file__).resolve().parents[2]
-    runs = sorted((base / "testdata/deployment" / "report" / "evidence" / "slot_milk").glob("*/frames.jsonl"))
+    runs = sorted((base / "tools/testdata/deployment" / "report" / "evidence" / "slot_milk").glob("*/frames.jsonl"))
     data = next(found for path in reversed(runs) if path.stat().st_size and (found := read_initial_data(path)))
     mode = next(iter(parse_initial_state(data).buy))
     top = data["game"]["betLimits"]["maxBet"]

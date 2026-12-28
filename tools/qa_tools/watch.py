@@ -19,7 +19,7 @@ sys.path.insert(0, str(TOOLS))
 
 from kit import BASE, slots  # noqa: E402
 
-SAVED = BASE / "testdata/testing" / "game_prints.json"
+SAVED = BASE / "tools/testdata/testing" / "game_prints.json"
 
 
 def _hash(value: object) -> str:

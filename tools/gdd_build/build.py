@@ -18,8 +18,8 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parents[1]
 BASE = TOOLS.parent
 CONTENT = Path(__file__).with_name("content_uk.json")
-EVIDENCE = BASE / "testdata/deployment" / "report" / "evidence"
-REPORTS = BASE / "testdata/deployment" / "report" / "reports"
+EVIDENCE = BASE / "tools/testdata/deployment" / "report" / "evidence"
+REPORTS = BASE / "tools/testdata/deployment" / "report" / "reports"
 OUT = REPORTS / "ATATA_GDD_uk.html"
 sys.path[:0] = [str(TOOLS), str(TOOLS / "slot_inventory")]
 from common.evidence_scan import scan_file  # noqa: E402
@@ -398,7 +398,7 @@ def _first_stamp(path: Path) -> str:
 
 
 def _lang_names(slot: str) -> dict[str, str]:
-    path = BASE / "testdata/testing" / "real_samples" / "lang" / slot / "lang_en.json"
+    path = BASE / "tools/testdata/testing" / "real_samples" / "lang" / slot / "lang_en.json"
     if not path.exists():
         return {}
     flat, todo = {}, [("", json.loads(path.read_text(encoding="utf-8-sig")))]
@@ -438,7 +438,7 @@ def main() -> int:
 
     content = json.loads(CONTENT.read_text(encoding="utf-8"))
     bugs = {bug["id"]: bug for bug in json.loads((REPORTS / "report_content.json").read_text(encoding="utf-8"))["bugs"]}
-    with (BASE / "testdata/testing" / "real_samples" / "slot_inventory.csv").open(encoding="utf-8-sig") as handle:
+    with (BASE / "tools/testdata/testing" / "real_samples" / "slot_inventory.csv").open(encoding="utf-8-sig") as handle:
         slots = [row["slot"] for row in csv.DictReader(handle)]
     records = []
     for slot in slots:
@@ -460,7 +460,7 @@ def main() -> int:
             "checked": _checked(files, [bugs[i] for i in text.get("bugs", [])]),
             "seen": bonus_seen(_spin_answers(files)),
         })
-    write_rules_csv(content, BASE / "testdata/testing" / "rules" / "main_rules.csv")
+    write_rules_csv(content, BASE / "tools/testdata/testing" / "rules" / "main_rules.csv")
     beside = OUT.with_name(OUT.name + ".new")
     beside.write_text(render(records, content), encoding="utf-8", newline="\n")
     hits = scan_file(beside)
